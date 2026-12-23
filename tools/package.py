@@ -21,7 +21,7 @@ Exit codes
        No archive was written.
 
 What "honest" means here
-    There is no GozVI runtime binary yet. This script therefore builds a developers' preview,
+    No GozVI runtime binary is conveyed in the current public release. This script therefore builds a developers' preview,
     writes a RUN.md whose first paragraph says exactly that, and prints a warning line naming what is
     absent. It does not stub a runtime, and it does not write an archive that looks complete. The day
     runtime/manifest.json exists, `--require-runtime` makes its absence a hard error, so v0.2.0 cannot
@@ -296,7 +296,7 @@ def write_run_md(staging: Path, version: str, runtime: dict | None) -> None:
 profile and launch it; the verification rig can assert a run. Nothing here is published until it has been
 verified on the authoring machine."""
     else:
-        state = f"""This archive **contains no GozVI runtime binary**, because none exists yet. Version {version} is a
+        state = f"""This archive **contains no GozVI runtime binary**, because no reviewed runtime is conveyed. Version {version} is a
 developers' preview: the tooling, the specification, the identity and the launcher UI prototype. The
 launcher's Launch button has nothing behind it: it is a UI prototype, and its run sequence is simulated."""
         honest = """The merge is at the shader-slice stage. What you can do with this archive today is
@@ -366,7 +366,7 @@ included.
 def write_install_md(staging: Path, version: str, runtime: dict | None) -> None:
     payload = """This archive carries the runtime payload in `runtime/`. Point the launcher's shader-replace
 slot and its runner path at that folder, and its config path at `gozvi.toml`.""" if runtime else """**This archive carries no runtime payload.** It is the slot, the template and the instructions, so the
-integration can be laid out and reviewed before the runtime exists. Do not expect a launcher pointed at
+integration can be laid out and reviewed before a runtime is conveyed. Do not expect a launcher pointed at
 this folder to start a session today."""
 
     if (staging / "spec" / "validate.py").is_file():
