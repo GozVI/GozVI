@@ -1,0 +1,9 @@
+# 721 is one above the capacity the person stated, so it is refused - never clamped to 720.
+# Everything else in this file is legal (6x through the layer's own generator, 720 desired),
+# so the only error must be the cap itself.
+schema = 1
+[frame]
+generation = "6x"
+generator = "mvfg"
+rate = 721
+desired_frame_rate = 720

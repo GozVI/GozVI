@@ -1,0 +1,5634 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://gozvi.build/schema/gozvi-1.schema.json",
+ "title": "GozVI configuration",
+ "description": "One config file for both GozVI renderers: the upstream-derived path, the base-derived path, and the launcher in front of them. Keys carry the LARP_* environment variable they are exported as and the location each project keeps the same setting today.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema"
+ ],
+ "properties": {
+  "schema": {
+   "type": "integer",
+   "const": 1,
+   "default": 1,
+   "description": "Config format version. Bumped only when a key is renamed or removed."
+  },
+  "profile": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]*$",
+   "default": "rig",
+   "description": "Profile from [profiles.*] layered over these values at launch.",
+   "x-target": "launcher",
+   "x-env": null,
+   "x-vodka": null,
+   "x-lmb": null,
+   "x-roundtrip": false,
+   "x-note": "Not a port-specific concept: the base project's meta.launcher_preset names a console preset (series-x), not a set of overrides, so it is not carried."
+  },
+  "runtime": {
+   "$ref": "#/$defs/runtime"
+  },
+  "graphics": {
+   "$ref": "#/$defs/graphics"
+  },
+  "frame": {
+   "$ref": "#/$defs/frame"
+  },
+  "memory": {
+   "$ref": "#/$defs/memory"
+  },
+  "shaders": {
+   "$ref": "#/$defs/shaders"
+  },
+  "input": {
+   "$ref": "#/$defs/input"
+  },
+  "mods": {
+   "$ref": "#/$defs/mods"
+  },
+  "compat": {
+   "$ref": "#/$defs/compat"
+  },
+  "profiles": {
+   "type": "object",
+   "propertyNames": {
+    "pattern": "^[a-z0-9][a-z0-9-]*$"
+   },
+   "additionalProperties": {
+    "$ref": "#/$defs/profile"
+   },
+   "default": {}
+  },
+  "overrides": {
+   "$ref": "#/$defs/overrides"
+  }
+ },
+ "$defs": {
+  "runtime": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Runtime settings.",
+   "properties": {
+    "game_dir": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null,
+     "description": "Root folder that holds the Xbox Series (GDK) game files; both runtimes start from this one path.",
+     "x-target": "launcher",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer asks for it under Settings > Launcher > Folders; the base project keeps it in game-dir.txt.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "data_dir": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null,
+     "description": "Saves, crash logs and screenshots; null keeps the runtime default (%LOCALAPPDATA%\\larp\\data).",
+     "x-target": "env",
+     "x-env": "LARP_DATA_DIR",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "cache_dir": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null,
+     "description": "Shader and pipeline cache; null keeps the runtime default (%LOCALAPPDATA%\\larp\\cache).",
+     "x-target": "env",
+     "x-env": "LARP_CACHE_DIR",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "dlss_dir": {
+     "type": "string",
+     "default": "dlss",
+     "description": "Folder holding nvngx_dlss.dll and nvngx_dlssd.dll.",
+     "x-target": "env",
+     "x-env": "LARP_DLSS_PATH",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "fsr_dir": {
+     "type": "string",
+     "default": "fsr",
+     "description": "Folder holding the AMD FidelityFX upscaler and frame-generation DLLs.",
+     "x-target": "env",
+     "x-env": "LARP_FSR_PATH",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "streamline_dir": {
+     "type": "string",
+     "default": "streamline",
+     "description": "Folder holding NVIDIA Streamline (DLSS frame generation, Reflex).",
+     "x-target": "env",
+     "x-env": "LARP_STREAMLINE_DIR",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "xess_dir": {
+     "type": "string",
+     "default": "xess",
+     "description": "Folder holding libxess.dll and libxess_fg.dll.",
+     "x-target": "env",
+     "x-env": "LARP_XESS_PATH",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "log_file": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null,
+     "description": "Explicit log path; null writes the rotating log beside the runtime.",
+     "x-target": "env",
+     "x-env": "LARP_LOG_FILE",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "clear_inherited_env": {
+     "type": "boolean",
+     "default": true,
+     "description": "Clear the upstream layer's six launcher-cleared LARP_* variables before launch so a stale shell value cannot override this file.",
+     "x-target": "launcher",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "See x-gozvi.env_clear_list; disabling this makes inherited environment win over gozvi.toml.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "title_watchdog": {
+     "type": "boolean",
+     "default": true,
+     "description": "Restart the title's watchdog arbitration when it stalls.",
+     "x-target": "env",
+     "x-env": "LARP_TITLE_WATCHDOG",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "script_guard": {
+     "type": "boolean",
+     "default": true,
+     "description": "Recover from two known script crashes on game 1.0.2.1.",
+     "x-target": "env",
+     "x-env": "LARP_SCRIPT_GUARD",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer only; set false only to reproduce a crash.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "dred": {
+     "type": "string",
+     "enum": [
+      "off",
+      "hw"
+     ],
+     "default": "off",
+     "description": "Direct3D 12 GPU crash breadcrumbs.",
+     "x-target": "env",
+     "x-env": "LARP_D3D12_DRED",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "hitch_ms": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 10000,
+     "default": 65,
+     "description": "Log frames at or above this many milliseconds; 0 disables hitch reports.",
+     "x-target": "env",
+     "x-env": "LARP_HITCH_MS",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "log_hitch_detail": {
+     "type": "boolean",
+     "default": false,
+     "description": "Add the per-stage submission breakdown to every hitch report.",
+     "x-target": "env",
+     "x-env": "LARP_LOG_HITCH_DETAIL",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "runtime",
+     "x-maturity": "supported"
+    },
+    "bg_ecores": {
+     "type": "boolean",
+     "default": true,
+     "description": "Place background work on hybrid-CPU efficiency cores.",
+     "x-target": "env",
+     "x-env": "LARP_BG_ECORES",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "cpu-threads",
+     "x-maturity": "supported"
+    }
+   }
+  },
+  "graphics": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Graphics settings.",
+   "properties": {
+    "quality_preset": {
+     "type": "string",
+     "enum": [
+      "performance",
+      "balanced",
+      "quality",
+      "cinematic",
+      "custom"
+     ],
+     "default": "custom",
+     "description": "Which bundle of Advanced values the launcher applied; any hand-edited Advanced key makes this `custom`.",
+     "x-target": "launcher",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "x-gozvi.presets.quality holds the exact bundle each name applies and is the only definition of it. The launcher applies the bundle and flips this to `custom` on any manual Advanced change; validate.py refuses a preset whose bundled keys disagree with it.",
+     "x-roundtrip": false,
+     "x-tier": "basic",
+     "x-group": "presets",
+     "x-maturity": "supported",
+     "x-maturity-note": "Launcher-side bundle; x-gozvi.presets.quality says exactly what it sets."
+    },
+    "display_mode": {
+     "type": "string",
+     "enum": [
+      "default",
+      "borderless",
+      "windowed",
+      "fullscreen"
+     ],
+     "default": "borderless",
+     "description": "Window mode for the title's swap chain.",
+     "x-target": "env",
+     "x-env": "LARP_DISPLAY_MODE",
+     "x-vodka": "settings.ini[picture].display_mode",
+     "x-lmb": "display.display_mode",
+     "x-note": "The upstream layer offers default/borderless/windowed; fullscreen is the base project's extra value and is accepted only by a base-project-derived runtime.",
+     "x-roundtrip": true,
+     "x-tier": "basic",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "monitor": {
+     "type": "string",
+     "default": "primary",
+     "pattern": "^(primary|[1-9]|\\\\\\\\\\.\\\\DISPLAY[0-9]+)$",
+     "description": "Monitor to present on: primary, a 1-based index, or a \\\\.\\DISPLAYn path.",
+     "x-target": "env",
+     "x-env": "LARP_MONITOR",
+     "x-vodka": null,
+     "x-lmb": "display.monitor",
+     "x-note": "The upstream layer picks the display in the launcher only; the base project also takes LARP_MONITOR.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "resolution": {
+     "type": "string",
+     "default": "auto",
+     "pattern": "^(auto|default|monitor|[1-9][0-9]{2,4}x[1-9][0-9]{2,4})$",
+     "description": "Output resolution, auto, or default (leave the title's own).",
+     "x-target": "env",
+     "x-env": "LARP_RESOLUTION",
+     "x-vodka": "settings.ini[picture].scaling_mode",
+     "x-lmb": "display.resolution",
+     "x-note": "The upstream layer keeps the output size in the launcher; an explicit resolution wins over ultrawide\\uw-options.ini.",
+     "x-roundtrip": true,
+     "x-tier": "basic",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "hdr": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "description": "HDR10 output (BT.2020 PQ); needs Windows HDR on for the display.",
+     "x-target": "env",
+     "x-env": "LARP_HDR",
+     "x-vodka": "settings.ini[picture].hdr",
+     "x-lmb": "graphics.hdr",
+     "x-note": "Defaults disagree: The upstream layer ships 'default' (the title's own value), the base project ships off. GozVI keeps the upstream layer's conservative default; the shipped example pins 'on' because that install runs HDR.",
+     "x-roundtrip": true,
+     "x-tier": "basic",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "hdr_auto": {
+     "type": "boolean",
+     "default": true,
+     "description": "Pick the HDR peak from the display's reported capabilities.",
+     "x-target": "env",
+     "x-env": "LARP_HDR_AUTO",
+     "x-vodka": null,
+     "x-lmb": "graphics.hdr_auto",
+     "x-note": "The base project only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "hdr_paper_white": {
+     "type": "integer",
+     "minimum": 80,
+     "maximum": 500,
+     "default": 150,
+     "description": "HUD, menu and overlay brightness in nits.",
+     "x-target": "env",
+     "x-env": "LARP_HDR_PAPER_WHITE",
+     "x-vodka": "settings.ini[picture].hdr_paper_white",
+     "x-lmb": "graphics.hdr_paper_white",
+     "x-note": "The upstream layer's launcher clears LARP_HDR_PAPER_WHITE, so the exported value only survives a direct launch.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "hdr_max_nits": {
+     "anyOf": [
+      {
+       "const": "display"
+      },
+      {
+       "type": "integer",
+       "minimum": 200,
+       "maximum": 10000
+      }
+     ],
+     "default": "display",
+     "description": "Peak brightness the tone mapper targets; display follows the monitor.",
+     "x-target": "env",
+     "x-env": "LARP_HDR_MAX_NITS",
+     "x-vodka": null,
+     "x-lmb": "graphics.hdr_max_nits",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "hdr_peak_brightness": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 400,
+       "maximum": 4000
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "description": "Brightest highlights the title targets, in nits.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[picture].hdr_peak_brightness",
+     "x-lmb": null,
+     "x-note": "The upstream layer only: 400 to 2000 in steps of 100, or 2500/3000/4000; the game defaults to 1000.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "hdr_black_level": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100,
+     "default": 50,
+     "description": "Shadow depth; lower is deeper.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[picture].hdr_black_level",
+     "x-lmb": null,
+     "x-note": "The upstream layer only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "hdr_brightness": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100,
+     "default": 50,
+     "description": "Overall brightness within the peak limit.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[picture].hdr_brightness",
+     "x-lmb": null,
+     "x-note": "The upstream layer only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "hdr_tonemap": {
+     "type": "string",
+     "enum": [
+      "renodrt",
+      "renodx",
+      "psychov",
+      "aces",
+      "dice",
+      "reinhard",
+      "game",
+      "off"
+     ],
+     "default": "game",
+     "description": "Tone mapper used when HDR is on.",
+     "x-target": "env",
+     "x-env": "LARP_HDR_TONEMAP",
+     "x-vodka": null,
+     "x-lmb": "graphics.hdr_tonemap",
+     "x-note": "The base project only; the upstream layer has no tone-map switch.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "upscaler": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "dlss",
+      "fsr",
+      "xess"
+     ],
+     "default": "dlss",
+     "description": "What upscales the picture.",
+     "x-target": "env",
+     "x-env": "LARP_UPSCALER",
+     "x-vodka": "settings.ini[picture].upscaler",
+     "x-lmb": "graphics.upscaler",
+     "x-roundtrip": true,
+     "x-tier": "basic",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "upscaler_mode": {
+     "type": "string",
+     "enum": [
+      "default",
+      "native",
+      "ultra quality",
+      "quality",
+      "balanced",
+      "performance",
+      "ultra performance"
+     ],
+     "default": "quality",
+     "description": "Render size while the upscaler runs, as a fraction of the output.",
+     "x-target": "env",
+     "x-env": "LARP_UPSCALER_SCALE",
+     "x-vodka": "settings.ini[picture].upscaler_mode",
+     "x-lmb": "graphics.upscaler_mode",
+     "x-note": "The env spelling hyphenates the two-word modes; the upstream layer's settings.ini file keeps the space.",
+     "x-encode": {
+      "ultra quality": "ultra-quality",
+      "ultra performance": "ultra-perf"
+     },
+     "x-roundtrip": true,
+     "x-tier": "basic",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "upscaler_sharpening": {
+     "type": "number",
+     "minimum": 0.0,
+     "maximum": 1.0,
+     "default": 0.8,
+     "description": "Sharpening strength applied after upscaling.",
+     "x-target": "env",
+     "x-env": "LARP_SHARPENING",
+     "x-vodka": "settings.ini[picture].upscaler_sharpening",
+     "x-lmb": null,
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "upscaler_sharpener": {
+     "type": "string",
+     "enum": [
+      "default",
+      "rcas",
+      "cas"
+     ],
+     "default": "default",
+     "description": "Sharpening filter used with DLSS.",
+     "x-target": "env",
+     "x-env": "LARP_SHARPENER",
+     "x-vodka": "settings.ini[picture].upscaler_sharpener",
+     "x-lmb": null,
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "dlss_preset": {
+     "type": "string",
+     "enum": [
+      "default",
+      "j",
+      "k",
+      "l",
+      "m"
+     ],
+     "default": "k",
+     "description": "DLSS model preset.",
+     "x-target": "env",
+     "x-env": "LARP_DLSS_PRESET",
+     "x-vodka": null,
+     "x-lmb": "graphics.dlss_preset",
+     "x-note": "The base project ships k; the upstream layer leaves the preset to the driver.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "dlss_nr": {
+     "type": "boolean",
+     "default": false,
+     "description": "DLSS 5 Neural Rendering.",
+     "x-target": "env",
+     "x-env": "LARP_DLSS_NR",
+     "x-vodka": null,
+     "x-lmb": "graphics.dlss_nr",
+     "x-note": "The upstream layer installs the model under System > Runtimes and points LARP_DLSS_NR_PATH at it.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "unverified",
+     "x-maturity-note": "DLSS 5 Neural Rendering needs an installed, signed model, and it is mutually exclusive with the MFG Unlocker: the unlocker owns the command-list vtable slots."
+    },
+    "dlss_nr_build": {
+     "type": "string",
+     "enum": [
+      "standard",
+      "fp16"
+     ],
+     "default": "standard",
+     "description": "Neural Rendering model build.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": "graphics.dlss_nr_build",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "ray_reconstruction": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "on",
+     "description": "Use DLSS to denoise ray-traced reflections and shadows.",
+     "x-target": "env",
+     "x-env": "LARP_RR",
+     "x-vodka": "settings.ini[picture].ray_reconstruction",
+     "x-lmb": "graphics.rr_mode",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "rr_raw": {
+     "type": "boolean",
+     "default": false,
+     "description": "Raw reflections: trace at the full render size and hand the result unfiltered to Ray Reconstruction.",
+     "x-target": "env",
+     "x-env": "LARP_RR_RAW",
+     "x-vodka": "env-only",
+     "x-lmb": null,
+     "x-note": "upstream 0.9.1 exposes this only as an env var and its launcher clears it; GozVI makes it a first-class key.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "rr_rt_blend": {
+     "type": "string",
+     "enum": [
+      "auto",
+      "off",
+      "0",
+      "0.5",
+      "0.75",
+      "raw",
+      "bypass"
+     ],
+     "default": "auto",
+     "description": "How much of the ray-traced result Ray Reconstruction blends back.",
+     "x-target": "env",
+     "x-env": "LARP_RR_RT_BLEND",
+     "x-vodka": null,
+     "x-lmb": "graphics.rr_rt_blend",
+     "x-note": "The base project only; `raw` overlaps the upstream layer's rr_raw key.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "aniso_16": {
+     "type": "boolean",
+     "default": true,
+     "description": "Force 16x anisotropic filtering instead of the title's own.",
+     "x-target": "env",
+     "x-env": "LARP_ANISO_16",
+     "x-vodka": null,
+     "x-lmb": "graphics.aniso_16",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "full_reflections": {
+     "type": "boolean",
+     "default": false,
+     "description": "Trace reflections at full detail at every quality level.",
+     "x-target": "env",
+     "x-env": "LARP_FULL_REFLECTIONS",
+     "x-vodka": null,
+     "x-lmb": "graphics.full_reflections",
+     "x-note": "The upstream layer only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "secondary_mip_bias": {
+     "type": "string",
+     "enum": [
+      "default",
+      "sharp",
+      "soft",
+      "off"
+     ],
+     "default": "sharp",
+     "description": "Texture sharpness under upscaling.",
+     "x-target": "env",
+     "x-env": "LARP_SECONDARY_MIP_BIAS",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer only.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "texture_detail": {
+     "type": "string",
+     "enum": [
+      "default",
+      "full",
+      "1 level down",
+      "2 levels down"
+     ],
+     "default": "full",
+     "description": "Stream textures coarser than asked, at every distance.",
+     "x-target": "env",
+     "x-env": "LARP_TEXTURE_DETAIL",
+     "x-vodka": "settings.ini[picture].texture_detail",
+     "x-lmb": null,
+     "x-roundtrip": true,
+     "x-tier": "basic",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "manual_mip_bias": {
+     "type": "number",
+     "minimum": -2.0,
+     "maximum": 1.0,
+     "default": 0.0,
+     "description": "Mip bias applied by hand (below 0 sharper, above 0 blurrier).",
+     "x-target": "env",
+     "x-env": "LARP_MIP_BIAS",
+     "x-vodka": null,
+     "x-lmb": "graphics.manual_mip_bias",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "color_filter": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100,
+     "default": 0,
+     "description": "Reduce the yellow cast of the rendered picture, in percent.",
+     "x-target": "env",
+     "x-env": "LARP_COLOR_FILTER",
+     "x-vodka": "settings.ini[picture].color_filter",
+     "x-lmb": null,
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "vignette": {
+     "type": "boolean",
+     "default": true,
+     "description": "Darken the corners of the picture.",
+     "x-target": "env",
+     "x-env": "LARP_VIGNETTE",
+     "x-vodka": "settings.ini[picture].vignette",
+     "x-lmb": "graphics.vignette",
+     "x-note": "both projects default on; this install has it off.",
+     "x-roundtrip": true,
+     "x-tier": "basic",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "aim_vignette": {
+     "type": "boolean",
+     "default": true,
+     "description": "Darken the corners and shift exposure while aiming or driving fast.",
+     "x-target": "env",
+     "x-env": "LARP_AIM_VIGNETTE",
+     "x-vodka": "settings.ini[picture].aim_vignette",
+     "x-lmb": "graphics.aim_vignette",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "dark_edges": {
+     "type": "boolean",
+     "default": true,
+     "description": "Darken the borders of the picture.",
+     "x-target": "env",
+     "x-env": "LARP_DARK_EDGES",
+     "x-vodka": "settings.ini[picture].dark_edges",
+     "x-lmb": "graphics.dark_edges",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "heat_haze": {
+     "type": "boolean",
+     "default": true,
+     "description": "Shimmer above hot surfaces.",
+     "x-target": "env",
+     "x-env": "LARP_HEAT_HAZE",
+     "x-vodka": "settings.ini[picture].heat_haze",
+     "x-lmb": "graphics.heat_haze",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "depth_of_field": {
+     "type": "boolean",
+     "default": true,
+     "description": "Depth-of-field blur.",
+     "x-target": "env",
+     "x-env": "LARP_DEPTH_OF_FIELD",
+     "x-vodka": "settings.ini[picture].depth_of_field",
+     "x-lmb": "graphics.depth_of_field",
+     "x-roundtrip": true,
+     "x-tier": "basic",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "motion_blur": {
+     "type": "boolean",
+     "default": true,
+     "description": "Motion blur on camera and object movement.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[picture].motion_blur",
+     "x-lmb": null,
+     "x-note": "File-only in the upstream layer: no documented LARP_* variable.",
+     "x-roundtrip": true,
+     "x-tier": "basic",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "rain_fix": {
+     "type": "boolean",
+     "default": true,
+     "description": "Restore missing rain on game 1.0.2.1.",
+     "x-target": "env",
+     "x-env": "LARP_RAIN_FIX",
+     "x-vodka": "settings.ini[picture].rain_fix",
+     "x-lmb": "graphics.rain_fix",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "weather_fix": {
+     "type": "boolean",
+     "default": true,
+     "description": "Weather and transition fixes.",
+     "x-target": "env",
+     "x-env": "LARP_WEATHER_FIX",
+     "x-vodka": null,
+     "x-lmb": "graphics.weather_fix",
+     "x-note": "The base project only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "hair_tile_shadows": {
+     "type": "boolean",
+     "default": true,
+     "description": "Tile-packed hair shadows.",
+     "x-target": "env",
+     "x-env": "LARP_HAIR_TILE_SHADOWS",
+     "x-vodka": null,
+     "x-lmb": "graphics.hair_tile_shadows",
+     "x-note": "The base project only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "amd_glass_prepass": {
+     "type": "string",
+     "enum": [
+      "auto",
+      "off",
+      "on"
+     ],
+     "default": "auto",
+     "description": "Car-glass pre-pass shader.",
+     "x-target": "env",
+     "x-env": "LARP_AMD_GLASS_PREPASS",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer only, Radeon: auto enables it on selected RX 7000 cards.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "draw_scale": {
+     "type": "string",
+     "enum": [
+      "default",
+      "20%",
+      "30%",
+      "40%",
+      "50%",
+      "60%",
+      "70%",
+      "80%",
+      "90%",
+      "100%",
+      "125%",
+      "150%"
+     ],
+     "default": "100%",
+     "description": "Draw-distance scale.",
+     "x-target": "env",
+     "x-env": "LARP_DRAW_SCALE",
+     "x-vodka": "settings.ini[picture].draw_scale",
+     "x-lmb": null,
+     "x-note": "The upstream layer only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "world-density",
+     "x-maturity": "supported"
+    },
+    "crowd_density": {
+     "type": "string",
+     "enum": [
+      "default",
+      "0%",
+      "10%",
+      "25%",
+      "40%",
+      "50%",
+      "65%",
+      "75%",
+      "85%",
+      "100%",
+      "125%",
+      "150%"
+     ],
+     "default": "100%",
+     "description": "Pedestrian density.",
+     "x-target": "env",
+     "x-env": "LARP_CROWD_DENSITY",
+     "x-vodka": "settings.ini[picture].crowd_density",
+     "x-lmb": null,
+     "x-note": "The upstream layer only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "world-density",
+     "x-maturity": "supported"
+    },
+    "traffic_density": {
+     "type": "string",
+     "enum": [
+      "default",
+      "0%",
+      "10%",
+      "25%",
+      "40%",
+      "50%",
+      "65%",
+      "75%",
+      "85%",
+      "100%",
+      "125%",
+      "150%"
+     ],
+     "default": "100%",
+     "description": "Traffic density.",
+     "x-target": "env",
+     "x-env": "LARP_TRAFFIC_DENSITY",
+     "x-vodka": "settings.ini[picture].traffic_density",
+     "x-lmb": null,
+     "x-note": "The upstream layer only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "world-density",
+     "x-maturity": "supported"
+    },
+    "scaling_mode": {
+     "type": "string",
+     "enum": [
+      "default",
+      "1/1",
+      "1/2",
+      "2/3",
+      "3/4",
+      "4/5",
+      "5/6",
+      "7/8",
+      "9/10",
+      "11/12",
+      "14/15",
+      "29/30"
+     ],
+     "default": "default",
+     "description": "The title's own render scale, before any upscaler.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[picture].scaling_mode",
+     "x-lmb": null,
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "taa": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 2
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "description": "The title's temporal anti-aliasing mode.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[picture].taa",
+     "x-lmb": null,
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "gamma": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 30
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "description": "Gamma offset applied by the title.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[picture].gamma",
+     "x-lmb": null,
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "ui_half": {
+     "type": "string",
+     "enum": [
+      "default",
+      "on",
+      "off"
+     ],
+     "default": "default",
+     "description": "Draw the interface at half resolution.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": "graphics.ui_half",
+     "x-note": "The base project only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "view_distance": {
+     "type": "number",
+     "minimum": 0.0,
+     "maximum": 3.0,
+     "default": 1.0,
+     "description": "Object detail distance multiplier.",
+     "x-target": "env",
+     "x-env": "LARP_LOD_SCALE_DEFAULT",
+     "x-vodka": null,
+     "x-lmb": "graphics.view_distance",
+     "x-note": "The base project exposes it as view_distance; the title's own lod_scale stays in graphics.title.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "ultrawide": {
+     "type": "boolean",
+     "default": false,
+     "description": "Built-in VI-Ultrawide HUD and aspect fixes.",
+     "x-target": "env",
+     "x-env": "LARP_ULTRAWIDE",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "Ignored when resolution is explicit.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "uw_map": {
+     "type": "string",
+     "enum": [
+      "default",
+      "plane"
+     ],
+     "default": "default",
+     "description": "Draw the interface into a separate buffer at HUD layout size.",
+     "x-target": "env",
+     "x-env": "LARP_UW_MAP",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer only, Series X at 3440x1440 or 2560x1080.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "overlay": {
+     "type": "string",
+     "enum": [
+      "off",
+      "simple",
+      "full"
+     ],
+     "default": "off",
+     "description": "Performance overlay mode started at launch.",
+     "x-target": "env",
+     "x-env": "LARP_PERF_OVERLAY",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "Cycling the overlay key still changes it for the session.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "overlay_scale": {
+     "type": "integer",
+     "minimum": 75,
+     "maximum": 200,
+     "default": 100,
+     "description": "Performance overlay scale, in percent.",
+     "x-target": "env",
+     "x-env": "LARP_PANEL_SCALE",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "overlay_position": {
+     "type": "string",
+     "enum": [
+      "top-left",
+      "top-right",
+      "bottom-left",
+      "bottom-right"
+     ],
+     "default": "top-left",
+     "description": "Performance overlay corner.",
+     "x-target": "env",
+     "x-env": "LARP_PANEL_POSITION",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "overlay_opacity": {
+     "type": "integer",
+     "minimum": 40,
+     "maximum": 100,
+     "default": 80,
+     "description": "Overlay, menu and notice background opacity, in percent.",
+     "x-target": "env",
+     "x-env": "LARP_OVERLAY_OPACITY",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "output",
+     "x-maturity": "supported"
+    },
+    "title": {
+     "$ref": "#/$defs/graphics_title"
+    }
+   }
+  },
+  "frame": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Frame settings.",
+   "properties": {
+    "rate": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 720
+      },
+      {
+       "enum": [
+        "menu",
+        "auto",
+        "unlimited"
+       ]
+      }
+     ],
+     "default": 120,
+     "description": "Cap on presented frames per second; 0 (or `unlimited`) means uncapped.",
+     "x-target": "env",
+     "x-env": "LARP_FRAME_RATE",
+     "x-vodka": "settings.ini[picture].frame_rate",
+     "x-lmb": "display.frame_rate",
+     "x-note": "The comment shipped next to frame_rate in the upstream layer's settings.ini lists only 'default, 20, 30, 40, 60', yet that install holds frame_rate = 120 and the runtime accepts it: the documented value list is stale, and LARP_FRAME_RATE wins over the file. The base project's own list is menu/auto/unlimited/30..300. This is the PRESENTED-frame target, not the render rate: with frame generation on the internal rate is rate/multiplier, so 4x at a 240 cap renders at 60. Nothing in the toolchain may treat the cap as a render-rate target. The ceiling is 720, the capacity the person stated: 721 is refused by the validator and the CLI, never clamped to 720. A value between the steps below the ceiling (137, say) is accepted with a note: the steps are the presets, not the range.",
+     "x-presets": [
+      30,
+      60,
+      120,
+      240,
+      360,
+      480,
+      600,
+      720
+     ],
+     "x-roundtrip": true,
+     "x-tier": "basic",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "lock_frame_rate": {
+     "type": "boolean",
+     "default": true,
+     "description": "Treat `rate` as authoritative: the launcher applies it verbatim and refuses to substitute auto, unlimited or a panel-derived value for it.",
+     "x-target": "launcher",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "GozVI owns this intent. neither project has a lock switch: The upstream layer keeps the cap in settings.ini and lets LARP_FRAME_RATE override it, the base project keeps display.frame_rate beside a separate pacing target. With lock off the launcher may follow the panel instead.",
+     "x-roundtrip": false,
+     "x-tier": "basic",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "desired_frame_rate": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 720
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": 60,
+     "description": "Rate the title is told to aim for, kept beside the cap.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].desired_fps",
+     "x-lmb": "graphics.game.desired_fps",
+     "x-note": "No reader in either project today: The upstream layer's own commentary says 'A frame rate the title keeps beside the cap; no reader of it was found', and the base project ships desired_fps as a title key with no consumer. GozVI defines the slot and does not pretend it works; nothing here changes the cap. The ceiling is 720, the capacity the person stated; 721 is refused, never clamped to 720.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "inert",
+     "x-maturity-note": "No reader in either project: The upstream layer's own commentary says 'no reader of it was found', and the base project ships the same title key unused."
+    },
+    "pacing": {
+     "type": "string",
+     "enum": [
+      "off",
+      "smooth",
+      "static"
+     ],
+     "default": "smooth",
+     "description": "Frame pacing when the game runs below the cap.",
+     "x-target": "env",
+     "x-env": "LARP_FRAME_PACING",
+     "x-vodka": "settings.ini[picture].frame_pacing",
+     "x-lmb": "display.frame_pacing",
+     "x-note": "The upstream layer's value is a boolean (1/0); the base project's third value `cap` means 'let the cap do the pacing', which GozVI writes as pacing off.",
+     "x-encode": {
+      "off": "0",
+      "smooth": "1",
+      "static": "static"
+     },
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "pacing_fps": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 1.0,
+       "maximum": 999.0
+      },
+      {
+       "const": "auto"
+      }
+     ],
+     "default": "auto",
+     "description": "Explicit pacing rate when pacing is on.",
+     "x-target": "env",
+     "x-env": "LARP_FRAME_PACING_FPS",
+     "x-vodka": null,
+     "x-lmb": "display.pacing_fps",
+     "x-note": "The base project only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "generation": {
+     "type": "string",
+     "enum": [
+      "off",
+      "2x",
+      "3x",
+      "4x",
+      "5x",
+      "6x"
+     ],
+     "default": "2x",
+     "description": "Generated pictures between the title's frames.",
+     "x-target": "env",
+     "x-env": "LARP_FRAME_GENERATION",
+     "x-vodka": "settings.ini[picture].frame_generation",
+     "x-lmb": "graphics.frame_generation",
+     "x-note": "Shipped default is 2x: it works on every RTX generation plus FSR and XeSS, while 3x-6x on the vendor paths need the MFG Unlocker on RTX 20/30/40. frame.generator = mvfg reaches the same multiplier on any card without it. The shipped example pins 4x because that install runs 4x with the unlocker. The base project also splits generation into fg_multiplier and xess_fg.",
+     "x-roundtrip": true,
+     "x-tier": "basic",
+     "x-group": "upscaling",
+     "x-maturity": "unverified",
+     "x-maturity-note": "This install reads frame_generation = 4x yet generation never engages: the driver refuses the MFG Unlocker's nvngx_dlssg.dll, so no generated frames are presented."
+    },
+    "generator": {
+     "type": "string",
+     "enum": [
+      "default",
+      "dlss",
+      "fsr",
+      "xess",
+      "mvfg"
+     ],
+     "default": "dlss",
+     "description": "What generates the pictures between frames.",
+     "x-target": "env",
+     "x-env": "LARP_FRAME_GENERATOR",
+     "x-vodka": "settings.ini[picture].frame_generator",
+     "x-lmb": "graphics.frame_generator",
+     "x-note": "mvfg is the layer's own generator: it needs neither vendor's runtime, so it runs on any card, and it makes up to 5 frames to each (6x). The other three call NVIDIA's, AMD's or Intel's library, whose own count caps them.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "unverified",
+     "x-maturity-note": "dlss is selected, but the generated frames never arrive (see frame.generation)."
+    },
+    "mfg_unlocker": {
+     "type": "string",
+     "enum": [
+      "auto",
+      "on",
+      "off"
+     ],
+     "default": "auto",
+     "description": "Unlock native DLSS frame generation on RTX 20/30/40.",
+     "x-target": "env",
+     "x-env": "LARP_MFG_UNLOCKER",
+     "x-vodka": null,
+     "x-lmb": "graphics.mfg_unlocker",
+     "x-note": "The upstream layer puts the DLL path in this same variable; GozVI keeps the switch here and the path in mfg_unlocker_dll.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "unverified",
+     "x-maturity-note": "The install carries the unlocker, but its nvngx_dlssg.dll is refused by the driver on this machine, so unlocking changes nothing today."
+    },
+    "mfg_unlocker_dll": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null,
+     "description": "Path to MFGUnlocker.dll; null uses the copy the launcher installs.",
+     "x-target": "env",
+     "x-env": "LARP_MFG_UNLOCKER_DLL",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "reflex": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on",
+      "boost"
+     ],
+     "default": "on",
+     "description": "NVIDIA Reflex latency control.",
+     "x-target": "env",
+     "x-env": "LARP_REFLEX",
+     "x-vodka": "settings.ini[picture].reflex",
+     "x-lmb": "graphics.reflex2",
+     "x-note": "The base project spells the same idea reflex2 (off/native/ngx/on); GozVI keeps the upstream layer's off/on/boost.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "reflex_cpu_sleep": {
+     "type": "string",
+     "enum": [
+      "auto",
+      "always",
+      "never"
+     ],
+     "default": "auto",
+     "description": "Whether Reflex may delay the game tick.",
+     "x-target": "env",
+     "x-env": "LARP_REFLEX_CPU_SLEEP",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer only; no effect while Reflex runs through Streamline.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "sl_reflex_sleep": {
+     "type": "string",
+     "enum": [
+      "auto",
+      "on",
+      "off"
+     ],
+     "default": "auto",
+     "description": "Streamline-side Reflex sleep override.",
+     "x-target": "env",
+     "x-env": "LARP_SL_REFLEX_SLEEP",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "sl_reflex_limit": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1000,
+     "default": 0,
+     "description": "Frame limit above which Streamline keeps the Reflex delay.",
+     "x-target": "env",
+     "x-env": "LARP_SL_REFLEX_LIMIT",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "reflex_with_xefg": {
+     "type": "boolean",
+     "default": false,
+     "description": "Keep Reflex running while XeSS frame generation is active.",
+     "x-target": "env",
+     "x-env": "LARP_REFLEX_WITH_XEFG",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "vsync": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "off",
+     "description": "Vertical sync.",
+     "x-target": "env",
+     "x-env": "LARP_VSYNC",
+     "x-vodka": null,
+     "x-lmb": "display.vsync",
+     "x-roundtrip": true,
+     "x-tier": "basic",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "no_tearing": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "description": "Tearing-free presentation without vsync.",
+     "x-target": "env",
+     "x-env": "LARP_NO_TEARING",
+     "x-vodka": null,
+     "x-lmb": "display.no_tearing",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "sync_interval": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 4
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": 1,
+     "description": "Swap-chain sync interval.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[picture].sync_interval",
+     "x-lmb": "display.sync_interval",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "background_fps": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 999
+      },
+      {
+       "enum": [
+        "off",
+        "default"
+       ]
+      }
+     ],
+     "default": "off",
+     "description": "Cap while the game window is in the background.",
+     "x-target": "env",
+     "x-env": "LARP_UNFOCUSED_FPS",
+     "x-vodka": null,
+     "x-lmb": "display.background_fps",
+     "x-note": "The base project only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "max_refresh": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 24,
+       "maximum": 1000
+      },
+      {
+       "const": "auto"
+      }
+     ],
+     "default": "auto",
+     "description": "Highest refresh rate requested from the display.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": "display.max_refresh",
+     "x-note": "The base project only, launcher-side.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "swapchain_buffers": {
+     "type": "integer",
+     "minimum": 2,
+     "maximum": 4,
+     "default": 3,
+     "description": "Swap-chain buffer count.",
+     "x-target": "env",
+     "x-env": "LARP_SWAPCHAIN_BUFFERS",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "frame-pacing",
+     "x-maturity": "supported"
+    },
+    "frame_warp": {
+     "type": "boolean",
+     "default": false,
+     "description": "Frame warp / motion-vector extrapolation for frame generation.",
+     "x-target": "env",
+     "x-env": "LARP_FRAME_WARP",
+     "x-vodka": "settings.ini[picture].frame_warp",
+     "x-lmb": "graphics.frame_warp",
+     "x-note": "Defaults disagree: The upstream layer ships on, the base project off; GozVI takes off.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "fg_hudless": {
+     "type": "string",
+     "enum": [
+      "auto",
+      "off",
+      "on"
+     ],
+     "default": "auto",
+     "description": "Generate frames without the HUD where the title allows it.",
+     "x-target": "env",
+     "x-env": "LARP_FG_HUDLESS",
+     "x-vodka": null,
+     "x-lmb": "graphics.fg_hudless",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    },
+    "xess_fg": {
+     "type": "string",
+     "enum": [
+      "off",
+      "2",
+      "3",
+      "4"
+     ],
+     "default": "off",
+     "description": "XeSS frame generation multiplier.",
+     "x-target": "env",
+     "x-env": "LARP_XESS_FG",
+     "x-vodka": null,
+     "x-lmb": "graphics.xess_fg",
+     "x-note": "The base project only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "upscaling",
+     "x-maturity": "supported"
+    }
+   }
+  },
+  "memory": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Memory settings.",
+   "properties": {
+    "card_budget": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1000,
+       "maximum": 131072
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "description": "Video-memory budget the runtime plans against, in MiB.",
+     "x-target": "env",
+     "x-env": "LARP_CARD_BUDGET",
+     "x-vodka": null,
+     "x-lmb": "graphics.card_budget",
+     "x-note": "The base project only; the upstream layer sizes heaps from the card itself.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "vram_limit": {
+     "type": "string",
+     "enum": [
+      "menu",
+      "off",
+      "90",
+      "85",
+      "80",
+      "75",
+      "70",
+      "65",
+      "60",
+      "55",
+      "50"
+     ],
+     "default": "off",
+     "description": "Hard cap as a percentage of VRAM.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": "graphics.vram_limit",
+     "x-note": "The base project only, and launcher-side: its default `menu` means 'offer it in the menu'.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "stream_budget": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 9999999
+      },
+      {
+       "enum": [
+        "default",
+        "title"
+       ]
+      }
+     ],
+     "default": "default",
+     "description": "Streaming memory budget in MiB.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": "graphics.stream_budget",
+     "x-note": "The base project only; no documented env, so GozVI treats it as a runtime-config key.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "kept_textures": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 100,
+       "maximum": 99999
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "description": "Cap on retained texture memory, in MiB.",
+     "x-target": "env",
+     "x-env": "LARP_KEPT_MIPS_MB",
+     "x-vodka": null,
+     "x-lmb": "graphics.kept_textures",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "arena_keep": {
+     "type": "boolean",
+     "default": true,
+     "description": "Keep the placement arena across resets.",
+     "x-target": "env",
+     "x-env": "LARP_ARENA_KEEP",
+     "x-vodka": null,
+     "x-lmb": "graphics.arena_keep",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "budget_zero_at_close": {
+     "type": "boolean",
+     "default": true,
+     "description": "Zero the memory budget when a command list closes.",
+     "x-target": "env",
+     "x-env": "LARP_BUDGET_ZERO_AT_CLOSE",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "residency_priority": {
+     "type": "string",
+     "enum": [
+      "default",
+      "on",
+      "off"
+     ],
+     "default": "default",
+     "description": "Residency-priority hints for streamed resources.",
+     "x-target": "env",
+     "x-env": "LARP_RESIDENCY_PRIORITY",
+     "x-vodka": null,
+     "x-lmb": "graphics.vram_priority",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "residency_idle_low": {
+     "type": "boolean",
+     "default": false,
+     "description": "Lower residency priority while idle.",
+     "x-target": "env",
+     "x-env": "LARP_RESIDENCY_IDLE_LOW",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "host_ram_floor_mb": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 8192,
+     "default": 0,
+     "description": "Skip optional GPU copies below this much free system RAM; 0 disables.",
+     "x-target": "env",
+     "x-env": "LARP_HOST_RAM_FLOOR_MB",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "Off by default in the upstream layer, whose README suggests 768 for a 31 GB machine.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "dxcache_ws_trim": {
+     "type": "string",
+     "enum": [
+      "off",
+      "once",
+      "always"
+     ],
+     "default": "once",
+     "description": "Trim the NVIDIA shader cache working set.",
+     "x-target": "env",
+     "x-env": "LARP_DXCACHE_WS_TRIM",
+     "x-vodka": null,
+     "x-lmb": "graphics.drivercache_trim",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "dxcache_max_age_s": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 604800,
+     "default": 95,
+     "description": "Age after which a DXCache entry may be dropped, in seconds.",
+     "x-target": "env",
+     "x-env": "LARP_DXCACHE_MAX_AGE_S",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "driver_cache_warm": {
+     "type": "boolean",
+     "default": false,
+     "description": "Warm the driver's shader cache before the world loads.",
+     "x-target": "env",
+     "x-env": "LARP_DRIVER_CACHE_WARM",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer only.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "low_memory": {
+     "type": "boolean",
+     "default": false,
+     "description": "Low-memory profile for 8 GB cards.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": "graphics.low_memory",
+     "x-note": "The base project fans this one key out to PREWARM_TIER, KEEP_DRAWN_PIPELINES, KEEP_LASTING_PIPELINES, SHED_DXIL, INFLATE_CACHE_MB, TEX_UPLOAD_BOUND_MB, COPY_SLABS_MB, WC_KEEP and MIMALLOC_PURGE_DELAY.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "prewarm_tier": {
+     "type": "string",
+     "enum": [
+      "default",
+      "full",
+      "balanced",
+      "fast"
+     ],
+     "default": "full",
+     "description": "How much of the pipeline list is loaded at startup.",
+     "x-target": "env",
+     "x-env": "LARP_PREWARM_TIER",
+     "x-vodka": null,
+     "x-lmb": "graphics.prewarm_tier",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "filled_levels": {
+     "type": "boolean",
+     "default": false,
+     "description": "Pre-fill mip levels for streamed textures.",
+     "x-target": "env",
+     "x-env": "LARP_FILLED_LEVELS",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "dstorage_shield": {
+     "type": "boolean",
+     "default": true,
+     "description": "Temporary priority boost for urgent storage reads.",
+     "x-target": "env",
+     "x-env": "LARP_DSTORAGE_SHIELD",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "dstorage_barrier_prio": {
+     "type": "boolean",
+     "default": true,
+     "description": "FIFO realtime draining and polled synchronous packfile reads.",
+     "x-target": "env",
+     "x-env": "LARP_DSTORAGE_BARRIER_PRIO",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "preload_threads": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 256
+      },
+      {
+       "enum": [
+        "default",
+        "low",
+        "medium",
+        "high",
+        "max"
+       ]
+      }
+     ],
+     "default": "default",
+     "description": "Pipeline preload worker count.",
+     "x-target": "env",
+     "x-env": "LARP_PRELOAD_THREADS",
+     "x-vodka": null,
+     "x-lmb": "graphics.compile_threads",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "cpu-threads",
+     "x-maturity": "supported"
+    },
+    "async_resident": {
+     "type": "boolean",
+     "default": true,
+     "description": "Queue texture residency asynchronously.",
+     "x-target": "env",
+     "x-env": "LARP_ASYNC_RESIDENT",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    },
+    "memory_saver": {
+     "type": "boolean",
+     "default": true,
+     "description": "Release idle buffers early.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": "graphics.memory_saver",
+     "x-note": "The base project only, launcher-side.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "memory-budget",
+     "x-maturity": "supported"
+    }
+   }
+  },
+  "shaders": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Shaders settings.",
+   "properties": {
+    "replace": {
+     "type": "string",
+     "enum": [
+      "auto",
+      "on",
+      "off"
+     ],
+     "default": "auto",
+     "description": "Load replacement shaders from replace_dir.",
+     "x-target": "env",
+     "x-env": "LARP_SHADER_REPLACE",
+     "x-vodka": null,
+     "x-lmb": "graphics.shader_replace",
+     "x-note": "The base project takes auto/on/off in this variable; the upstream layer takes a folder path. GozVI exports the path when replace_dir is set and 1/0 otherwise.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    },
+    "replace_dir": {
+     "type": "string",
+     "default": "shader-replace",
+     "description": "Folder holding the replacement .dxil files and their sidecars.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer ships 98 hand-written shaders here; the base project ships an empty MANIFEST.json until a shader pack is installed.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    },
+    "prepare_mode": {
+     "type": "string",
+     "enum": [
+      "full",
+      "balanced",
+      "fast"
+     ],
+     "default": "full",
+     "description": "How the launcher pre-translates shaders before launch.",
+     "x-target": "launcher",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer: Settings > Advanced > Shader preparation, or --prepare-mode on the command line.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    },
+    "prepare_pipelines": {
+     "type": "boolean",
+     "default": true,
+     "description": "Also prepare pipelines, not just translations (the upstream layer --pipelines).",
+     "x-target": "launcher",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    },
+    "lazy_pipelines": {
+     "type": "boolean",
+     "default": false,
+     "description": "Skip replay of the full pipeline list at startup.",
+     "x-target": "env",
+     "x-env": "LARP_LAZY_PIPELINES",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    },
+    "keep_graphics_pipelines": {
+     "type": "string",
+     "enum": [
+      "off",
+      "base",
+      "all"
+     ],
+     "default": "off",
+     "description": "Keep extra graphics pipelines resident.",
+     "x-target": "env",
+     "x-env": "LARP_KEEP_GRAPHICS_PIPELINES",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    },
+    "pipeline_workers": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 32,
+     "default": 8,
+     "description": "Pipeline worker threads at startup.",
+     "x-target": "env",
+     "x-env": "LARP_PIPELINE_WORKERS",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "cpu-threads",
+     "x-maturity": "supported"
+    },
+    "in_world_pipeline_workers": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 32,
+     "default": 0,
+     "description": "Pipeline workers allowed after startup; 0 keeps the startup count.",
+     "x-target": "env",
+     "x-env": "LARP_IN_WORLD_PIPELINE_WORKERS",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "cpu-threads",
+     "x-maturity": "supported"
+    },
+    "pipeline_wait": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 99
+      },
+      {
+       "const": "full"
+      }
+     ],
+     "default": "full",
+     "description": "How long a draw waits for its pipeline.",
+     "x-target": "env",
+     "x-env": "LARP_PIPELINE_WAIT_MS",
+     "x-vodka": null,
+     "x-lmb": "graphics.pipeline_wait",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    },
+    "pipeline_hold": {
+     "type": "string",
+     "enum": [
+      "all",
+      "drawn"
+     ],
+     "default": "all",
+     "description": "Which lasting pipelines are retained.",
+     "x-target": "env",
+     "x-env": "LARP_KEEP_LASTING_PIPELINES",
+     "x-vodka": null,
+     "x-lmb": "graphics.pipeline_hold",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    },
+    "pso_idle_hydrate": {
+     "type": "boolean",
+     "default": true,
+     "description": "Build pipelines during idle frames.",
+     "x-target": "env",
+     "x-env": "LARP_PSO_IDLE_HYDRATE",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    },
+    "cut_pso_preload": {
+     "type": "boolean",
+     "default": false,
+     "description": "Skip the first-bind pipeline preload.",
+     "x-target": "env",
+     "x-env": "LARP_CUT_PSO_PRELOAD",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    },
+    "shader_loop_limit": {
+     "type": "string",
+     "enum": [
+      "default",
+      "4096",
+      "16384",
+      "65536"
+     ],
+     "default": "default",
+     "description": "Loop unroll budget handed to DXC.",
+     "x-target": "env",
+     "x-env": "LARP_SHADER_LOOP_LIMIT",
+     "x-vodka": null,
+     "x-lmb": "graphics.shader_loop_limit",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    },
+    "shader_tune_json": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null,
+     "description": "Per-shader tuning table written by hand.",
+     "x-target": "env",
+     "x-env": "LARP_SHADER_TUNE_JSON",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    },
+    "dxc": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "default": null,
+     "description": "dxcompiler to use when building replacement shaders.",
+     "x-target": "launcher",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer's build honours a DXC environment variable; the launcher passes it through.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "shaders-pipelines",
+     "x-maturity": "supported"
+    }
+   }
+  },
+  "input": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Input settings.",
+   "properties": {
+    "keyboard_mouse": {
+     "type": "boolean",
+     "default": true,
+     "description": "Native mouse and keyboard for the title's controller scheme.",
+     "x-target": "env",
+     "x-env": "LARP_CONTROLS",
+     "x-vodka": "bindings.ini.enabled",
+     "x-lmb": "controls.kbm_enabled",
+     "x-note": "Defaults disagree: The upstream layer always runs keyboard support, the base project ships kbm_controls off.",
+     "x-encode": {
+      "true": "mnk",
+      "false": "0"
+     },
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "sensitivity": {
+     "type": "number",
+     "minimum": 0.001,
+     "maximum": 10.0,
+     "default": 1.0,
+     "description": "Aim sensitivity for the mouse.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini.Sensitivity",
+     "x-lmb": "controls.sensitivity",
+     "x-note": "Same key, different scales: The upstream layer's install runs 0.135, the base project's presets 1.000. GozVI keeps the base project's 1.000 scale and migrate.py rescales the upstream layer values.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "aim_sensitivity": {
+     "type": "number",
+     "minimum": 0.0,
+     "maximum": 1.0,
+     "default": 0.0015,
+     "description": "Fine aim sensitivity applied while aiming.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini.AimSensitivity",
+     "x-lmb": null,
+     "x-note": "The upstream layer only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "invert_y": {
+     "type": "boolean",
+     "default": false,
+     "description": "Invert vertical look.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini.InvertY",
+     "x-lmb": "controls.invert_y",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "native_aim": {
+     "type": "boolean",
+     "default": true,
+     "description": "Use the title's native aim path rather than a mouse emulation curve.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini.NativeAim",
+     "x-lmb": "controls.native_aim",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "menu_mouse": {
+     "type": "boolean",
+     "default": true,
+     "description": "Mouse drives the title's menus.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini.MenuMouse",
+     "x-lmb": "controls.menu_mouse",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "prompts": {
+     "type": "string",
+     "enum": [
+      "auto",
+      "xbox",
+      "playstation",
+      "keys"
+     ],
+     "default": "auto",
+     "description": "Button prompts drawn in game.",
+     "x-target": "env",
+     "x-env": "LARP_PROMPTS",
+     "x-vodka": "bindings.ini.Prompts",
+     "x-lmb": "controls.prompts",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "pad_hides_cursor": {
+     "type": "boolean",
+     "default": true,
+     "description": "Hide the pointer on controller input until the mouse moves.",
+     "x-target": "env",
+     "x-env": "LARP_HIDE_PAD_CURSOR",
+     "x-vodka": null,
+     "x-lmb": "controls.pad_hides_cursor",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "mouse_raw_batch": {
+     "type": "boolean",
+     "default": false,
+     "description": "Combine queued raw mouse movement on the mouse thread (8 kHz polling).",
+     "x-target": "env",
+     "x-env": "LARP_MOUSE_RAW_BATCH",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "mouse_raw_thread": {
+     "type": "boolean",
+     "default": false,
+     "description": "Read the mouse on a dedicated thread.",
+     "x-target": "env",
+     "x-env": "LARP_MOUSE_RAW_THREAD",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "mixed_input": {
+     "type": "boolean",
+     "default": true,
+     "description": "Accept pad and keyboard input at the same time.",
+     "x-target": "env",
+     "x-env": "LARP_MIXED_INPUT",
+     "x-vodka": null,
+     "x-lmb": "controls.mixed_input",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "keyboard_driving": {
+     "type": "boolean",
+     "default": true,
+     "description": "Keyboard controls vehicles, including aircraft.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini.KeyboardDriving",
+     "x-lmb": "controls.keyboard_driving",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "vehicle_auto_center": {
+     "type": "string",
+     "enum": [
+      "auto",
+      "on",
+      "off"
+     ],
+     "default": "auto",
+     "description": "Recentre the vehicle camera.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini.VehicleAutoCenter",
+     "x-lmb": null,
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "vehicle_camera": {
+     "type": "string",
+     "enum": [
+      "menu",
+      "on",
+      "auto",
+      "off"
+     ],
+     "default": "menu",
+     "description": "Whether the mouse moves the vehicle camera.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": "controls.vehicle_camera",
+     "x-note": "The base project only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "walk_scale": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 1.0,
+     "default": 0.3,
+     "description": "Stick travel used by the slow-walk key.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini.WalkScale",
+     "x-lmb": null,
+     "x-note": "The upstream layer only; values outside the range are clamped.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "sprint_mode": {
+     "type": "string",
+     "enum": [
+      "tap",
+      "hold"
+     ],
+     "default": "tap",
+     "description": "Sprint binding behaviour.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini.SprintMode",
+     "x-lmb": null,
+     "x-note": "The upstream layer only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "aircraft_tenkeyless": {
+     "type": "boolean",
+     "default": false,
+     "description": "Classic tenkeyless flight layout.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini.AircraftTenkeyless",
+     "x-lmb": null,
+     "x-note": "The upstream layer only.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "wheel_weapon_switch": {
+     "type": "boolean",
+     "default": true,
+     "description": "Mouse wheel cycles weapons.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini.WheelWeaponSwitch",
+     "x-lmb": null,
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "first_person": {
+     "type": "boolean",
+     "default": false,
+     "description": "First-person camera on foot.",
+     "x-target": "env",
+     "x-env": "LARP_FIRST_PERSON",
+     "x-vodka": "settings.ini[picture].first_person",
+     "x-lmb": "controls.first_person",
+     "x-note": "The upstream layer's default shortcut is F7.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "first_person_fov": {
+     "type": "integer",
+     "minimum": 40,
+     "maximum": 120,
+     "default": 70,
+     "description": "Field of view in first person.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": "controls.first_person_fov",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "buttons": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9 ,@]+$"
+     },
+     "default": {},
+     "description": "Controller button to key mapping, e.g. RT = \"Mouse1\". Empty keeps the runtime's own table.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini[A-Za-z]+",
+     "x-lmb": "controls.bindings",
+     "x-note": "Both projects share the same button names; the base project stores them under [controls] with a bindings. prefix.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    },
+    "actions": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9 ,@_]+$"
+     },
+     "default": {},
+     "description": "Game action to key mapping, e.g. INPUT_RELOAD = \"R\".",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "bindings.ini[A-Z_]+",
+     "x-lmb": "controls.bindings",
+     "x-note": "`none` clears a button, `@ INPUT_X` scopes the key to another action's context, Axis takes plus,minus.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "input",
+     "x-maturity": "supported"
+    }
+   }
+  },
+  "mods": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Mods settings.",
+   "properties": {
+    "enabled": {
+     "type": "boolean",
+     "default": true,
+     "description": "Load native mods from dir.",
+     "x-target": "env",
+     "x-env": "LARP_NO_MODS",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer's variable is the inverse (LARP_NO_MODS=1 disables).",
+     "x-encode": {
+      "true": "0",
+      "false": "1"
+     },
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "mods",
+     "x-maturity": "supported"
+    },
+    "dir": {
+     "type": "string",
+     "default": "mods",
+     "description": "Folder searched for .dll and .asi mods.",
+     "x-target": "env",
+     "x-env": "LARP_MODS_DIR",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer searches the mods folder beside vodka.exe first, then this one.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "mods",
+     "x-maturity": "supported"
+    },
+    "dir_only": {
+     "type": "boolean",
+     "default": false,
+     "description": "Search only dir, never the folder beside the runtime.",
+     "x-target": "env",
+     "x-env": "LARP_MODS_DIR_ONLY",
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "mods",
+     "x-maturity": "supported"
+    },
+    "clean_launch": {
+     "type": "boolean",
+     "default": true,
+     "description": "Notify about proxy-DLL and loader conflicts before launch.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": "mods.clean_launch",
+     "x-note": "The base project only, launcher-side.",
+     "x-roundtrip": true,
+     "x-tier": "advanced",
+     "x-group": "mods",
+     "x-maturity": "supported"
+    },
+    "vise": {
+     "type": "boolean",
+     "default": true,
+     "description": "Leave VISE and its Luau/ASI plugins enabled.",
+     "x-target": "launcher",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "The upstream layer only: disabling native mods never disables VISE.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "mods",
+     "x-maturity": "supported"
+    }
+   }
+  },
+  "compat": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Compat settings.",
+   "properties": {
+    "emit_alias_keys": {
+     "type": "boolean",
+     "default": true,
+     "description": "When writing a runtime's own file, also emit the newer larp-lineage name beside the canonical one.",
+     "x-target": "launcher",
+     "x-env": null,
+     "x-vodka": null,
+     "x-lmb": null,
+     "x-note": "runners-001: 21 keys were renamed between settings schemas. Canonical names stay (the merge base is the base project); writing both means a file GozVI produces opens correctly in a newer build too, and never silently defaults a texture setting.",
+     "x-roundtrip": false,
+     "x-tier": "advanced",
+     "x-group": "compat",
+     "x-maturity": "supported"
+    }
+   }
+  },
+  "graphics_title": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "The title's own quality settings: the same engine ids both projects expose (the upstream layer settings.ini [untested], the base project lmb.toml [graphics.game]).",
+   "properties": {
+    "directional_shadow_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].directional_shadow_quality",
+     "x-lmb": "graphics.game.directional_shadow_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Sun shadow quality. Quality of the sun's shadows",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "global_illumination_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].global_illumination_quality",
+     "x-lmb": "graphics.game.global_illumination_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Global illumination quality. Quality of the global illumination",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "graphics_quality_preset": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].graphics_quality_preset",
+     "x-lmb": "graphics.game.graphics_quality_preset",
+     "x-doc": "default, 0, 1, 2, 3",
+     "x-roundtrip": true,
+     "description": "Graphics quality preset. The title's graphics preset number; no reader of it was found",
+     "x-tier": "advanced",
+     "x-group": "title-quality",
+     "x-maturity": "inert",
+     "x-maturity-note": "The title's own commentary says no reader was found."
+    },
+    "lighting_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].lighting_quality",
+     "x-lmb": "graphics.game.lighting_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Lighting quality. Quality of the lighting",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "local_shadow_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].local_shadow_quality",
+     "x-lmb": "graphics.game.local_shadow_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Local shadow quality. Quality of the shadows of local lights",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "mirror_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].mirror_quality",
+     "x-lmb": "graphics.game.mirror_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Mirror quality. Quality of mirror reflections",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "particle_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].particle_quality",
+     "x-lmb": "graphics.game.particle_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Particle quality. Quality of particles",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "reflection_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].reflection_quality",
+     "x-lmb": "graphics.game.reflection_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Reflection quality. Quality of reflections",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "subsurface_scatter_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].subsurface_scatter_quality",
+     "x-lmb": "graphics.game.subsurface_scatter_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Subsurface scattering. Quality of subsurface scattering (skin and the like)",
+     "x-tier": "advanced",
+     "x-group": "title-quality",
+     "x-maturity": "supported"
+    },
+    "tessellation": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tessellation",
+     "x-lmb": "graphics.game.tessellation",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Tessellation. Tessellation level",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "texture_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].texture_quality",
+     "x-lmb": "graphics.game.texture_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Texture quality. Texture quality; no reader of it was found",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "inert",
+     "x-maturity-note": "The title's own commentary says no reader was found."
+    },
+    "volumetrics_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].volumetrics_quality",
+     "x-lmb": "graphics.game.volumetrics_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Volumetrics quality. Quality of volumetric effects (fog, light shafts)",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "water_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].water_quality",
+     "x-lmb": "graphics.game.water_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Water quality. Quality of water",
+     "x-tier": "advanced",
+     "x-group": "world-density",
+     "x-maturity": "supported"
+    },
+    "async_compute_enabled": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].async_compute_enabled",
+     "x-lmb": "graphics.game.async_compute_enabled",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Asynchronous compute. Lets the title run work on its asynchronous compute queue",
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "alpha_transmission": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].alpha_transmission",
+     "x-lmb": "graphics.game.alpha_transmission",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Light through thin surfaces. Quality of light through thin surfaces (leaves, cloth)",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "bvh_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].bvh_quality",
+     "x-lmb": "graphics.game.bvh_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Ray-tracing structure quality. Quality of the ray-tracing structures",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "damage_models_enabled": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].damage_models_enabled",
+     "x-lmb": "graphics.game.damage_models_enabled",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Damage models. Damage models of vehicles and objects",
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "decal_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].decal_quality",
+     "x-lmb": "graphics.game.decal_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Decal quality. Quality of decals",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "decoration_resolution_shift": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].decoration_resolution_shift",
+     "x-lmb": "graphics.game.decoration_resolution_shift",
+     "x-doc": "default, 0, 1, 2, 3",
+     "x-roundtrip": true,
+     "description": "Decoration texture shift. Resolution of decoration textures, as a power-of-two shift down",
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "decoration_texture_shift"
+     ]
+    },
+    "deepsurface_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].deepsurface_quality",
+     "x-lmb": "graphics.game.deepsurface_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Deep surface quality. Quality of deep surfaces (snow, mud, sand that deforms)",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "directional_screen_space_shadow_quality": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].directional_screen_space_shadow_quality",
+     "x-lmb": "graphics.game.directional_screen_space_shadow_quality",
+     "x-doc": "default, 0, 1, 2, 3",
+     "x-roundtrip": true,
+     "description": "Sun screen-space shadows. Quality of the sun's screen-space shadows",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "fur_display_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].fur_display_quality",
+     "x-lmb": "graphics.game.fur_display_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Fur display quality. Quality of fur",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "grass_lod": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 16.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].grass_lod",
+     "x-lmb": "graphics.game.grass_lod",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Grass detail distance. Distance scale of grass detail",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "hair_gpu_memory_budget": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].hair_gpu_memory_budget",
+     "x-lmb": "graphics.game.hair_gpu_memory_budget",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Hair memory budget. Memory budget of hair on the card",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "hair_simulation_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].hair_simulation_quality",
+     "x-lmb": "graphics.game.hair_simulation_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Hair simulation quality. Quality of the hair simulation",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "lod_scale": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 16.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].lod_scale",
+     "x-lmb": "graphics.game.lod_scale",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Object detail distance. Distance scale of object detail",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "object_detail_distance"
+     ]
+    },
+    "tex_lod_scale_global": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_global",
+     "x-lmb": "graphics.game.tex_lod_scale_global",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Texture distance, all. Texture detail distance scale, all textures",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_all"
+     ]
+    },
+    "tex_lod_scale_mat_high": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_mat_high",
+     "x-lmb": "graphics.game.tex_lod_scale_mat_high",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Texture distance, high materials. Texture detail distance scale, high-detail materials",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_high_mat"
+     ]
+    },
+    "tex_lod_scale_mat_med": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_mat_med",
+     "x-lmb": "graphics.game.tex_lod_scale_mat_med",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Texture distance, medium materials. Texture detail distance scale, medium-detail materials",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_medium_mat"
+     ]
+    },
+    "tex_lod_scale_mat_low": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_mat_low",
+     "x-lmb": "graphics.game.tex_lod_scale_mat_low",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Texture distance, low materials. Texture detail distance scale, low-detail materials",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_low_mat"
+     ]
+    },
+    "tex_lod_scale_buildings": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_buildings",
+     "x-lmb": "graphics.game.tex_lod_scale_buildings",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Texture distance, buildings. Texture detail distance scale, buildings",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_buildings"
+     ]
+    },
+    "tex_lod_scale_objects": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_objects",
+     "x-lmb": "graphics.game.tex_lod_scale_objects",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Texture distance, objects. Texture detail distance scale, objects",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_objects"
+     ]
+    },
+    "tex_lod_scale_hd": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_hd",
+     "x-lmb": "graphics.game.tex_lod_scale_hd",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Texture distance, HD models. Texture detail distance scale, high-detail models",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_hd_models"
+     ]
+    },
+    "tex_lod_scale_orphan_hd": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_orphan_hd",
+     "x-lmb": "graphics.game.tex_lod_scale_orphan_hd",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Texture distance, lone HD. Texture detail distance scale, high-detail models without a parent",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_lone_hd"
+     ]
+    },
+    "tex_lod_scale_lod": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_lod",
+     "x-lmb": "graphics.game.tex_lod_scale_lod",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Texture distance, distant. Texture detail distance scale, distant models",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_distant"
+     ]
+    },
+    "tex_lod_scale_slod1": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        16
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_slod1",
+     "x-lmb": "graphics.game.tex_lod_scale_slod1",
+     "x-doc": "default, 1, 2, 3, 4, 6, 8, 16",
+     "x-roundtrip": true,
+     "description": "Texture distance, far 1. Texture detail distance scale, far models, level 1",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_far_1"
+     ]
+    },
+    "tex_lod_scale_slod2": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        16,
+        32
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_slod2",
+     "x-lmb": "graphics.game.tex_lod_scale_slod2",
+     "x-doc": "default, 2, 4, 6, 8, 12, 16, 32",
+     "x-roundtrip": true,
+     "description": "Texture distance, far 2. Texture detail distance scale, far models, level 2",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_far_2"
+     ]
+    },
+    "tex_lod_scale_slod3": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        4,
+        8,
+        12,
+        16,
+        24,
+        32,
+        64
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_slod3",
+     "x-lmb": "graphics.game.tex_lod_scale_slod3",
+     "x-doc": "default, 4, 8, 12, 16, 24, 32, 64",
+     "x-roundtrip": true,
+     "description": "Texture distance, far 3. Texture detail distance scale, far models, level 3",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_far_3"
+     ]
+    },
+    "tex_lod_scale_slod4": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        8,
+        16,
+        24,
+        32,
+        48,
+        64,
+        128
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_slod4",
+     "x-lmb": "graphics.game.tex_lod_scale_slod4",
+     "x-doc": "default, 8, 16, 24, 32, 48, 64, 128",
+     "x-roundtrip": true,
+     "description": "Texture distance, far 4. Texture detail distance scale, far models, level 4",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_far_4"
+     ]
+    },
+    "small_cull_threshold": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 1.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].small_cull_threshold",
+     "x-lmb": "graphics.game.small_cull_threshold",
+     "x-doc": "default, 0, 0",
+     "x-roundtrip": true,
+     "description": "Small object cull size. Size under which small objects are not drawn",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "max_tex_upgrades_per_frame": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        40
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].max_tex_upgrades_per_frame",
+     "x-lmb": "graphics.game.max_tex_upgrades_per_frame",
+     "x-doc": "default, 1, 2, 5, 10, 20, 40",
+     "x-roundtrip": true,
+     "description": "Texture upgrades a frame. Texture detail upgrades the streamer makes a frame at most",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_upgrades_a_frame"
+     ]
+    },
+    "texture_streaming_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].texture_streaming_quality",
+     "x-lmb": "graphics.game.texture_streaming_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Texture streaming quality. Quality of texture streaming",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "lens_flares_screen_res_div_exponent": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 4
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].lens_flares_screen_res_div_exponent",
+     "x-lmb": "graphics.game.lens_flares_screen_res_div_exponent",
+     "x-doc": "default, 0 to 4",
+     "x-roundtrip": true,
+     "description": "Lens flare resolution shift. Resolution of lens flares, as a power-of-two division of the screen",
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "ped_max_texture_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].ped_max_texture_quality",
+     "x-lmb": "graphics.game.ped_max_texture_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "People texture limit. Highest texture quality of people",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "people_texture_limit"
+     ]
+    },
+    "ped_prop_max_texture_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].ped_prop_max_texture_quality",
+     "x-lmb": "graphics.game.ped_prop_max_texture_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "People props texture limit. Highest texture quality of people's props",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "people_props_texture_limit"
+     ]
+    },
+    "pom_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].pom_quality",
+     "x-lmb": "graphics.game.pom_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Parallax occlusion quality. Quality of parallax occlusion mapping",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "rt_directional_shadows": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].rt_directional_shadows",
+     "x-lmb": "graphics.game.rt_directional_shadows",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Ray-traced sun shadows. Ray-traced shadows of the sun",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "rt_local_shadows": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].rt_local_shadows",
+     "x-lmb": "graphics.game.rt_local_shadows",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Ray-traced local shadows. Ray-traced shadows of local lights",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "rt_lod_light_shadows": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].rt_lod_light_shadows",
+     "x-lmb": "graphics.game.rt_lod_light_shadows",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Ray-traced distant lights. Ray-traced shadows of distant lights",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "rt_dynamic_shadows": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].rt_dynamic_shadows",
+     "x-lmb": "graphics.game.rt_dynamic_shadows",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Ray-traced moving shadows. Ray-traced shadows of moving objects",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "shadow_alpha_shadow_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].shadow_alpha_shadow_quality",
+     "x-lmb": "graphics.game.shadow_alpha_shadow_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "See-through shadow quality. Quality of shadows of see-through surfaces",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "shadow_alpha_tinted_shadows": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].shadow_alpha_tinted_shadows",
+     "x-lmb": "graphics.game.shadow_alpha_tinted_shadows",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Tinted see-through shadows. Tinted shadows of see-through surfaces",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "shadow_grass_shadows": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].shadow_grass_shadows",
+     "x-lmb": "graphics.game.shadow_grass_shadows",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Grass shadows. Quality of grass shadows",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "shadow_long_shadows": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].shadow_long_shadows",
+     "x-lmb": "graphics.game.shadow_long_shadows",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Long shadows. Long shadows",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "shadow_particle_shadows": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].shadow_particle_shadows",
+     "x-lmb": "graphics.game.shadow_particle_shadows",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Particle shadows. Shadows of particles",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "shadow_soft_shadows": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].shadow_soft_shadows",
+     "x-lmb": "graphics.game.shadow_soft_shadows",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Soft shadows. Soft shadows",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "sharpen_intensity": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 2.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].sharpen_intensity",
+     "x-lmb": "graphics.game.sharpen_intensity",
+     "x-doc": "default, 0, 0",
+     "x-roundtrip": true,
+     "description": "Sharpening strength (advanced). A second sharpening strength, of the advanced part; no reader of it was found",
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "inert",
+     "x-maturity-note": "The title's own commentary says no reader was found."
+    },
+    "ssro_sample_count": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        1,
+        2,
+        4,
+        8
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].ssro_sample_count",
+     "x-lmb": "graphics.game.ssro_sample_count",
+     "x-doc": "default, 1, 2, 4, 8",
+     "x-roundtrip": true,
+     "description": "Screen-space samples. Samples of the screen-space reflection and occlusion",
+     "x-tier": "advanced",
+     "x-group": "title-quality",
+     "x-maturity": "supported"
+    },
+    "transfer_queues_enabled": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].transfer_queues_enabled",
+     "x-lmb": "graphics.game.transfer_queues_enabled",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Transfer queues. Lets the title use its transfer queues",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "tree_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tree_quality",
+     "x-lmb": "graphics.game.tree_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Tree quality. Quality of trees",
+     "x-tier": "advanced",
+     "x-group": "world-density",
+     "x-maturity": "supported"
+    },
+    "tree_tessellation_enabled": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tree_tessellation_enabled",
+     "x-lmb": "graphics.game.tree_tessellation_enabled",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Tree tessellation. Tessellation of trees",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "imposter_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].imposter_quality",
+     "x-lmb": "graphics.game.imposter_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Imposter quality. Quality of imposters (flat stand-ins for distant objects)",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "vehicle_lod_bias": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": -1.0,
+       "maximum": 1.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].vehicle_lod_bias",
+     "x-lmb": "graphics.game.vehicle_lod_bias",
+     "x-doc": "default, -1, -0",
+     "x-roundtrip": true,
+     "description": "Vehicle detail bias. Detail bias of vehicles",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "vehicle_max_texture_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].vehicle_max_texture_quality",
+     "x-lmb": "graphics.game.vehicle_max_texture_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Vehicle texture limit. Highest texture quality of vehicles",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "vehicle_texture_limit"
+     ]
+    },
+    "vehicle_hd_count": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].vehicle_hd_count",
+     "x-lmb": "graphics.game.vehicle_hd_count",
+     "x-doc": "default, 0, 1, 2, 3, 4, 6, 8",
+     "x-roundtrip": true,
+     "description": "High-detail vehicles. Vehicles in high detail at once",
+     "x-tier": "advanced",
+     "x-group": "world-density",
+     "x-maturity": "supported"
+    },
+    "volumetrics_lighting_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].volumetrics_lighting_quality",
+     "x-lmb": "graphics.game.volumetrics_lighting_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Volumetric lighting quality. Quality of the lighting of volumetric effects",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "volumetrics_raymarch_resolution_unclamped": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].volumetrics_raymarch_resolution_unclamped",
+     "x-lmb": "graphics.game.volumetrics_raymarch_resolution_unclamped",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Volumetric full resolution. Ray marching of volumetric effects at an unclamped resolution",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "water_lighting_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].water_lighting_quality",
+     "x-lmb": "graphics.game.water_lighting_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Water lighting quality. Quality of the lighting of water",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "water_reflection_res_x": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        256,
+        512,
+        1024,
+        2048
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].water_reflection_res_x",
+     "x-lmb": "graphics.game.water_reflection_res_x",
+     "x-doc": "default, 256, 512, 1024, 2048",
+     "x-roundtrip": true,
+     "description": "Water reflection width. Width of the water reflection",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "water_reflection_res_y": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        128,
+        256,
+        512,
+        1024
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].water_reflection_res_y",
+     "x-lmb": "graphics.game.water_reflection_res_y",
+     "x-doc": "default, 128, 256, 512, 1024",
+     "x-roundtrip": true,
+     "description": "Water reflection height. Height of the water reflection",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "water_reflection_ssr": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].water_reflection_ssr",
+     "x-lmb": "graphics.game.water_reflection_ssr",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Water screen-space reflection. Screen-space reflections on water",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "water_simulation_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].water_simulation_quality",
+     "x-lmb": "graphics.game.water_simulation_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Water simulation quality. Quality of the water simulation",
+     "x-tier": "advanced",
+     "x-group": "world-density",
+     "x-maturity": "supported"
+    },
+    "water_surface_wave_sim_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].water_surface_wave_sim_quality",
+     "x-lmb": "graphics.game.water_surface_wave_sim_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Water wave simulation. Quality of the water surface wave simulation",
+     "x-tier": "advanced",
+     "x-group": "world-density",
+     "x-maturity": "supported"
+    },
+    "water_tessellation_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].water_tessellation_quality",
+     "x-lmb": "graphics.game.water_tessellation_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Water tessellation. Tessellation of water",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "weapon_max_texture_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].weapon_max_texture_quality",
+     "x-lmb": "graphics.game.weapon_max_texture_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Weapon texture limit. Highest texture quality of weapons",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "weapon_texture_limit"
+     ]
+    },
+    "world_height_shadow_quality": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].world_height_shadow_quality",
+     "x-lmb": "graphics.game.world_height_shadow_quality",
+     "x-doc": "default, 0, 1, 2, 3",
+     "x-roundtrip": true,
+     "description": "Height-map shadow quality. Quality of the world height-map shadows",
+     "x-tier": "advanced",
+     "x-group": "lighting-shadows",
+     "x-maturity": "supported"
+    },
+    "map_msaa": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].map_msaa",
+     "x-lmb": "graphics.game.map_msaa",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Map multisampling. Multisampling of the map",
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "vrs_enabled": {
+     "type": "string",
+     "enum": [
+      "default",
+      "off",
+      "on"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].vrs_enabled",
+     "x-lmb": "graphics.game.vrs_enabled",
+     "x-doc": "default, off, on",
+     "x-roundtrip": true,
+     "description": "Variable-rate shading. Variable-rate shading",
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported"
+    },
+    "timecycle_quality": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].timecycle_quality",
+     "x-lmb": "graphics.game.timecycle_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Time-of-day quality. Quality of the time-of-day effects",
+     "x-tier": "advanced",
+     "x-group": "world-density",
+     "x-maturity": "supported"
+    },
+    "manual_mip_bias": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": -2.0,
+       "maximum": 1.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "default": "default",
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].manual_mip_bias",
+     "x-lmb": "graphics.game.manual_mip_bias",
+     "x-doc": "default, -2, -1, -0",
+     "x-roundtrip": true,
+     "description": "Texture level bias. Texture level bias added by hand (below 0 sharper, above 0 blurrier)",
+     "x-tier": "advanced",
+     "x-group": "title-quality",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_level_bias"
+     ]
+    },
+    "frame_warp_reach": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ],
+     "default": "default",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].frame_warp_reach",
+     "x-lmb": "graphics.game.frame_warp_reach",
+     "x-doc": "",
+     "x-roundtrip": true,
+     "description": "Frame-warp reach. Shipped with no documented value set",
+     "x-note": "No documented value set; any value the title accepts is passed through.",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported"
+    },
+    "object_detail_distance": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 16.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].lod_scale",
+     "x-lmb": "graphics.game.lod_scale",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Alias of `lod_scale` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "object_detail_distance"
+     ],
+     "x-alias-of": "lod_scale"
+    },
+    "texture_distance_all": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_global",
+     "x-lmb": "graphics.game.tex_lod_scale_global",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_global` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_all"
+     ],
+     "x-alias-of": "tex_lod_scale_global"
+    },
+    "texture_distance_high_mat": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_mat_high",
+     "x-lmb": "graphics.game.tex_lod_scale_mat_high",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_mat_high` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_high_mat"
+     ],
+     "x-alias-of": "tex_lod_scale_mat_high"
+    },
+    "texture_distance_medium_mat": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_mat_med",
+     "x-lmb": "graphics.game.tex_lod_scale_mat_med",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_mat_med` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_medium_mat"
+     ],
+     "x-alias-of": "tex_lod_scale_mat_med"
+    },
+    "texture_distance_low_mat": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_mat_low",
+     "x-lmb": "graphics.game.tex_lod_scale_mat_low",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_mat_low` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_low_mat"
+     ],
+     "x-alias-of": "tex_lod_scale_mat_low"
+    },
+    "texture_distance_far_1": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        16
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_slod1",
+     "x-lmb": "graphics.game.tex_lod_scale_slod1",
+     "x-doc": "default, 1, 2, 3, 4, 6, 8, 16",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_slod1` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_far_1"
+     ],
+     "x-alias-of": "tex_lod_scale_slod1"
+    },
+    "texture_distance_far_2": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        16,
+        32
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_slod2",
+     "x-lmb": "graphics.game.tex_lod_scale_slod2",
+     "x-doc": "default, 2, 4, 6, 8, 12, 16, 32",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_slod2` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_far_2"
+     ],
+     "x-alias-of": "tex_lod_scale_slod2"
+    },
+    "texture_distance_far_3": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        4,
+        8,
+        12,
+        16,
+        24,
+        32,
+        64
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_slod3",
+     "x-lmb": "graphics.game.tex_lod_scale_slod3",
+     "x-doc": "default, 4, 8, 12, 16, 24, 32, 64",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_slod3` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_far_3"
+     ],
+     "x-alias-of": "tex_lod_scale_slod3"
+    },
+    "texture_distance_far_4": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        8,
+        16,
+        24,
+        32,
+        48,
+        64,
+        128
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_slod4",
+     "x-lmb": "graphics.game.tex_lod_scale_slod4",
+     "x-doc": "default, 8, 16, 24, 32, 48, 64, 128",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_slod4` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_far_4"
+     ],
+     "x-alias-of": "tex_lod_scale_slod4"
+    },
+    "texture_distance_distant": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_lod",
+     "x-lmb": "graphics.game.tex_lod_scale_lod",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_lod` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_distant"
+     ],
+     "x-alias-of": "tex_lod_scale_lod"
+    },
+    "texture_distance_hd_models": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_hd",
+     "x-lmb": "graphics.game.tex_lod_scale_hd",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_hd` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_hd_models"
+     ],
+     "x-alias-of": "tex_lod_scale_hd"
+    },
+    "texture_distance_lone_hd": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_orphan_hd",
+     "x-lmb": "graphics.game.tex_lod_scale_orphan_hd",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_orphan_hd` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_lone_hd"
+     ],
+     "x-alias-of": "tex_lod_scale_orphan_hd"
+    },
+    "texture_distance_buildings": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_buildings",
+     "x-lmb": "graphics.game.tex_lod_scale_buildings",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_buildings` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_buildings"
+     ],
+     "x-alias-of": "tex_lod_scale_buildings"
+    },
+    "texture_distance_objects": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0.0,
+       "maximum": 128.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].tex_lod_scale_objects",
+     "x-lmb": "graphics.game.tex_lod_scale_objects",
+     "x-doc": "default, 0",
+     "x-roundtrip": true,
+     "description": "Alias of `tex_lod_scale_objects` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_distance_objects"
+     ],
+     "x-alias-of": "tex_lod_scale_objects"
+    },
+    "decoration_texture_shift": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].decoration_resolution_shift",
+     "x-lmb": "graphics.game.decoration_resolution_shift",
+     "x-doc": "default, 0, 1, 2, 3",
+     "x-roundtrip": true,
+     "description": "Alias of `decoration_resolution_shift` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "effects",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "decoration_texture_shift"
+     ],
+     "x-alias-of": "decoration_resolution_shift"
+    },
+    "texture_level_bias": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": -2.0,
+       "maximum": 1.0
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-note": "Range from the setting's documentation; the shipped settings.ini truncates the list.",
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].manual_mip_bias",
+     "x-lmb": "graphics.game.manual_mip_bias",
+     "x-doc": "default, -2, -1, -0",
+     "x-roundtrip": true,
+     "description": "Alias of `manual_mip_bias` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "title-quality",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_level_bias"
+     ],
+     "x-alias-of": "manual_mip_bias"
+    },
+    "texture_upgrades_a_frame": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "enum": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        40
+       ]
+      },
+      {
+       "const": "default"
+      }
+     ],
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].max_tex_upgrades_per_frame",
+     "x-lmb": "graphics.game.max_tex_upgrades_per_frame",
+     "x-doc": "default, 1, 2, 5, 10, 20, 40",
+     "x-roundtrip": true,
+     "description": "Alias of `max_tex_upgrades_per_frame` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "texture_upgrades_a_frame"
+     ],
+     "x-alias-of": "max_tex_upgrades_per_frame"
+    },
+    "people_texture_limit": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].ped_max_texture_quality",
+     "x-lmb": "graphics.game.ped_max_texture_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Alias of `ped_max_texture_quality` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "people_texture_limit"
+     ],
+     "x-alias-of": "ped_max_texture_quality"
+    },
+    "people_props_texture_limit": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].ped_prop_max_texture_quality",
+     "x-lmb": "graphics.game.ped_prop_max_texture_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Alias of `ped_prop_max_texture_quality` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "people_props_texture_limit"
+     ],
+     "x-alias-of": "ped_prop_max_texture_quality"
+    },
+    "vehicle_texture_limit": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].vehicle_max_texture_quality",
+     "x-lmb": "graphics.game.vehicle_max_texture_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Alias of `vehicle_max_texture_quality` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "vehicle_texture_limit"
+     ],
+     "x-alias-of": "vehicle_max_texture_quality"
+    },
+    "weapon_texture_limit": {
+     "type": "string",
+     "enum": [
+      "default",
+      "low",
+      "medium",
+      "high",
+      "ultra"
+     ],
+     "x-target": "runtime-config",
+     "x-env": null,
+     "x-vodka": "settings.ini[untested].weapon_max_texture_quality",
+     "x-lmb": "graphics.game.weapon_max_texture_quality",
+     "x-doc": "default, low, medium, high, ultra",
+     "x-roundtrip": true,
+     "description": "Alias of `weapon_max_texture_quality` (newer larp-lineage name).",
+     "x-tier": "advanced",
+     "x-group": "geometry-streaming",
+     "x-maturity": "supported",
+     "x-aliases": [
+      "weapon_texture_limit"
+     ],
+     "x-alias-of": "weapon_max_texture_quality"
+    }
+   }
+  },
+  "overrides": {
+   "type": "object",
+   "description": "Raw LARP_* environment entries, exported verbatim after the section keys. The escape hatch for anything this schema does not model.",
+   "propertyNames": {
+    "pattern": "^LARP_[A-Z0-9_]+$"
+   },
+   "additionalProperties": {
+    "type": [
+     "string",
+     "integer",
+     "number",
+     "boolean"
+    ]
+   },
+   "default": {}
+  },
+  "profile": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "A named overlay: only the keys present are replaced, everything else is inherited.",
+   "properties": {
+    "extends": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "description": {
+     "type": "string"
+    },
+    "runtime": {
+     "$ref": "#/$defs/runtime"
+    },
+    "graphics": {
+     "$ref": "#/$defs/graphics"
+    },
+    "frame": {
+     "$ref": "#/$defs/frame"
+    },
+    "memory": {
+     "$ref": "#/$defs/memory"
+    },
+    "shaders": {
+     "$ref": "#/$defs/shaders"
+    },
+    "input": {
+     "$ref": "#/$defs/input"
+    },
+    "mods": {
+     "$ref": "#/$defs/mods"
+    },
+    "compat": {
+     "$ref": "#/$defs/compat"
+    }
+   }
+  }
+ },
+ "x-gozvi": {
+  "spec_version": 1,
+  "file_name": "gozvi.toml",
+  "env_clear_list": [
+   "LARP_FRAME_PACING",
+   "LARP_HDR_PAPER_WHITE",
+   "LARP_RR_RAW",
+   "LARP_ANISO_16",
+   "LARP_FULL_REFLECTIONS",
+   "LARP_SECONDARY_MIP_BIAS"
+  ],
+  "env_clear_source": "upstream 0.9.1 README, Optional environment variables: each row that says the Windows launcher clears the variable.",
+  "env_passthrough": [
+   "LARP_ADAPTIVE_MIP_LIMITS",
+   "LARP_ANISO_16",
+   "LARP_ASYNC_RESIDENT",
+   "LARP_AUDIO_LOGICAL_CAP",
+   "LARP_AUDIO_MIXER_DEMOTE",
+   "LARP_AUDIO_PACER_HIRES",
+   "LARP_AUDIO_PRIO",
+   "LARP_AUDIO_SPATIAL_PCM",
+   "LARP_AUDIO_TELEMETRY",
+   "LARP_AUDIO_TIMING",
+   "LARP_BG_ECORES",
+   "LARP_BOOST_CAP",
+   "LARP_BUDGET_ZERO_AT_CLOSE",
+   "LARP_BUFFER_SEQ_ISOLATE",
+   "LARP_CACHE_DIR",
+   "LARP_CARD_CLOCK",
+   "LARP_CONTROLS",
+   "LARP_COPY_MEMO",
+   "LARP_COPY_SLABS_MB",
+   "LARP_CORES",
+   "LARP_CS_SPIN_FLOOR",
+   "LARP_D3D12_BG_MODE",
+   "LARP_DEEP_BARRIERS",
+   "LARP_DEFERRED_DRAIN",
+   "LARP_DESC_WAIT_ON_ADDR",
+   "LARP_DISCARD_ZERO",
+   "LARP_DLSS_KEEP_SR",
+   "LARP_DLSS_RR_SCALE",
+   "LARP_DOF",
+   "LARP_DRAW_BORROW_FED",
+   "LARP_DSTORAGE_BARRIER_PRIO",
+   "LARP_DSTORAGE_FAST_EMPTY_PROBE",
+   "LARP_DSTORAGE_LOW_IO_PRIO",
+   "LARP_DSTORAGE_SHIELD",
+   "LARP_DSTORAGE_SKIP_EMPTY_WAKE",
+   "LARP_FG_BACKEND",
+   "LARP_FILL_AT_CLOSE",
+   "LARP_FIXUP_MISS_REPORT",
+   "LARP_FIX_BOUND_SPLIT_RENDER_RES",
+   "LARP_FRAME_CAP",
+   "LARP_FRAME_GENERATOR",
+   "LARP_FRAME_PACING",
+   "LARP_FRAME_PACING_FPS",
+   "LARP_FULL_REFLECTIONS",
+   "LARP_GPU_UNTILE_SW4KB",
+   "LARP_GUEST_LARGE_PAGES",
+   "LARP_HDR",
+   "LARP_HDR_AUTO",
+   "LARP_HDR_MAX_NITS",
+   "LARP_HDR_PAPER_WHITE",
+   "LARP_HDR_SHOTS",
+   "LARP_HDR_TONEMAP",
+   "LARP_HDR_VIGNETTE",
+   "LARP_HELPER_AT_ENTRY",
+   "LARP_HITCH_MS",
+   "LARP_HOST_BOUNDED_REAP",
+   "LARP_HOST_OFFLOCK_PREP",
+   "LARP_HOST_RAM_FLOOR_MB",
+   "LARP_INFLATE_CACHE_MB",
+   "LARP_IN_WORLD_PIPELINE_WORKERS",
+   "LARP_JOINWAKE_5DF640",
+   "LARP_JOIN_WAKE",
+   "LARP_KEEP_DRAWN_PIPELINES",
+   "LARP_KEEP_GRAPHICS_PIPELINES",
+   "LARP_KEEP_LASTING_PIPELINES",
+   "LARP_LAZY_PIPELINES",
+   "LARP_LIGHTING_SPLIT_4WAY",
+   "LARP_LOG_HITCH_DETAIL",
+   "LARP_MAIN_PRIO",
+   "LARP_MESH_DRAIN",
+   "LARP_MFG_UNLOCKER",
+   "LARP_MFG_UNLOCKER_DLL",
+   "LARP_MIPS_FAST_EMPTY_DRAIN",
+   "LARP_MIXED_INPUT",
+   "LARP_NATIVE_FENCE_WAIT",
+   "LARP_OWNED",
+   "LARP_PACKFILE_CACHE",
+   "LARP_PAD_PARTIAL_TRIGGER",
+   "LARP_PHASE_AWARE_SPIN",
+   "LARP_PIPELINE_BANNER",
+   "LARP_PLACE_VALUES",
+   "LARP_PLANE_MAIN_HEAP",
+   "LARP_PREWARM_TIER",
+   "LARP_PSO_IDLE_HYDRATE",
+   "LARP_RAM_TRIM",
+   "LARP_READONLY_EXTENT_CACHE",
+   "LARP_RECOMP",
+   "LARP_RECOMP_TUPDATE_OPT",
+   "LARP_RECORDER_WORKERS",
+   "LARP_REFLEX_CPU_SLEEP",
+   "LARP_REGIONS_SEQLOCK",
+   "LARP_RESET_TARGET_VIEWS",
+   "LARP_RESOLUTION",
+   "LARP_RR_CHECK",
+   "LARP_RR_HOLD_FRAMES",
+   "LARP_RR_IN_ORDER",
+   "LARP_RR_PREWARM_SR",
+   "LARP_RR_RAW",
+   "LARP_RR_SPECULAR_MOTION",
+   "LARP_RT_OWN_COMPACTION",
+   "LARP_S3_FAST_CLEAR",
+   "LARP_SCRIPT_GUARD",
+   "LARP_SECONDARY_MIP_BIAS",
+   "LARP_SENDPREP",
+   "LARP_SHADER_DENSE_USER_DATA",
+   "LARP_SHADER_REPLACE",
+   "LARP_SHADER_TUNE_JSON",
+   "LARP_SHED_DXIL",
+   "LARP_SKIP_PIPELINES",
+   "LARP_SLOW_SUBMIT_MS",
+   "LARP_SMT_POLICY",
+   "LARP_SNAPSHOT_SCATTER",
+   "LARP_SNAPSHOT_WIPE",
+   "LARP_STACKS_AT_KILL",
+   "LARP_STREAM_SCORE",
+   "LARP_STREAM_SPEED_RULE",
+   "LARP_SUBMIT_PHASE_CLOCKS",
+   "LARP_SUBRENDER_CAP",
+   "LARP_SUBRENDER_UNLOCK_WAKE",
+   "LARP_SUBRENDER_WORKERS",
+   "LARP_SYSDEP_EXACT_WAKE",
+   "LARP_SYSDEP_LINKED_RECHECK",
+   "LARP_TABLE_MEMO",
+   "LARP_TEXEVENTS_OURS_ASYNC",
+   "LARP_TEXTURE_BIAS",
+   "LARP_TEX_UPLOAD_BOUND_MB",
+   "LARP_THIN_PRIORITY",
+   "LARP_TITLE_WATCHDOG",
+   "LARP_TTAS_SPINFIX",
+   "LARP_TUPDATE_JOB_TRACE",
+   "LARP_V2_ALLOC_RECYCLE",
+   "LARP_V2_BIND_DEDUP",
+   "LARP_V2_DESC_FAST",
+   "LARP_V2_NARROW_RT_BARRIERS",
+   "LARP_W4_GUEST_READ_FAST",
+   "LARP_W4_PLACED_SRV_CACHE",
+   "LARP_W4_STAGE_ELIDE",
+   "LARP_WCDEMAND_FAST",
+   "LARP_WC_KEEP",
+   "LARP_XMEM_LAZY_COMMIT"
+  ],
+  "env_passthrough_source": "Union of the 107 LARP_* names the base project's launcher hands straight through (bin/larp-launcher.exe, run-v1 'inherit' table) and all 33 LARP_* rows in the upstream layer's README troubleshooting table.",
+  "precedence": [
+   "overrides",
+   "sections",
+   "profiles (layered over sections)",
+   "inherited environment"
+  ],
+  "precedence_note": "Inherited LARP_* values only win when runtime.clear_inherited_env is false; an [overrides] entry always wins over a section key.",
+  "title_keys": "graphics.title holds the 102 title-quality ids both projects share.",
+  "tiers": [
+   "basic",
+   "advanced"
+  ],
+  "basic_keys": [
+   "frame.generation",
+   "frame.lock_frame_rate",
+   "frame.rate",
+   "frame.vsync",
+   "graphics.depth_of_field",
+   "graphics.display_mode",
+   "graphics.hdr",
+   "graphics.motion_blur",
+   "graphics.quality_preset",
+   "graphics.resolution",
+   "graphics.texture_detail",
+   "graphics.upscaler",
+   "graphics.upscaler_mode",
+   "graphics.vignette"
+  ],
+  "groups": [
+   {
+    "id": "output",
+    "label": "Output and display"
+   },
+   {
+    "id": "upscaling",
+    "label": "Upscaling, frame generation and latency"
+   },
+   {
+    "id": "frame-pacing",
+    "label": "Frame pacing and the frame-rate cap"
+   },
+   {
+    "id": "lighting-shadows",
+    "label": "Lighting and shadows"
+   },
+   {
+    "id": "geometry-streaming",
+    "label": "Geometry and streaming"
+   },
+   {
+    "id": "world-density",
+    "label": "World density and detail"
+   },
+   {
+    "id": "effects",
+    "label": "Screen effects"
+   },
+   {
+    "id": "memory-budget",
+    "label": "Memory budget"
+   },
+   {
+    "id": "shaders-pipelines",
+    "label": "Shaders and pipelines"
+   },
+   {
+    "id": "cpu-threads",
+    "label": "CPU and threads"
+   },
+   {
+    "id": "input",
+    "label": "Input"
+   },
+   {
+    "id": "mods",
+    "label": "Mods"
+   },
+   {
+    "id": "runtime",
+    "label": "Paths and diagnostics"
+   },
+   {
+    "id": "presets",
+    "label": "Quality presets"
+   },
+   {
+    "id": "compat",
+    "label": "Alias output"
+   },
+   {
+    "id": "title-quality",
+    "label": "Title quality (advanced)"
+   }
+  ],
+  "presets": {
+   "quality": {
+    "key": "graphics.quality_preset",
+    "values": [
+     "performance",
+     "balanced",
+     "quality",
+     "cinematic",
+     "custom"
+    ],
+    "bundles": {
+     "performance": {
+      "graphics.upscaler_mode": "performance",
+      "graphics.texture_detail": "1 level down",
+      "graphics.crowd_density": "75%",
+      "graphics.traffic_density": "75%",
+      "graphics.heat_haze": false,
+      "frame.generation": "2x"
+     },
+     "balanced": {
+      "graphics.upscaler_mode": "balanced",
+      "graphics.texture_detail": "full",
+      "graphics.crowd_density": "100%",
+      "graphics.traffic_density": "100%",
+      "graphics.heat_haze": true,
+      "frame.generation": "2x"
+     },
+     "quality": {
+      "graphics.upscaler_mode": "quality",
+      "graphics.texture_detail": "full",
+      "graphics.crowd_density": "150%",
+      "graphics.traffic_density": "150%",
+      "graphics.heat_haze": true,
+      "frame.generation": "2x"
+     },
+     "cinematic": {
+      "graphics.upscaler_mode": "native",
+      "graphics.texture_detail": "full",
+      "graphics.crowd_density": "150%",
+      "graphics.traffic_density": "150%",
+      "graphics.heat_haze": true,
+      "frame.generation": "off"
+     }
+    },
+    "rule": "Applying a preset writes every key in its bundle, then sets quality_preset to that name. Any later change to a key in any bundle sets quality_preset to custom. The launcher and `migrate.py apply-preset` implement it from this table only, and validate.py refuses a named preset whose bundled keys disagree with it."
+   }
+  },
+  "maturity_levels": {
+   "supported": "works on this machine",
+   "unverified": "no evidence it engages here; it may work elsewhere",
+   "inert": "no reader at all; writing it changes nothing"
+  },
+  "aliases": {
+   "policy": "Canonical names stay (the base project is the merge base). On read every alias is accepted and mapped to its canonical key. On write the canonical name is emitted, plus the alias when compat.emit_alias_keys is true.",
+   "newer_schema_count": 21,
+   "newer_schema": {
+    "object_detail_distance": "lod_scale",
+    "texture_distance_all": "tex_lod_scale_global",
+    "texture_distance_high_mat": "tex_lod_scale_mat_high",
+    "texture_distance_medium_mat": "tex_lod_scale_mat_med",
+    "texture_distance_low_mat": "tex_lod_scale_mat_low",
+    "texture_distance_far_1": "tex_lod_scale_slod1",
+    "texture_distance_far_2": "tex_lod_scale_slod2",
+    "texture_distance_far_3": "tex_lod_scale_slod3",
+    "texture_distance_far_4": "tex_lod_scale_slod4",
+    "texture_distance_distant": "tex_lod_scale_lod",
+    "texture_distance_hd_models": "tex_lod_scale_hd",
+    "texture_distance_lone_hd": "tex_lod_scale_orphan_hd",
+    "texture_distance_buildings": "tex_lod_scale_buildings",
+    "texture_distance_objects": "tex_lod_scale_objects",
+    "decoration_texture_shift": "decoration_resolution_shift",
+    "texture_level_bias": "manual_mip_bias",
+    "texture_upgrades_a_frame": "max_tex_upgrades_per_frame",
+    "people_texture_limit": "ped_max_texture_quality",
+    "people_props_texture_limit": "ped_prop_max_texture_quality",
+    "vehicle_texture_limit": "vehicle_max_texture_quality",
+    "weapon_texture_limit": "weapon_max_texture_quality"
+   },
+   "source": "GTA GozVI/runners/issues.json issue runners-001, verified against the live CNF-Larp-Community settings.ini (105 keys, all 21 new names present)."
+  },
+  "frame_rate_presets": [
+   30,
+   60,
+   120,
+   240,
+   360,
+   480,
+   600,
+   720
+  ],
+  "frame_rate_ceiling": 720,
+  "frame_rate_ceiling_source": "Stated by the person (handoff.md ruling 11): the frame-rate limit and the desired frame rate go up to 720. A value above it is an error in validate.py and a refusal in the CLI and the migrator, never a silent clamp to 720.",
+  "frame_rate_uncapped": 0,
+  "assumed_panel_hz": 240,
+  "assumed_panel_source": "Reported by the person's brief, not measured: no file on this machine records the panel's refresh rate. Presets above it (360, 480, 600, 720) cannot be presented on this rig and exist for future panels and testing.",
+  "unmodelled_values": "Anything not listed here belongs in [overrides] as a raw LARP_* entry."
+ }
+}

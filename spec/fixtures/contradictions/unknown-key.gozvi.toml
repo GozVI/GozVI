@@ -1,0 +1,4 @@
+# A key nobody documents: must be a loud error, never a silent pass-through.
+schema = 1
+[graphics]
+texture_detail_mars = "full"

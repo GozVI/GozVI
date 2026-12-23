@@ -1,0 +1,8 @@
+{
+  "name": "capture-smoke",
+  "description": "Three shots with no key needed: proves the capture path inside a real run.",
+  "stages": [
+    {"type": "burst", "stage": "probe", "shots": 3, "interval_ms": 300},
+    {"type": "wait_exit", "stage": "run", "timeout": 60.0}
+  ]
+}

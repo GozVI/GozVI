@@ -1,0 +1,236 @@
+[
+  {
+    "file": "pass.log",
+    "label": "pass.log (three usable W-hold frames)",
+    "verdict": "pass",
+    "fails": [],
+    "min_captures": 3,
+    "captures": [
+      {
+        "path": "shots/001_w-hold_100224.png",
+        "stage": "w-hold",
+        "ok": true,
+        "flat": false,
+        "size": [
+          3840,
+          2160
+        ],
+        "method": "printwindow"
+      },
+      {
+        "path": "shots/002_w-hold_100231.png",
+        "stage": "w-hold",
+        "ok": true,
+        "flat": false,
+        "size": [
+          3840,
+          2160
+        ],
+        "method": "printwindow"
+      },
+      {
+        "path": "shots/003_w-hold_100238.png",
+        "stage": "w-hold",
+        "ok": true,
+        "flat": false,
+        "size": [
+          3840,
+          2160
+        ],
+        "method": "printwindow"
+      }
+    ]
+  },
+  {
+    "file": "pass.log",
+    "label": "pass.log with the folder required and none named",
+    "verdict": "fail",
+    "fails": [
+      "folder"
+    ],
+    "require_folder": true
+  },
+  {
+    "file": "pass_with_notes.log",
+    "verdict": "pass",
+    "fails": []
+  },
+  {
+    "file": "fail_refused.log",
+    "verdict": "fail",
+    "fails": [
+      "refusals"
+    ]
+  },
+  {
+    "file": "fail_variant_refused.log",
+    "verdict": "fail",
+    "fails": [
+      "refusals"
+    ]
+  },
+  {
+    "file": "fail_drops_persistent.log",
+    "verdict": "fail",
+    "fails": [
+      "drops"
+    ]
+  },
+  {
+    "file": "fail_drops_flapping.log",
+    "verdict": "fail",
+    "fails": [
+      "drops"
+    ]
+  },
+  {
+    "file": "fail_drops_regressed.log",
+    "verdict": "fail",
+    "fails": [
+      "drops"
+    ]
+  },
+  {
+    "file": "fail_no_signal.log",
+    "verdict": "fail",
+    "fails": [
+      "drops"
+    ]
+  },
+  {
+    "file": "fail_one_zero.log",
+    "verdict": "fail",
+    "fails": [
+      "drops"
+    ]
+  },
+  {
+    "file": "fail_folder_empty.log",
+    "verdict": "fail",
+    "fails": [
+      "folder"
+    ],
+    "expect_folder": "C:\\GozVI\\shaders\\replace"
+  },
+  {
+    "file": "fail_folder_never_read.log",
+    "verdict": "fail",
+    "fails": [
+      "folder"
+    ],
+    "expect_folder": "C:\\GozVI\\shaders\\replace"
+  },
+  {
+    "file": "fail_folder_usable_missing.log",
+    "verdict": "fail",
+    "fails": [
+      "folder"
+    ],
+    "expect_folder": "C:\\GozVI\\shaders\\replace"
+  },
+  {
+    "file": "fail_crash.log",
+    "verdict": "fail",
+    "fails": [
+      "signals"
+    ]
+  },
+  {
+    "file": "fail_no_captures.log",
+    "verdict": "fail",
+    "fails": [
+      "captures"
+    ],
+    "min_captures": 3,
+    "captures": []
+  },
+  {
+    "file": "fail_flat_captures.log",
+    "verdict": "fail",
+    "fails": [
+      "captures"
+    ],
+    "min_captures": 3,
+    "captures": [
+      {
+        "path": "shots/001_w-hold_100224.png",
+        "stage": "w-hold",
+        "ok": true,
+        "flat": true,
+        "size": [
+          3840,
+          2160
+        ],
+        "method": "printwindow"
+      },
+      {
+        "path": "shots/002_w-hold_100231.png",
+        "stage": "w-hold",
+        "ok": true,
+        "flat": true,
+        "size": [
+          3840,
+          2160
+        ],
+        "method": "printwindow"
+      },
+      {
+        "path": "shots/003_w-hold_100238.png",
+        "stage": "w-hold",
+        "ok": true,
+        "flat": true,
+        "size": [
+          3840,
+          2160
+        ],
+        "method": "printwindow"
+      }
+    ]
+  },
+  {
+    "file": "fail_blank_captures.log",
+    "verdict": "fail",
+    "fails": [
+      "captures"
+    ],
+    "min_captures": 3,
+    "captures": [
+      {
+        "path": "shots/001_w-hold_10001.png",
+        "stage": "w-hold",
+        "ok": true,
+        "flat": false,
+        "blank": true,
+        "size": [
+          3840,
+          2160
+        ],
+        "method": "printwindow"
+      },
+      {
+        "path": "shots/002_w-hold_10002.png",
+        "stage": "w-hold",
+        "ok": true,
+        "flat": false,
+        "blank": true,
+        "size": [
+          3840,
+          2160
+        ],
+        "method": "printwindow"
+      },
+      {
+        "path": "shots/003_w-hold_10003.png",
+        "stage": "w-hold",
+        "ok": true,
+        "flat": false,
+        "blank": true,
+        "size": [
+          3840,
+          2160
+        ],
+        "method": "printwindow"
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+# Neural Rendering and the MFG Unlocker cannot both be on (vtable slots).
+schema = 1
+[graphics]
+upscaler = "dlss"
+dlss_nr = true
+[frame]
+mfg_unlocker = "auto"

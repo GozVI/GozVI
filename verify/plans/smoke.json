@@ -1,0 +1,7 @@
+{
+  "name": "smoke",
+  "description": "No person, no game: run whatever is behind --runner to its exit and judge its console.",
+  "stages": [
+    {"type": "wait_exit", "stage": "run", "timeout": 300.0}
+  ]
+}

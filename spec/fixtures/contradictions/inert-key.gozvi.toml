@@ -1,0 +1,4 @@
+# Writes a key nothing reads: must warn instead of pretending it worked.
+schema = 1
+[graphics.title]
+texture_quality = "ultra"

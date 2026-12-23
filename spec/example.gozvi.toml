@@ -1,0 +1,280 @@
+# gozvi.toml — the one config both GozVI renderers read.
+#
+# Tailored to: RTX 4090 24 GB, Core Ultra 9 285K (24C), 31 GB RAM.
+# OUTPUT: 3840x2160 is confirmed from this machine's own settings.ini and vram-observed.json.
+# The panel's REFRESH RATE is not measured anywhere on disk; 240 Hz is the reported figure, and the
+# cap below sits on it. This install's own file currently holds `frame_rate = 120`. Frame-rate steps
+# are 30, 60, 120, 240, 360, 480, 600, 720, with 0 meaning uncapped: everything from 360 up needs a
+# panel faster than this one. HDR is on because this install runs `hdr = on`.
+#
+# Everything here is validated by validate.py against gozvi.schema.json. Values are exported as
+# LARP_* variables (see x-env on each schema field), written into the active runtime's own file, or
+# kept for the launcher only. [overrides] wins over everything else and is the escape hatch.
+
+schema = 1
+profile = "rig"
+
+[runtime]
+# Where the Xbox Series (GDK) game files live. Launcher-only: both runtimes start from this path.
+# Replace <games> with the folder that holds your own copy of the title.
+game_dir = "<games>\\GTA VI"
+# Saves, logs, screenshots. This is the runtime default; point it elsewhere if you want them elsewhere.
+data_dir = "%LOCALAPPDATA%\\larp\\data"
+# Shader and pipeline cache on the same fast volume as the game. Default shown.
+cache_dir = "%LOCALAPPDATA%\\larp\\cache"
+dlss_dir = "dlss"
+fsr_dir = "fsr"
+streamline_dir = "streamline"
+xess_dir = "xess"
+# Keep the six variables the upstream layer's launcher clears out of the way, so a stale shell value cannot
+# silently beat this file. Turn off only while debugging an override by hand.
+clear_inherited_env = true
+title_watchdog = true
+script_guard = true
+# Hardware breadcrumbs only while chasing a GPU crash; it costs a little performance.
+dred = "off"
+# Report frames of 65 ms or more, with the per-stage breakdown.
+hitch_ms = 65
+log_hitch_detail = false
+bg_ecores = true
+
+[graphics]
+display_mode = "borderless"
+monitor = "primary"
+resolution = "auto"
+hdr = "on"
+hdr_auto = true
+hdr_paper_white = 150
+hdr_max_nits = "display"
+hdr_tonemap = "game"
+upscaler = "dlss"
+upscaler_mode = "quality"
+upscaler_sharpening = 0.8
+upscaler_sharpener = "default"
+dlss_preset = "k"
+dlss_nr = false
+ray_reconstruction = "on"
+rr_raw = false
+rr_rt_blend = "auto"
+aniso_16 = true
+full_reflections = false
+secondary_mip_bias = "sharp"
+texture_detail = "full"
+manual_mip_bias = 0.0
+color_filter = 0
+vignette = true
+aim_vignette = true
+dark_edges = true
+heat_haze = true
+depth_of_field = true
+motion_blur = true
+rain_fix = true
+weather_fix = true
+hair_tile_shadows = true
+amd_glass_prepass = "auto"
+draw_scale = "150%"
+crowd_density = "150%"
+traffic_density = "150%"
+scaling_mode = "default"
+taa = "default"
+gamma = "default"
+# 3840x2160 is 16:9, so the ultrawide fixes stay off.
+ultrawide = false
+uw_map = "default"
+overlay = "off"
+overlay_scale = 100
+overlay_position = "top-left"
+overlay_opacity = 80
+
+[graphics.title]
+# The title's own quality settings — the same engine ids the upstream layer keeps in settings.ini [untested]
+# and the base project keeps under [graphics.game]. Ultra texture memory is free at 24 GB; the two settings
+# that cost more than they show here are quad tessellation and full-res overhead.
+# graphics_quality_preset, directional_shadow_quality and global_illumination_quality mirror
+# this install's own file.
+# graphics_quality_preset and texture_quality are mirrored from his file even though both are
+# marked INERT (no reader): the validator warns about them on purpose.
+graphics_quality_preset = 1
+directional_shadow_quality = "high"
+texture_quality = "ultra"
+texture_streaming_quality = "ultra"
+max_tex_upgrades_per_frame = 40
+reflection_quality = "high"
+rt_local_shadows = "ultra"
+rt_directional_shadows = "high"
+shadow_soft_shadows = "high"
+water_reflection_res_x = 2048
+water_reflection_res_y = 1024
+tree_tessellation_enabled = "off"
+tree_quality = "ultra"
+vehicle_hd_count = 4
+volumetrics_quality = "high"
+global_illumination_quality = "high"
+
+[frame]
+# Presented-frame target. Presets: 30, 60, 120, 240, 360, 480, 600, 720; 0 = uncapped. This file
+# takes the reported panel ceiling (240) while the install's own settings.ini holds 120. The presets
+# above 240 exist for faster panels and for testing - the launcher should flag them on this rig.
+rate = 240
+# The cap above is authoritative: the launcher applies it verbatim instead of substituting auto,
+# unlimited or a panel-derived value.
+lock_frame_rate = true
+# What the title is told to aim for, beside the cap. neither project has a reader for it yet; this is
+# the slot, not a working throttle. His file carries 60.
+desired_frame_rate = 60
+pacing = "smooth"
+pacing_fps = "auto"
+# His install runs 4x with the MFG Unlocker, so this profile does too. GozVI's shipped default
+# is 2x, which works without the unlocker; 4x here is a deliberate mirror of the live setup.
+generation = "4x"
+generator = "dlss"
+mfg_unlocker = "auto"
+reflex = "on"
+reflex_cpu_sleep = "auto"
+sl_reflex_sleep = "auto"
+sl_reflex_limit = 0
+reflex_with_xefg = false
+vsync = "off"
+no_tearing = "default"
+sync_interval = 1
+background_fps = 30
+swapchain_buffers = 3
+frame_warp = false
+fg_hudless = "auto"
+xess_fg = "off"
+
+[memory]
+card_budget = "default"
+vram_limit = "off"
+stream_budget = "default"
+kept_textures = 2048
+arena_keep = true
+budget_zero_at_close = true
+residency_priority = "default"
+residency_idle_low = false
+# The upstream layer's README suggests 768 MiB on a 31 GB machine before optional GPU copies are skipped.
+host_ram_floor_mb = 768
+dxcache_ws_trim = "once"
+dxcache_max_age_s = 95
+driver_cache_warm = false
+low_memory = false
+prewarm_tier = "full"
+filled_levels = false
+dstorage_shield = true
+dstorage_barrier_prio = true
+preload_threads = "high"
+async_resident = true
+memory_saver = true
+
+[shaders]
+replace = "auto"
+replace_dir = "shader-replace"
+prepare_mode = "full"
+prepare_pipelines = true
+lazy_pipelines = false
+keep_graphics_pipelines = "base"
+# 24 cores: startup compilation is the dominant cost on the first run of a new build.
+pipeline_workers = 12
+in_world_pipeline_workers = 2
+pipeline_wait = "full"
+pipeline_hold = "all"
+pso_idle_hydrate = true
+cut_pso_preload = false
+shader_loop_limit = "default"
+# Nullable keys are written by leaving them out; TOML has no null.
+# shader_tune_json = "tuning.json"
+# dxc = "<folder holding dxc>\dxcompiler.dll"
+
+[input]
+keyboard_mouse = true
+sensitivity = 1.0
+aim_sensitivity = 0.0015
+invert_y = false
+native_aim = true
+menu_mouse = true
+prompts = "auto"
+pad_hides_cursor = true
+mouse_raw_batch = false
+mouse_raw_thread = false
+mixed_input = true
+keyboard_driving = true
+vehicle_auto_center = "auto"
+vehicle_camera = "menu"
+walk_scale = 0.3
+sprint_mode = "tap"
+aircraft_tenkeyless = false
+wheel_weapon_switch = true
+first_person = false
+first_person_fov = 70
+
+[input.buttons]
+MoveUp = "W"
+MoveDown = "S"
+MoveLeft = "A"
+MoveRight = "D"
+RT = "Mouse1"
+LT = "Mouse2"
+RB = "Q"
+LB = "Tab"
+A = "Shift, Enter"
+B = "R, Backspace"
+X = "Space"
+Y = "F"
+LS = "Ctrl"
+RS = "C, Mouse3"
+Menu = "Esc"
+View = "V"
+
+[input.actions]
+INPUT_RELOAD = "R"
+INPUT_VEH_HANDBRAKE = "Space"
+INPUT_VEH_HEADLIGHT_NEXT = "H"
+INPUT_DIVE = "none, Ctrl"
+"Axis INPUT_VEH_FLY_PITCH_UD" = "Num5, Num8"
+
+[mods]
+enabled = true
+dir = "mods"
+dir_only = false
+clean_launch = true
+vise = true
+
+# Named overlays. Only the keys present are replaced; everything else is inherited from above.
+[profiles.rig]
+description = "The values above, as a profile so `profile = \"rig\"` and extends = \"rig\" resolve."
+
+[profiles.cinematic]
+description = "Photo mode and cutscene capture: quality over latency."
+[profiles.cinematic.graphics]
+upscaler_mode = "native"
+overlay = "off"
+[profiles.cinematic.frame]
+generation = "off"
+
+[profiles.benchmark]
+description = "A/B measurement: overlays on, frame generation off, no pacing."
+[profiles.benchmark.graphics]
+overlay = "full"
+[profiles.benchmark.frame]
+generation = "off"
+pacing = "off"
+
+[profiles.handheld]
+extends = "rig"
+description = "32 GB-class machine or a laptop 4090: drop the texture bill before anything else."
+[profiles.handheld.graphics]
+texture_detail = "1 level down"
+[profiles.handheld.memory]
+kept_textures = 1024
+host_ram_floor_mb = 512
+
+[compat]
+# Write the newer larp-lineage names beside the canonical ones when GozVI generates settings.ini,
+# so the same file also opens correctly in a newer build instead of silently defaulting 21 keys.
+emit_alias_keys = true
+
+[overrides]
+# Raw LARP_* entries for anything the schema does not model. Exported last, so they win.
+# both projects accept these; both launchers hand unmatched LARP_* names straight through.
+LARP_RR_HOLD_FRAMES = 8
+LARP_STREAM_SPEED_RULE = "soft"

@@ -1,0 +1,9 @@
+# Says 'quality' but carries cinematic-class values: must be refused as custom.
+schema = 1
+[graphics]
+quality_preset = "quality"
+upscaler_mode = "native"
+texture_detail = "full"
+crowd_density = "150%"
+traffic_density = "150%"
+heat_haze = true

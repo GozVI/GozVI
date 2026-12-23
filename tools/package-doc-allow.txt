@@ -1,0 +1,59 @@
+# References a shipped document may make to paths this archive does not carry.
+#
+# tools/package.py refuses an archive whose documents name a file the archive does not hold
+# (exit 4). Some shipped documents describe the two upstream projects, the reader's own machine,
+# or an artefact published beside the archive rather than inside it. Each one is listed here with
+# what it is and why this archive is not its home. The list and its reasons print on every build.
+#
+# One entry per line, `#` starts the reason and is required. A trailing `/` exempts a folder
+# prefix. The entry is what a reference resolves to inside the archive, not the text as written:
+# `..\shaders\out\x` in `verify/USER-STEPS.md` is `shaders/out/x` at the root, and a bare name is
+# its own basename.
+#
+# Two classes only:
+#   (i)  an artefact the release publishes beside the archive
+#   (ii) a path on the reader's machine or in the upstream install
+# A project document this archive should carry is never exempt.
+#
+# Ruling (IMP-137, 16:45Z), so nobody re-derives the old reading: a bare filename in prose is not a
+# layout claim in general, but spec/migration.md is exempt from that leniency. A document that maps
+# configuration across three real trees is exactly where `settings.ini` names a file.
+
+# ---- folder prefixes: the upstream installs' own layout --------------------------------
+
+# (ii) The base project's install folder: bin/larp.exe, bin/larp-launcher.exe, bin/version.json,
+# bin/presets, bin/shader-replace. The migration map quotes each one to say which setting it holds.
+spec/bin/                  # the base project's install folder, quoted by the migration map
+
+# (ii) The upstream layer's data and cache folders beside its executable, in the paragraph that
+# says the documented default is not where its settings live.
+spec/data/                 # the upstream layer's data folder on the reader's machine
+spec/cache/                # the upstream layer's cache folder on the reader's machine
+
+# (ii) The research record's issue triage, cited as provenance for the 21 alias keys.
+spec/runners/              # the project's issue triage, in the research record, not in an archive
+
+# (ii) The output folder a reader passes to the migrator, in the usage table.
+spec/out_dir/              # the output folder the reader chooses
+
+# (ii) Where the rig looks for a runtime payload it did not find itself, and where a run writes
+# its captures. Only a cut built with --require-runtime carries the first; a run creates the second.
+verify/runtime/            # the runtime payload folder, present only in a runtime-bearing cut
+verify/shots/              # the folder `gozvi_verify run` creates for its screenshots
+
+# (ii) The shader-replace folder a reader builds or is given. Not conveyed by this project.
+shaders/out/               # the compiled pack folder the reader supplies, never shipped
+
+# ---- bare names: the migration map's tables and the files a readme quotes ---------------
+
+gozvi.toml                 # the reader's own configuration file; the build-only cut ships a template of it
+lmb.toml                   # the base project's configuration file, on the reader's machine
+settings.ini               # the upstream runners' settings file on the reader's machine
+bindings.ini               # the upstream layer's bindings file on the reader's machine
+vodka.exe                  # the upstream layer's executable, in the reader's install
+README.txt                 # the base project's own readme, in the reader's install
+CHANGELOG.md               # the base project's changelog, cited for a default's history
+MANIFEST.json              # the base project's preset manifest, on the reader's machine
+vram-observed.json         # the record this project writes at run time, on the reader's machine
+game-dir.txt               # a file the upstream layer writes beside its executable, not carried here
+nvngx_dlssg.dll            # NVIDIA's frame-generation library, fetched by the runtime on the reader's machine

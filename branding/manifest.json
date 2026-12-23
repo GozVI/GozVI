@@ -1,0 +1,233 @@
+[
+  {
+    "file": "gozvi-lockup-dark.png",
+    "w": 1376,
+    "h": 480,
+    "group": "lockup",
+    "purpose": "Primary horizontal lockup on the brand dark plate."
+  },
+  {
+    "file": "gozvi-lockup-transparent.png",
+    "w": 1376,
+    "h": 480,
+    "group": "lockup",
+    "purpose": "Same lockup with alpha, for overlays on dark surfaces."
+  },
+  {
+    "file": "gozvi-lockup-light.png",
+    "w": 1376,
+    "h": 480,
+    "group": "lockup",
+    "purpose": "Dark-on-light lockup: ink wordmark, gradient VI kept."
+  },
+  {
+    "file": "gozvi-lockup-white.png",
+    "w": 1376,
+    "h": 480,
+    "group": "lockup",
+    "purpose": "Single-colour white, no glitch or glow, for one-ink reproduction."
+  },
+  {
+    "file": "gozvi-lockup-black.png",
+    "w": 1376,
+    "h": 480,
+    "group": "lockup",
+    "purpose": "Single-colour black, no glitch or glow, for print and light plates."
+  },
+  {
+    "file": "gozvi-lockup-stacked-dark.png",
+    "w": 736,
+    "h": 736,
+    "group": "lockup",
+    "purpose": "Two-line stacked lockup on dark, for square and tall placements."
+  },
+  {
+    "file": "gozvi-lockup-stacked-transparent.png",
+    "w": 736,
+    "h": 736,
+    "group": "lockup",
+    "purpose": "Two-line stacked lockup with alpha."
+  },
+  {
+    "file": "gozvi-mark-square.png",
+    "w": 1024,
+    "h": 1024,
+    "group": "mark",
+    "purpose": "Mark-only square, 1:1, for avatars and store tiles."
+  },
+  {
+    "file": "gozvi-mark-square-transparent.png",
+    "w": 1024,
+    "h": 1024,
+    "group": "mark",
+    "purpose": "Mark-only square with alpha, for compositing."
+  },
+  {
+    "file": "gozvi-micro-proof.png",
+    "w": 720,
+    "h": 300,
+    "group": "mark",
+    "purpose": "Native-size micro-mark proof at 16/24/32/48 on dark and on light."
+  },
+  {
+    "file": "gozvi-lockup-matrix.png",
+    "w": 1908,
+    "h": 1108,
+    "group": "lockup",
+    "purpose": "Light-on-dark and dark-on-light lockup matrix with captions."
+  },
+  {
+    "file": "gozvi-lockup.svg",
+    "w": null,
+    "h": null,
+    "group": "vector",
+    "purpose": "Vector lockup as traced outlines with the gradient VI; no fringes or glow."
+  },
+  {
+    "file": "gozvi-lockup-white.svg",
+    "w": null,
+    "h": null,
+    "group": "vector",
+    "purpose": "Single-colour white vector lockup, traced outlines."
+  },
+  {
+    "file": "gozvi-lockup-black.svg",
+    "w": null,
+    "h": null,
+    "group": "vector",
+    "purpose": "Single-colour black vector lockup, traced outlines."
+  },
+  {
+    "file": "gozvi-lockup-stacked.svg",
+    "w": null,
+    "h": null,
+    "group": "vector",
+    "purpose": "Stacked two-line vector lockup, traced outlines."
+  },
+  {
+    "file": "gozvi-mark.svg",
+    "w": null,
+    "h": null,
+    "group": "vector",
+    "purpose": "Vector VI mark on its own, traced outlines."
+  },
+  {
+    "file": "gozvi-mark-micro.svg",
+    "w": null,
+    "h": null,
+    "group": "vector",
+    "purpose": "Micro-mark vector for 24 px and below."
+  },
+  {
+    "file": "icons/icon-1024.png",
+    "w": 1024,
+    "h": 1024,
+    "group": "icon",
+    "purpose": "1024px app icon, pixel VI."
+  },
+  {
+    "file": "icons/icon-512.png",
+    "w": 512,
+    "h": 512,
+    "group": "icon",
+    "purpose": "512px app icon, pixel VI."
+  },
+  {
+    "file": "icons/icon-256.png",
+    "w": 256,
+    "h": 256,
+    "group": "icon",
+    "purpose": "256px app icon, pixel VI."
+  },
+  {
+    "file": "icons/icon-128.png",
+    "w": 128,
+    "h": 128,
+    "group": "icon",
+    "purpose": "128px app icon, pixel VI."
+  },
+  {
+    "file": "icons/icon-64.png",
+    "w": 64,
+    "h": 64,
+    "group": "icon",
+    "purpose": "64px app icon, micro mark."
+  },
+  {
+    "file": "icons/icon-48.png",
+    "w": 48,
+    "h": 48,
+    "group": "icon",
+    "purpose": "48px app icon, micro mark."
+  },
+  {
+    "file": "icons/icon-32.png",
+    "w": 32,
+    "h": 32,
+    "group": "icon",
+    "purpose": "32px app icon, micro mark."
+  },
+  {
+    "file": "icons/icon-24.png",
+    "w": 24,
+    "h": 24,
+    "group": "icon",
+    "purpose": "24px app icon, micro mark."
+  },
+  {
+    "file": "icons/icon-16.png",
+    "w": 16,
+    "h": 16,
+    "group": "icon",
+    "purpose": "16px app icon, micro mark."
+  },
+  {
+    "file": "gozvi-icon.png",
+    "w": 1024,
+    "h": 1024,
+    "group": "icon",
+    "purpose": "Alias of icons/icon-1024.png, kept for existing references."
+  },
+  {
+    "file": "icons/favicon.ico",
+    "w": 256,
+    "h": 256,
+    "group": "icon",
+    "purpose": "Multi-size favicon: 16, 24, 32, 48, 64, 128, 256."
+  },
+  {
+    "file": "icons/touch-180.png",
+    "w": 180,
+    "h": 180,
+    "group": "icon",
+    "purpose": "Apple touch tile, full bleed so the OS applies its own corner mask."
+  },
+  {
+    "file": "social/banner-1500x500.png",
+    "w": 1500,
+    "h": 500,
+    "group": "social",
+    "purpose": "Wide banner for repo headers and social covers."
+  },
+  {
+    "file": "social/og-1200x630.png",
+    "w": 1200,
+    "h": 630,
+    "group": "social",
+    "purpose": "Open-graph card with the positioning line."
+  },
+  {
+    "file": "social/avatar-800x800.png",
+    "w": 800,
+    "h": 800,
+    "group": "social",
+    "purpose": "Square avatar with the gradient ring."
+  },
+  {
+    "file": "social/glitch-loop.gif",
+    "w": 656,
+    "h": 208,
+    "group": "motion",
+    "purpose": "3-second glitch loop: 25 frames at 120 ms, for the site."
+  }
+]

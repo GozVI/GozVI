@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Build output: the packaging pipeline writes these, they are never committed.
+/dist/
+/builds/
+/runtime/
+
+# Generated build artefacts. The optional shader pack is generated from the upstream layer's sources at build time,
+# never committed and never conveyed in a main archive. See README.md.
+/shaders/out/
+
+# The identity sheet is generated output: build_sheet.py fills brand-sheet.template.html with the
+# PNGs and GIF that ship beside it, so the 622 KB page is reproducible and not committed.
+/branding/brand-sheet.html
+
+# Verification runs: console logs, screenshots and reports from a test session.
+/verify/runs/
+
+# Generated state, not source. run-verification.json holds absolute paths from whichever machine ran
+# it last, and the wrapper writes a fresh one on first run when the file is absent.
+/verify/run-verification.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local sandboxes and scratch
+/scratch/
+*.local.toml

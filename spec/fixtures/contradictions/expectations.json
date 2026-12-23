@@ -1,0 +1,58 @@
+{
+ "generation-without-unlocker.gozvi.toml": {
+  "exit": 1,
+  "errors_include": [
+   "frame.generation"
+  ],
+  "why": "3x/4x needs the unlocker"
+ },
+ "nr-with-unlocker.gozvi.toml": {
+  "exit": 1,
+  "errors_include": [
+   "graphics.dlss_nr"
+  ],
+  "why": "NR and the unlocker are exclusive"
+ },
+ "preset-mismatch.gozvi.toml": {
+  "exit": 1,
+  "errors_include": [
+   "graphics.upscaler_mode"
+  ],
+  "why": "named preset must match its bundle"
+ },
+ "cap-times-multiplier.gozvi.toml": {
+  "exit": 0,
+  "warnings_include": [
+   "frame.rate"
+  ],
+  "why": "cap x multiplier above the panel"
+ },
+ "inert-key.gozvi.toml": {
+  "exit": 0,
+  "warnings_include": [
+   "graphics.title.texture_quality"
+  ],
+  "why": "inert key changes nothing"
+ },
+ "unknown-key.gozvi.toml": {
+  "exit": 1,
+  "errors_include": [
+   "graphics.texture_detail_mars"
+  ],
+  "why": "unknown keys are loud"
+ },
+ "six-x-720.gozvi.toml": {
+  "exit": 0,
+  "warnings_include": [
+   "frame.rate"
+  ],
+  "why": "6x and 720 are accepted; the panel note is a warning, never an error"
+ },
+ "cap-721.gozvi.toml": {
+  "exit": 1,
+  "errors_include": [
+   "frame.rate"
+  ],
+  "why": "721 is one above the stated capacity: refused with the ceiling named, never clamped to 720"
+ }
+}

@@ -1,0 +1,6 @@
+2026-12-23T10:02:03.114551Z  INFO larp_loader: title: game_scarlett_master.exe
+2026-12-23T10:02:03.190442Z  INFO larp_gpu::pipeline::blobs: pipelines: 0 host pipelines from disk
+2026-12-23T10:02:03.204119Z  INFO larp_gpu::shader_replace: shader replacements: folder read folder=C:\GozVI\shaders\replace usable=0 with_structure_views=0 with_interface=0 packed_shifts_listed=0 with_packed_shifts=0 quad_fallback_listed=0 with_quad_fallback=0 v1_table_abi_listed=0 with_v1_table_abi=0 refused=0
+2026-12-23T10:02:04.501112Z  WARN larp_gpu::shader_replace: shader replacements: the folder holds no file this build can use; every shader is the translation's
+2026-12-23T10:02:09.771204Z  INFO larp_gpu::host: 58.4 fps, 17.1 ms/frame (8.0 ms preparing: copies 1.0 ms 11.2 MB; 8.4 ms on the GPU; 0.7 ms copying back 0.0 MB), 3408 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; the card about 96% busy
+2026-12-23T10:02:14.772551Z  INFO larp_gpu::host: 58.9 fps, 17.0 ms/frame (7.9 ms preparing: copies 1.0 ms 11.2 MB; 8.5 ms on the GPU; 0.7 ms copying back 0.0 MB), 3407 draws/frame; dropped per frame: 0 without a host pipeline (0 being made), 0 indirect executions; the card about 96% busy

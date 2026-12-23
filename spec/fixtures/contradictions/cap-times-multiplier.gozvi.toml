@@ -1,0 +1,6 @@
+# 240 cap with 4x generation: 960 presented, four times the assumed 240 Hz panel.
+schema = 1
+[frame]
+rate = 240
+generation = "4x"
+mfg_unlocker = "auto"

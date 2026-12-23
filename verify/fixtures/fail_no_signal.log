@@ -1,0 +1,7 @@
+2026-12-23T10:02:03.114551Z  INFO larp_loader: title: game_scarlett_master.exe
+2026-12-23T10:02:03.190442Z  INFO larp_gpu::pipeline::blobs: pipelines: 0 host pipelines from disk
+2026-12-23T10:02:03.204119Z  INFO larp_gpu::shader_replace: shader replacements: folder read folder=C:\GozVI\shaders\replace usable=111 with_structure_views=64 with_interface=6 packed_shifts_listed=41 with_packed_shifts=41 quad_fallback_listed=0 with_quad_fallback=0 v1_table_abi_listed=0 with_v1_table_abi=0 refused=0
+2026-12-23T10:02:04.110002Z  INFO larp_gpu::swapchain: swapchain: 3840 x 2160, 16-bit float, flip model
+2026-12-23T10:02:05.220003Z  INFO larp: window: 3840 x 2160 borderless
+2026-12-23T10:02:30.000001Z  INFO larp_gpu::host: still assembling host pipelines; no frame line yet
+2026-12-23T10:02:45.000002Z  INFO larp: waiting for the title's first present

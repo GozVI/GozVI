@@ -1,0 +1,9 @@
+# The ceiling the person states, and nothing contradictory: 6x through the layer's own
+# generator, a 720 cap and a 720 desired rate. 720 above a 240 Hz panel is a note, not an
+# error: the frames are drawn and thrown away, which is the person's call.
+schema = 1
+[frame]
+generation = "6x"
+generator = "mvfg"
+rate = 720
+desired_frame_rate = 720

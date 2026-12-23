@@ -1,0 +1,11 @@
+# Programs whose replacement is a deliberate override of the translator, being measured on purpose.
+# Listed here they are NEVER left out, so the promoted program is the one in the payload. One hash a
+# line, optional note after whitespace; `#` starts a comment. Empty means "no promoted overrides".
+#
+# The four GI programs plan B re-authored (abi-conflict-map.md:135-136). Uncomment a hash when its
+# re-authored LMB-convention replacement is in the pack:
+#
+# 2dc364df5d3278b8   SS radiance-probe GI      (base: emit/by_hash tuning; -126.3 us group)
+# 34fb51b8a0312e82   GI                        (base: emit/by_hash tuning; -126.3 us group)
+# 940c2635dc1312f4   GI                        (base: nothing - already an addition, always kept)
+# f0c91b4d2578f5bf   CS_GenerateMaterialMasks  (base: emit/by_hash/whole.rs Rule::LanePairs; -48.4 us)

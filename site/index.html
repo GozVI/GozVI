@@ -1,0 +1,1420 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later - Copyright (C) 2026 GozVI -->
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GozVI Group — independent compatibility research</title>
+<meta name="description" content="GozVI Group is an independent research group merging two open-source Xbox Series compatibility layers into one GPL-3.0 build: upstream shader work plus upstream memory and frame-pacing discipline. Downloads, checksums and published measurements." />
+<meta property="og:site_name" content="GozVI" />
+<meta property="og:title" content="GozVI Group — independent compatibility research" />
+<meta property="og:description" content="An independent research group merging two open-source Xbox Series compatibility layers into one GPL-3.0 build. Every measurement is published, including the ones that go against the merge." />
+<meta property="og:type" content="website" />
+<meta name="color-scheme" content="dark" />
+<style>
+  :root{
+    --bg:#07060a;
+    --panel:#0c0b11;
+    --panel-2:#11101a;
+    --ink:#f3f1f7;
+    --dim:#8d8798;
+    --dim-2:#615c6d;
+    --amber:#ffa83e;
+    --pink:#ff3e8c;
+    --violet:#7638e8;
+    --grad:linear-gradient(135deg,#ffa83e 0%,#ff3e8c 55%,#7638e8 100%);
+    --line:rgba(255,255,255,.07);
+    --line-2:rgba(255,255,255,.12);
+    --ui:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:"Cascadia Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --wrap:min(1120px,100% - 48px);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.62 var(--ui);-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(255,62,140,.26)}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.018em;line-height:1.15}
+  p{margin:0}
+  code{font:500 .88em/1 var(--mono);color:#d3cddd;background:rgba(255,255,255,.04);
+    border:1px solid var(--line);border-radius:3px;padding:.2em .4em;white-space:nowrap}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .wrap{width:var(--wrap);margin-inline:auto}
+  .lbl{font:600 10.5px/1.2 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim-2)}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* ---------- header ---------- */
+  .hdr{position:sticky;top:0;z-index:60;border-bottom:1px solid var(--line);
+    background:rgba(7,6,10,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .progress{position:absolute;left:0;right:0;bottom:-1px;height:1px;z-index:2;pointer-events:none;
+    background:var(--grad);transform:scaleX(0);transform-origin:0 50%}
+  .hdr-in{display:flex;align-items:center;gap:12px;height:58px}
+  .brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+  .glyph{
+    width:26px;height:26px;border:1px solid var(--line-2);border-radius:3px;
+    display:grid;place-items:center;background:var(--panel-2);
+    font:700 9.5px/1 var(--mono);letter-spacing:.04em;color:var(--ink);
+  }
+  .wordmark{font:600 12.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase}
+  .orgtag{
+    font:600 9px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim-2);
+    border:1px solid var(--line);border-radius:3px;padding:4px 6px;
+  }
+  .domain{
+    font:500 10.5px/1 var(--mono);letter-spacing:.04em;color:var(--dim-2);
+    padding-left:12px;margin-left:2px;border-left:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:1px;margin-left:auto}
+  .nav a{
+    font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--dim);padding:8px 10px;border-radius:3px;transition:color .14s,background .14s;
+  }
+  .nav a:hover{color:var(--ink);background:rgba(255,255,255,.045)}
+  .nav a.cta{color:#140911;background:var(--grad);padding:9px 12px;font-size:10px}
+  .nav a.cta svg{width:11px;height:11px;flex:0 0 11px;margin-left:2px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;border:1px solid transparent;border-radius:3px;
+    font:600 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+    padding:13px 18px;cursor:pointer;white-space:nowrap;
+    transition:background .15s,border-color .15s,transform .15s;
+  }
+  .btn svg{width:13px;height:13px;flex:0 0 13px}
+  .btn-grad{background:var(--grad);color:#150a10}
+  .btn-grad:hover{transform:translateY(-1px)}
+  .btn-line{border-color:var(--line-2);color:var(--ink);background:rgba(255,255,255,.02)}
+  .btn-line:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22)}
+  .btn-off{border:1px dashed var(--line-2);color:var(--dim-2);cursor:not-allowed;background:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:76px 0 60px;border-bottom:1px solid var(--line)}
+  .hero .wash{position:absolute;inset:-30% -10% auto;height:150%;z-index:0;pointer-events:none;
+    opacity:.42;filter:blur(90px);
+    background:
+      radial-gradient(38% 42% at 12% 8%,rgba(255,168,62,.35),transparent 70%),
+      radial-gradient(34% 38% at 78% 2%,rgba(255,62,140,.26),transparent 70%),
+      radial-gradient(44% 46% at 52% 34%,rgba(118,56,232,.3),transparent 72%);
+  }
+  .hero .grid-lines{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(to bottom,rgba(255,255,255,.024) 0 1px,transparent 1px 4px);
+    mask-image:linear-gradient(to bottom,#000,transparent 78%);
+    -webkit-mask-image:linear-gradient(to bottom,#000,transparent 78%);
+  }
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 286px;
+    gap:52px;align-items:start}
+  .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:26px}
+  .eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--pink);flex:0 0 5px}
+  .eyebrow span{font:600 10.5px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+    color:var(--dim)}
+  .eyebrow .sep{color:var(--dim-2)}
+  .mast{
+    font:600 clamp(38px,6.4vw,66px)/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;
+    color:var(--ink);
+  }
+  .mast .sub{display:block;margin-top:16px;font-size:clamp(13px,1.6vw,16px);
+    letter-spacing:.42em;color:var(--dim-2);font-weight:500}
+  .rule{margin:26px 0;height:1px;background:var(--line)}
+  .lede{max-width:60ch;font-size:16px;line-height:1.68;color:#b6b0c2}
+  .lede strong{color:var(--ink);font-weight:600}
+  .lede + .lede{margin-top:14px}
+  .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .cta-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:18px;
+    font-size:12.5px;line-height:1.6;color:var(--dim-2);max-width:66ch}
+  .cta-note .flag{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    color:#e7c49f;border:1px solid rgba(255,168,62,.28);border-radius:3px;padding:4px 7px;flex:0 0 auto}
+  .cta-note code{font-size:11.5px;color:#b7b1c4}
+  .specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;
+    border-top:1px solid var(--line)}
+  .specs > div{padding:18px 18px 0 0}
+  .specs > div + div{border-left:1px solid var(--line);padding-left:18px}
+  .specs dt{font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim-2)}
+  .specs dd{margin:8px 0 0;font:500 20px/1.1 var(--mono);letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums;color:var(--ink)}
+  .specs dd small{display:block;margin-top:6px;font:400 11.5px/1.45 var(--ui);letter-spacing:0;
+    color:var(--dim-2)}
+
+  /* status instrument */
+  .status{border:1px solid var(--line);border-radius:5px;background:rgba(12,11,17,.7);
+    padding:16px 16px 14px;position:sticky;top:76px}
+  .status .h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .status .h span{font:600 9.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;
+    color:var(--dim-2)}
+  .status ul{margin:12px 0 0;padding:0;list-style:none}
+  .status li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    padding:8px 0;border-top:1px solid rgba(255,255,255,.05);font-size:12.3px;color:#a8a2b6}
+  .status li:first-child{border-top:0}
+  .status li em{font:500 10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+    color:var(--dim-2);font-style:normal}
+  .status li.cur{color:var(--ink)}
+  .status li.cur em{color:var(--pink)}
+  .status p{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);
+    font-size:11px;line-height:1.5;color:var(--dim-2);font-family:var(--mono)}
+
+  /* ---------- sections ---------- */
+  section[id]{scroll-margin-top:72px}
+  .sect{padding:68px 0;border-top:1px solid var(--line)}
+  .sect-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42ch);gap:40px;
+    align-items:end;margin-bottom:38px}
+  .sect-kicker{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .sect-kicker b{font:600 10px/1 var(--mono);letter-spacing:.15em;color:var(--dim-2)}
+  .sect-kicker i{width:18px;height:1px;background:var(--line-2);display:block}
+  .sect-kicker span{font:600 10px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;
+    color:var(--dim)}
+  .sect h2{font-size:clamp(24px,3.2vw,34px);max-width:24ch;letter-spacing:-.025em}
+  .sect .intro{font-size:14.5px;line-height:1.7;color:var(--dim)}
+  .sect .intro strong{color:#d8d2e2;font-weight:600}
+  .sect .intro + .intro{margin-top:10px}
+
+  /* ---------- why ---------- */
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:5px;overflow:hidden}
+  .side{background:var(--panel);padding:24px 24px 22px}
+  .side .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .side h3{font-size:17px;letter-spacing:-.015em}
+  .side .who{font:500 10.5px/1 var(--mono);letter-spacing:.06em;color:var(--dim-2)}
+  .side .lead{margin-top:9px;font-size:13px;color:var(--dim);line-height:1.6;max-width:44ch}
+  .side .kicker{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);
+    font:600 9.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim-2)}
+  .side ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .side li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:9px;font-size:13.4px;
+    line-height:1.58;color:#c0bacb}
+  .side li span{min-width:0}
+  .side li b{font:600 9.5px/1 var(--mono);letter-spacing:.06em;color:var(--dim-2);
+    position:relative;top:-1px}
+  .side .foot-tag{margin-top:20px;display:inline-flex;align-items:center;gap:7px;
+    font:600 9.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:3px;padding:5px 8px}
+  .side .foot-tag i{width:4px;height:4px;border-radius:50%;background:var(--dim-2)}
+  .side.a .foot-tag i{background:var(--amber)}
+  .side.b .foot-tag i{background:var(--violet)}
+
+  .hypo{margin-top:20px;border:1px solid var(--line);border-radius:5px;padding:22px 24px;
+    display:flex;gap:26px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .hypo h4{font-size:14.5px;letter-spacing:-.01em}
+  .hypo p{margin-top:6px;font-size:13.4px;line-height:1.62;color:var(--dim);max-width:74ch}
+  .hypo .tagx{font:600 9.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+    color:var(--dim-2);border:1px solid var(--line);border-radius:3px;padding:6px 9px;flex:0 0 auto}
+
+  /* ---------- comparison ---------- */
+  .cmp{display:flex;gap:20px;align-items:flex-start}
+  .cmp > .tblwrap{flex:1 1 auto;min-width:0}
+  .cmp-ctrl{flex:0 0 300px;width:300px;border:1px solid var(--line);border-radius:5px;
+    background:var(--panel);padding:18px;position:sticky;top:76px}
+  .cmp-ends{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .cmp-ends span{font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--dim-2);transition:color .18s}
+  .cmp-ends .v.on{color:var(--amber)}
+  .cmp-ends .l.on{color:#a58bff}
+  .rng{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;
+    display:block;margin:0;cursor:ew-resize}
+  .rng::-webkit-slider-runnable-track{height:2px;border-radius:2px;
+    background:linear-gradient(90deg,rgba(255,168,62,.85),rgba(255,62,140,.6) 50%,rgba(118,56,232,.9))}
+  .rng::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:2px;
+    background:var(--ink);margin-top:-6px}
+  .rng::-moz-range-track{height:2px;border-radius:2px;
+    background:linear-gradient(90deg,rgba(255,168,62,.85),rgba(255,62,140,.6) 50%,rgba(118,56,232,.9))}
+  .rng::-moz-range-thumb{width:12px;height:12px;border-radius:2px;background:var(--ink);border:0}
+  .rng:focus-visible{outline:1px solid rgba(255,62,140,.7);outline-offset:6px}
+  .cmp-hint{font:500 10px/1 var(--mono);letter-spacing:.06em;color:var(--dim-2);margin-top:8px}
+  .cmp-read{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .cmp-read .zh{font:600 9.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+    color:var(--pink)}
+  .cmp-read h4{margin-top:10px;font-size:14px;line-height:1.35}
+  .cmp-read p{margin-top:8px;font-size:12.6px;line-height:1.6;color:var(--dim);min-height:112px}
+
+  /* ---------- tables ---------- */
+  .tblwrap{border:1px solid var(--line);border-radius:5px;overflow-x:auto;background:#09080e}
+  table.tbl{width:100%;min-width:640px;border-collapse:collapse;font-size:13px;
+    font-variant-numeric:tabular-nums}
+  .tbl thead th{text-align:right;padding:12px 16px;font:600 9.5px/1.2 var(--mono);
+    letter-spacing:.13em;text-transform:uppercase;color:var(--dim-2);
+    border-bottom:1px solid var(--line);white-space:nowrap}
+  .tbl thead th:first-child{text-align:left}
+  .tbl thead th.us{color:#e2b9cd}
+  .tbl thead th.us span{display:block;margin-top:4px;font-size:8.5px;letter-spacing:.12em;
+    color:var(--dim-2);text-transform:uppercase}
+  .tbl tbody th{text-align:left;font-weight:500;color:#cfc9da;padding:14px 16px;
+    border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+  .tbl tbody th small{display:block;font:400 11.5px/1.4 var(--ui);color:var(--dim-2);margin-top:3px}
+  .tbl tbody td{text-align:right;padding:14px 16px;border-bottom:1px solid var(--line);
+    color:var(--dim-2);vertical-align:top}
+  .tbl tbody tr:last-child th,.tbl tbody tr:last-child td{border-bottom:0}
+  .pend{display:inline-flex;align-items:center;gap:7px;font:500 11px/1 var(--mono);
+    color:var(--dim-2)}
+  .pend i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.24)}
+  .cmp-tbl{min-width:680px}
+  .cmp-tbl tbody td,.cmp-tbl tbody th{line-height:1.55;font-size:12.6px}
+  .cmp-tbl tbody td.lean{text-align:left;color:var(--dim);transition:opacity .25s}
+  .cmp-tbl tbody td.lean em{font-style:normal;display:block;margin-top:7px;
+    font:600 9px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim-2)}
+  .cmp-tbl tbody td.take{text-align:right}
+  .cmp-tbl .take span{display:inline-block;font:600 9.5px/1 var(--mono);letter-spacing:.1em;
+    text-transform:uppercase;border:1px solid var(--line-2);border-radius:3px;padding:5px 8px;
+    color:#cfc9da}
+  .cmp[data-zone="vodka"] .cmp-tbl td.lc{opacity:.4}
+  .cmp[data-zone="lmb"] .cmp-tbl td.vc{opacity:.4}
+  .tbl-note{margin-top:12px;font:500 11px/1.6 var(--mono);color:var(--dim-2)}
+
+  /* ---------- features ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:5px;overflow:hidden}
+  .card{background:var(--panel);padding:22px 20px 20px}
+  .card .code{display:flex;align-items:center;gap:8px}
+  .card .code b{font:600 9.5px/1 var(--mono);letter-spacing:.12em;color:var(--dim-2)}
+  .card .code svg{width:14px;height:14px;stroke:var(--dim);fill:none;stroke-width:1.4;
+    stroke-linecap:round;stroke-linejoin:round}
+  .card h3{margin-top:13px;font-size:14.5px;letter-spacing:-.01em}
+  .card p{margin-top:8px;font-size:13px;line-height:1.62;color:var(--dim)}
+  .card .state{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
+    font:600 9px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim-2)}
+  .card .state.planned{color:#b58a63}
+
+  /* ---------- download ---------- */
+  .dl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px;
+    align-items:start}
+  .dl > *,.dl-side > *{min-width:0}
+  .dl-card{border:1px solid var(--line-2);border-radius:5px;background:var(--panel);padding:22px}
+  .dl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .dl-head .v{font:600 10px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;
+    color:var(--dim-2)}
+  .flag{font:600 9px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+    color:#e7c49f;border:1px solid rgba(255,168,62,.28);border-radius:3px;padding:5px 7px}
+  .dl-file{margin-top:16px;border:1px dashed var(--line-2);border-radius:4px;padding:16px}
+  .dl-file .fname{font:500 14px/1.3 var(--mono);color:#dcd6e7;word-break:break-all}
+  .dl-file .fname i{font-style:normal;color:var(--dim-2)}
+  .dl-file .fmeta{margin-top:8px;font:500 10.5px/1.5 var(--mono);letter-spacing:.04em;
+    color:var(--dim-2);display:flex;flex-wrap:wrap;gap:4px 14px}
+  .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:16px 0 0;
+    background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .dl-grid > div{background:#0a0910;padding:12px 14px}
+  .dl-grid dt{font:600 9px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim-2)}
+  .dl-grid dd{margin:6px 0 0;font:500 12px/1 var(--mono);color:#8b8599}
+  .dl-grid dd.sha{font-size:9.5px;line-height:1.5;word-break:break-all;color:var(--dim)}
+  .dl-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+  .disclaimer{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:11.8px;line-height:1.62;color:var(--dim);max-width:62ch}
+  .dl-side{display:flex;flex-direction:column;gap:16px}
+  .mini{border:1px solid var(--line);border-radius:5px;padding:16px 18px;background:var(--panel)}
+  .mini h4{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim-2)}
+  .mini ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+  .mini li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:9px;font-size:12.4px;
+    line-height:1.55;color:var(--dim)}
+  .mini li svg{width:11px;height:11px;margin-top:4px;stroke:var(--dim-2);fill:none;stroke-width:1.6}
+  .mini li span{min-width:0}
+  .mini b{color:#d3cddd;font-weight:600}
+  .mini a{color:#d3cddd;border-bottom:1px solid var(--line-2)}
+
+  .install{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;
+    margin-top:34px;align-items:start}
+  .install > *{min-width:0}
+  .steps{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;padding:15px 0;
+    border-bottom:1px solid var(--line)}
+  .steps .sn{font:600 10px/1 var(--mono);letter-spacing:.08em;color:var(--dim-2);padding-top:4px}
+  .steps h4{font-size:13.5px;letter-spacing:-.005em}
+  .steps p{margin-top:5px;font-size:13px;line-height:1.6;color:var(--dim)}
+  .verify{border:1px solid rgba(255,168,62,.24);border-radius:5px;padding:20px;
+    background:linear-gradient(180deg,rgba(255,168,62,.05),transparent);position:sticky;top:76px}
+  .verify h4{display:flex;align-items:center;gap:8px;font-size:13px;color:#eed7bd}
+  .verify h4 svg{width:14px;height:14px;stroke:var(--amber);fill:none;stroke-width:1.6;flex:0 0 14px}
+  .verify ul{margin:13px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+  .verify li{font-size:12.5px;line-height:1.55;color:#c8c1d3;padding-left:13px;position:relative}
+  .verify li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;
+    background:rgba(255,168,62,.8)}
+  .verify pre{margin:15px 0 0;padding:12px 13px;border:1px solid var(--line);border-radius:4px;
+    background:#08070d;overflow-x:auto;font:500 11px/1.75 var(--mono);color:#c6bfd2}
+  .verify pre .c{color:var(--dim-2)}
+  .verify .off{margin-top:11px;font:500 10.5px/1.6 var(--mono);color:var(--dim-2)}
+
+  /* ---------- benchmark ---------- */
+  .protocol{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:26px}
+  .protocol > div{background:var(--panel);padding:16px 18px}
+  .protocol dt{font:600 9px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim-2)}
+  .protocol dd{margin:8px 0 0;font-size:12.4px;line-height:1.6;color:#bbb5c7}
+  .protocol dd b{font:500 13px/1 var(--mono);color:var(--ink)}
+  .rule-note{margin:0 0 26px;padding:14px 18px;border:1px solid var(--line);border-radius:5px;
+    font-size:12.8px;line-height:1.65;color:var(--dim);background:rgba(255,255,255,.012)}
+  .rule-note b{color:#d8d2e2;font-weight:600}
+
+  .chartcard{border:1px solid var(--line);border-radius:5px;background:var(--panel);
+    padding:18px 18px 12px;margin-bottom:16px}
+  .chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+    flex-wrap:wrap}
+  .chart-head h3{font-size:13.5px}
+  .chart-head .sub{margin-top:5px;font:500 10.5px/1.4 var(--mono);letter-spacing:.04em;
+    color:var(--dim-2)}
+  .badge{font:600 9px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:#e7c49f;border:1px solid rgba(255,168,62,.3);border-radius:3px;padding:5px 8px;
+    white-space:nowrap}
+  .chart{width:100%;height:auto;display:block;margin-top:10px;overflow:visible}
+  .chart .g{stroke:rgba(255,255,255,.055);stroke-width:1}
+  .chart .g.base{stroke:rgba(255,255,255,.1)}
+  .chart .ax{fill:var(--dim-2);font:500 9.5px var(--mono);letter-spacing:.04em}
+  .chart .area{fill:url(#c-fill)}
+  .chart .line{fill:none;stroke:url(#c-line);stroke-width:1.6;stroke-linejoin:round;
+    stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s ease-out .2s forwards}
+  .chart .hitch{stroke:rgba(255,168,62,.45);stroke-width:1;stroke-dasharray:2 4}
+  .chart .hitch-l{fill:#b98f63;font:500 8.5px var(--mono);letter-spacing:.08em}
+  .chart-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    margin-top:10px;border-top:1px solid var(--line)}
+  .chart-metrics div{background:var(--panel);padding:10px 14px 6px 0}
+  .chart-metrics div + div{padding-left:14px}
+  .chart-metrics b{display:block;font:500 16px/1 var(--mono);color:var(--dim-2)}
+  .chart-metrics span{display:block;margin-top:5px;font:600 8.5px/1.3 var(--mono);
+    letter-spacing:.12em;text-transform:uppercase;color:var(--dim-2)}
+
+  .claims{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  .claim{border:1px solid var(--line);border-radius:5px;padding:18px;background:var(--panel)}
+  .claim .tagrow{display:flex;gap:7px;margin-bottom:11px}
+  .tag{font:600 8.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    border:1px solid var(--line-2);border-radius:3px;padding:4px 6px;color:var(--dim)}
+  .tag.claimtag{color:#e7c49f;border-color:rgba(255,168,62,.3)}
+  .claim blockquote{margin:0;font-size:13.8px;line-height:1.6;color:#d9d3e4}
+  .claim .meta{margin-top:11px;font-size:11.5px;line-height:1.6;color:var(--dim-2)}
+  .upstream-note{margin-top:16px;border:1px solid var(--line);border-radius:5px;padding:16px 18px}
+  .upstream-note h4{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim-2)}
+  .upstream-note p{margin-top:8px;font-size:12.6px;line-height:1.65;color:var(--dim)}
+
+  /* ---------- roadmap ---------- */
+  .road{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:5px;overflow:hidden}
+  .step{background:var(--panel);padding:20px 18px 18px;position:relative}
+  .step .n{display:flex;align-items:center;gap:8px;font:600 9.5px/1 var(--mono);
+    letter-spacing:.1em;color:var(--dim-2)}
+  .step .n i{width:5px;height:5px;border-radius:50%;border:1px solid rgba(255,255,255,.24)}
+  .step.now .n i{background:var(--grad);border-color:transparent}
+  .step h3{margin-top:12px;font-size:14px}
+  .step p{margin-top:7px;font-size:12.6px;line-height:1.6;color:var(--dim)}
+  .step .st{margin-top:14px;padding-top:11px;border-top:1px solid var(--line);
+    font:600 9px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim-2)}
+  .step.now .st{color:var(--pink)}
+
+  /* ---------- changelog ---------- */
+  .log{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .log li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:28px;padding:16px 0;
+    border-bottom:1px solid var(--line)}
+  .log time{font:500 11px/1.4 var(--mono);letter-spacing:.03em;color:var(--dim-2);padding-top:3px}
+  .log h4{font-size:13.5px}
+  .log p{margin-top:6px;font-size:12.8px;line-height:1.62;color:var(--dim);max-width:74ch}
+  .log .lchip{display:inline-block;margin-top:9px;font:600 8.5px/1 var(--mono);
+    letter-spacing:.12em;text-transform:uppercase;color:var(--dim-2);border:1px solid var(--line);
+    border-radius:3px;padding:3px 6px}
+  .log li.next .lchip{color:#e7c49f;border-color:rgba(255,168,62,.28)}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:48px 0 0}
+  .foot{display:grid;grid-template-columns:1.6fr 1fr 1.4fr;gap:36px}
+  .foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .foot p{font-size:12.4px;line-height:1.68;color:var(--dim-2);max-width:46ch}
+  .foot h4{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--dim-2);margin-bottom:13px}
+  .foot ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+  .foot ul a{font-size:12.6px;color:var(--dim);display:inline-flex;align-items:center;gap:6px}
+  .foot ul a:hover{color:var(--ink)}
+  .foot ul a svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:1.7;opacity:.6}
+  .foot .gpl{display:inline-block;margin-top:14px;font:600 9.5px/1 var(--mono);letter-spacing:.12em;
+    text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:3px;
+    padding:5px 8px}
+  .foot-links{display:flex;align-items:center;gap:8px;margin-top:14px;font:500 11px/1 var(--mono)}
+  .foot-links a{color:var(--dim);border-bottom:1px solid var(--line-2);padding-bottom:2px}
+  .foot-links a:hover{color:var(--ink)}
+  .foot-links .pn{font:600 8.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:#c99a6a;border:1px solid rgba(255,168,62,.24);border-radius:3px;padding:3px 5px}
+  .legal p + p{margin-top:10px}
+  .disclaimer-full{margin-top:18px;padding:14px 0 0;border-top:1px solid var(--line);
+    font-size:11.8px;line-height:1.6;color:var(--dim);max-width:80ch}
+  .ai-label{margin-top:14px;font:600 9.8px/1.7 var(--mono);letter-spacing:.1em;color:#c99a6a}
+  .foot-bar{margin-top:36px;border-top:1px solid var(--line);padding:16px 0;display:flex;
+    justify-content:space-between;gap:14px;flex-wrap:wrap;font:500 10.5px/1.4 var(--mono);
+    letter-spacing:.04em;color:var(--dim-2)}
+
+  /* ---------- scroll-linked (progressive) ---------- */
+  @supports (animation-timeline:scroll()){
+    @media (prefers-reduced-motion:no-preference){
+      .progress{animation:scrub linear both;animation-timeline:scroll(root block)}
+      .hero-in{animation:hero-drift linear both;animation-timeline:scroll(root block);
+        animation-range:0 460px}
+      .wash{animation:wash-drift linear both;animation-timeline:scroll(root block);
+        animation-range:0 700px}
+    }
+  }
+  @keyframes scrub{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes hero-drift{from{transform:none;opacity:1}to{transform:translateY(-14px);opacity:.45}}
+  @keyframes wash-drift{from{transform:none}to{transform:translateY(56px)}}
+
+  /* ---------- motion ---------- */
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .chart .line{animation:none;stroke-dashoffset:0}
+    .btn:hover{transform:none}
+    .hero-in,.wash,.progress{animation:none !important}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    .hero-in{grid-template-columns:1fr;gap:34px}
+    .status{position:static;max-width:340px}
+    .sect-head{grid-template-columns:1fr;gap:18px;align-items:start}
+    .protocol{grid-template-columns:1fr 1fr}
+    .cards{grid-template-columns:1fr 1fr}
+    .road{grid-template-columns:1fr 1fr}
+        .foot{grid-template-columns:1fr 1fr}
+    .nav a:not(.cta){display:none}
+  }
+  @media (max-width:940px){ .domain{display:none} }
+  @media (max-width:520px){ .orgtag{display:none} .wordmark{letter-spacing:.14em} }
+  @media (max-width:1000px){
+    .cmp{flex-direction:column;gap:20px}
+    .cmp-ctrl{flex:1 1 auto;width:100%;position:static}
+    .cmp-read p{min-height:0}
+    .cmp-ends{max-width:320px}
+  }
+  @media (max-width:860px){
+    .install{grid-template-columns:1fr;gap:22px}
+    .verify{position:static}
+    .why{grid-template-columns:1fr}
+    .dl{grid-template-columns:1fr}
+    .claims{grid-template-columns:1fr}
+  }
+  @media (max-width:660px){
+    :root{--wrap:min(1120px,100% - 32px)}
+    .hero{padding:52px 0 44px}
+    .sect{padding:52px 0}
+    .cards{grid-template-columns:1fr}
+    .road{grid-template-columns:1fr}
+    .protocol{grid-template-columns:1fr}
+    .specs{grid-template-columns:1fr 1fr}
+    .specs > div{padding:16px 0 0}
+    .specs > div + div{border-left:0;padding-left:0}
+    .specs > div:nth-child(even){border-left:1px solid var(--line);padding-left:14px}
+    .foot{grid-template-columns:1fr;gap:26px}
+    .dl-grid{grid-template-columns:1fr}
+    .hero .ctas .btn,.dl-actions .btn{width:100%;justify-content:center}
+    .log li{grid-template-columns:1fr;gap:6px}
+    .log time{padding-top:0}
+    .cmp-tbl,table.tbl{min-width:0}
+    .tbl thead{display:none}
+    .tbl tbody tr{display:block;padding:15px 0;border-bottom:1px solid var(--line)}
+    .tbl tbody tr:last-child{border-bottom:0}
+    .tbl tbody th{display:block;border:0;padding:0 0 9px;color:var(--ink)}
+    .tbl tbody td{display:block;text-align:left;border:0;padding:0}
+    .tbl tbody td + td{margin-top:8px}
+    .tbl tbody td::before{content:attr(data-label);display:block;margin-bottom:4px;
+      font:600 8.5px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+      color:var(--dim-2)}
+    .cmp-tbl tbody td.take{margin-top:10px;text-align:left}
+    .chart-metrics{grid-template-columns:1fr 1fr}
+    .chart-metrics div{padding:8px 12px 4px 0}
+    .chart-metrics div:nth-child(odd){padding-left:0}
+    .chart-metrics div:nth-child(even){padding-left:12px;border-left:1px solid var(--line)}
+  }
+</style>
+<noscript><style>.js-only{display:none !important}</style></noscript>
+</head>
+<body>
+
+<header class="hdr">
+  <span class="progress" aria-hidden="true"></span>
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="GozVI Group, home">
+      <span class="glyph" aria-hidden="true">GV</span>
+      <span class="wordmark">GozVI</span>
+      <span class="orgtag">Group</span>
+      <span class="domain">gozvi.build</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="#differ">Compare</a>
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#roadmap">Plan</a>
+      <a class="btn btn-grad cta" href="https://github.com/GozVI/gozvi" target="_blank" rel="noopener">Get GozVI
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wash" aria-hidden="true"></div>
+    <div class="grid-lines" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Independent compatibility research</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>GPL-3.0-or-later</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Windows x64</span>
+        </div>
+
+        <h1 class="mast">GozVI<span class="sub">Group</span></h1>
+
+        <div class="rule" aria-hidden="true"></div>
+
+        <p class="lede">
+          We are a small independent research group with one question: can two open-source
+          implementations of Xbox Series compatibility be merged into a single build without
+          giving up what either one does well?
+        </p>
+        <p class="lede">
+          <strong>Upstream layer</strong> contributes the shader work and the reflection path.
+          <strong>Base project</strong> contributes the memory and frame-pacing discipline.
+          We publish what we measure either way — including the results that go against us.
+        </p>
+
+        <div class="ctas">
+          <a class="btn btn-grad" href="https://github.com/GozVI/gozvi" target="_blank" rel="noopener">
+            Get GozVI
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-line" href="https://github.com/GozVI/gozvi/releases" target="_blank" rel="noopener">
+            Releases
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+
+        <p class="cta-note">
+          <span class="flag">In development</span>
+          <span>The repository is live at <code>github.com/GozVI/gozvi</code> and carries the v0.1.4
+          developers' preview. The <code>gozvi.build</code> domain is reserved and does not resolve yet, so
+          GitHub is the official source for every archive and checksum until it does.</span>
+        </p>
+        <p class="ai-label">AI Fun Project · built with Capy AI · non-profit · GPL-3.0-or-later</p>
+
+        <dl class="specs">
+          <div>
+            <dt>Shaders inventoried</dt>
+            <dd class="num">98<small>upstream programs counted · none shipped here</small></dd>
+          </div>
+          <div>
+            <dt>Source trees</dt>
+            <dd class="num">2 &rarr; 1<small>upstreams collapsing into one</small></dd>
+          </div>
+          <div>
+            <dt>Title data shipped</dt>
+            <dd class="num">0<small>no game files in any build</small></dd>
+          </div>
+          <div>
+            <dt>Licence</dt>
+            <dd class="num">GPL-3<small>inherited from both parents</small></dd>
+          </div>
+        </dl>
+      </div>
+
+      <aside class="status" aria-label="Research status">
+        <div class="h"><span>Status</span><span>2026-12-23</span></div>
+        <ul>
+          <li class="cur"><span>Merge feasibility</span><em>running</em></li>
+          <li><span>Shader port</span><em>next</em></li>
+          <li><span>Unified config</span><em>planned</em></li>
+          <li><span>Benchmark A/B</span><em>pending</em></li>
+          <li><span>First build</span><em>none</em></li>
+          <li class="cur"><span>Source preview</span><em>v0.1.4</em></li>
+          <li><span>Domain</span><em>reserved</em></li>
+        </ul>
+        <p>v0.1.4 source preview is published. No runtime build exists and no measurement is recorded.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sect" id="why">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <div class="sect-kicker"><b>01</b><i aria-hidden="true"></i><span>Why</span></div>
+          <h2>Two implementations, one question</h2>
+        </div>
+        <div>
+          <p class="intro">
+            The upstream layer and the base project are both open-source implementations of the same compatibility
+            layer, both GPL-3.0-or-later, and both descended from a shared <code>larp</code> ancestor.
+          </p>
+          <p class="intro">
+            They optimised different halves of the same problem. That is what makes a merge a
+            <strong>research question</strong> rather than a rewrite.
+          </p>
+        </div>
+      </div>
+
+      <div class="why">
+        <article class="side a">
+          <div class="top"><h3>Upstream layer</h3><span class="who">0.9.1</span></div>
+          <p class="lead">Graphics-first. Spends its effort on the render path and documents how the
+          image gets there.</p>
+          <p class="kicker">What it contributes</p>
+          <ul>
+            <li><b>01</b><span>98 hand-written <code>.dxil</code> shaders — 94 compute, 3 pixel, one
+            NVIDIA override — 64 with <code>.views</code> sidecars</span></li>
+            <li><b>02</b><span>Raw reflection work kept on the fast path, with Ray Reconstruction
+            guidance</span></li>
+            <li><b>03</b><span>Frame Generation and Reflex wired in through Streamline</span></li>
+            <li><b>04</b><span>Offline shader prewarming, overlay and diagnostics in the launcher</span></li>
+          </ul>
+          <span class="foot-tag"><i aria-hidden="true"></i>owns the image</span>
+        </article>
+
+        <article class="side b">
+          <div class="top"><h3>Base project</h3><span class="who">0.8.1</span></div>
+          <p class="lead">Budget-first. Tighter memory behaviour, and a config story that stays out of
+          your way.</p>
+          <p class="kicker">What it contributes</p>
+          <ul>
+            <li><b>01</b><span>Memory behaviour is the project's reputation, and the reason it is in this
+            study rather than replaced</span></li>
+            <li><b>02</b><span>Frame pacing on by default, with a compact FPS and pacing HUD on
+            <code>F9</code></span></li>
+            <li><b>03</b><span>One config file: launcher and in-game menu both write
+            <code>lmb.toml</code></span></li>
+            <li><b>04</b><span>Settings migration and quarantine of stale shaders on upgrade</span></li>
+          </ul>
+          <span class="foot-tag"><i aria-hidden="true"></i>owns the frame budget</span>
+        </article>
+      </div>
+
+      <div class="hypo">
+        <div>
+          <h4>Working hypothesis</h4>
+          <p>
+            Keep both halves: The upstream layer's render path and shader set, the base project's memory behaviour and
+            pacing, on one source tree with one config file. If the measurement disagrees with the
+            hypothesis, the measurement wins and this page says so.
+          </p>
+        </div>
+        <span class="tagx">Untested</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="differ">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <div class="sect-kicker"><b>02</b><i aria-hidden="true"></i><span>Comparison</span></div>
+          <h2>Six subsystems, six decisions</h2>
+        </div>
+        <div>
+          <p class="intro">
+            The merge does not split the difference anywhere. For each subsystem it keeps whichever
+            implementation was further along — so the useful question is which one that was, not whose
+            half won.
+          </p>
+        </div>
+      </div>
+
+      <div class="cmp" id="cmp" data-zone="merged">
+        <div class="cmp-ctrl js-only">
+          <div class="cmp-ends" aria-hidden="true">
+            <span class="v on" data-end="v">Upstream layer</span>
+            <span class="l" data-end="l">Base project</span>
+          </div>
+          <input class="rng" type="range" min="0" max="100" step="1" value="50" id="cmp-range"
+            aria-label="Weight the comparison toward the upstream layer or the base project"
+            aria-controls="cmp-read" aria-valuetext="Merged view" />
+          <p class="cmp-hint">image quality &larr; &middot; &rarr; frame budget</p>
+          <div class="cmp-read" id="cmp-read" aria-live="polite">
+            <span class="zh" id="cmp-zone">Merged view</span>
+            <h4 id="cmp-title">Three from each, nothing averaged</h4>
+            <p id="cmp-body">Nothing is split down the middle: the shader set, reflection path and
+            overlay come from the upstream layer, while pacing, memory behaviour and config come from
+            The base project.</p>
+          </div>
+        </div>
+
+        <div class="tblwrap">
+          <table class="tbl cmp-tbl">
+            <caption class="sr">Subsystem-by-subsystem comparison of upstream 0.9.1 and base 0.8.1, with the merge decision for each.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Subsystem</th>
+                <th scope="col" style="text-align:left">Upstream 0.9.1</th>
+                <th scope="col" style="text-align:left">Base 0.8.1</th>
+                <th scope="col">Merge takes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Replacement shaders</th>
+                <td class="lean vc" data-label="Upstream 0.9.1">98 hand-written <code>.dxil</code> shaders
+                  (94 compute, 3 pixel, 1 NVIDIA override); 64 ship with <code>.views</code>
+                  sidecars.<em>inventoried</em></td>
+                <td class="lean lc" data-label="Base 0.8.1">The same replacement pipeline, but
+                  <code>MANIFEST.json</code> declares an empty file map — nothing to load.<em>placeholder</em></td>
+                <td class="take" data-label="Merge takes"><span>Upstream layer</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Reflections</th>
+                <td class="lean vc" data-label="Upstream 0.9.1">Raw reflection pass kept on the fast path,
+                  with Ray Reconstruction guidance.<em>shipped</em></td>
+                <td class="lean lc" data-label="Base 0.8.1">Stock <code>larp</code> ray-tracing path, no
+                  replacement reflection work.<em>baseline</em></td>
+                <td class="take" data-label="Merge takes"><span>Upstream layer</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Frame pacing</th>
+                <td class="lean vc" data-label="Upstream 0.9.1">Smooth pacing on by default; the F9 overlay
+                  plots frame times.<em>shipped</em></td>
+                <td class="lean lc" data-label="Base 0.8.1">Pacing plus a compact FPS and pacing HUD on
+                  F9, documented as a first-class feature.<em>shipped</em></td>
+                <td class="take" data-label="Merge takes"><span>Base project</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Memory behaviour</th>
+                <td class="lean vc" data-label="Upstream 0.9.1">Size-segregated VRAM heaps tuned for 8 GB
+                  cards.<em>shipped</em></td>
+                <td class="lean lc" data-label="Base 0.8.1">Lighter memory use is the project's reputation
+                  rather than a documented change — its release notes cover config and driver
+                  setup.<em>unverified</em></td>
+                <td class="take" data-label="Merge takes"><span>Base project</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Config format</th>
+                <td class="lean vc" data-label="Upstream 0.9.1"><code>settings.ini</code> plus
+                  <code>LARP_*</code> environment overrides.<em>shipped</em></td>
+                <td class="lean lc" data-label="Base 0.8.1">One <code>lmb.toml</code> written by both the
+                  launcher and the F10 menu, with <code>[overrides]</code>.<em>shipped</em></td>
+                <td class="take" data-label="Merge takes"><span>Base project</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Overlay and mods</th>
+                <td class="lean vc" data-label="Upstream 0.9.1">F9 overlay with frame-time plot and hitch
+                  markers; a watched <code>mods</code> folder for <code>.dll</code> /
+                  <code>.asi</code>.<em>shipped</em></td>
+                <td class="lean lc" data-label="Base 0.8.1">F10 settings menu and an F9 pacing HUD, no
+                  separate mod layer.<em>partial</em></td>
+                <td class="take" data-label="Merge takes"><span>Upstream layer</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="features">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <div class="sect-kicker"><b>03</b><i aria-hidden="true"></i><span>Requirements</span></div>
+          <h2>What the merged build has to do</h2>
+        </div>
+        <div>
+          <p class="intro">
+            Six behaviours the merge is judged against. Some already exist in a parent build; the ones
+            marked planned are still ahead of us, and this page will keep saying so until they land.
+          </p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><b>REQ-01 · shaders</b></div>
+          <h3>Replacement shader set</h3>
+          <p>The 98 upstream programs are inventoried with their sidecars: 94 compute, 3 pixel, one
+          NVIDIA variant, 64 carrying <code>.views</code>. None of them ships in this archive. Carrying
+          them onto the unified render path is the next stage, not something that has happened.</p>
+          <p class="state">Inventoried · the upstream layer</p>
+        </article>
+
+        <article class="card">
+          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h3l2-8 3 12 3-14 2 10h5"/></svg><b>REQ-02 · pacing</b></div>
+          <h3>Frame pacing and Reflex</h3>
+          <p>Frames held evenly spaced when the title sits under its cap, with Reflex through Streamline
+          so the pacing itself does not add input delay.</p>
+          <p class="state">Carried over · both</p>
+        </article>
+
+        <article class="card">
+          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z"/><path d="M8 20h8M12 16v4"/></svg><b>REQ-03 · memory</b></div>
+          <h3>Low-VRAM and low-RAM behaviour</h3>
+          <p>The lighter memory behaviour attributed to the base project survives the merge, so 8 GB cards
+          are the test case rather than an afterthought. The upstream layer's heaps stay too.</p>
+          <p class="state">Carried over · the base project</p>
+        </article>
+
+        <article class="card">
+          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg><b>REQ-04 · config</b></div>
+          <h3>One config file</h3>
+          <p>A single <code>gozvi.toml</code> replaces <code>settings.ini</code> and
+          <code>lmb.toml</code>, with migration from either so nobody rewrites a setup by hand.</p>
+          <p class="state planned">Planned · spec in progress</p>
+        </article>
+
+        <article class="card">
+          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M7 15l3-4 2.5 3L15 10l2 5"/></svg><b>REQ-05 · overlay</b></div>
+          <h3>In-game overlay</h3>
+          <p>Performance panel with a live frame-time plot and hitch markers, plus the settings menu,
+          without leaving the session to read a log.</p>
+          <p class="state">Carried over · both</p>
+        </article>
+
+        <article class="card">
+          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M4.2 7.5l3.5 2M16.3 14.5l3.5 2M4.2 16.5l3.5-2M16.3 9.5l3.5-2"/><circle cx="12" cy="12" r="3.2"/></svg><b>REQ-06 · mods</b></div>
+          <h3>Mod layer</h3>
+          <p>Trusted <code>.dll</code> and <code>.asi</code> files load from a watched folder, with
+          script loaders kept separate and every failure written to the log.</p>
+          <p class="state">Carried over · the upstream layer</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="download">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <div class="sect-kicker"><b>04</b><i aria-hidden="true"></i><span>Download</span></div>
+          <h2>v0.1.4 &mdash; developers' preview</h2>
+        </div>
+        <div>
+          <p class="intro">
+            When a build clears the parity checks it lands here with its own checksum, not on a file
+            host. <strong>No runtime binary is in this release</strong>: it is source, scaffolding and
+            packaging, published so the work is checkable rather than to be played. The 111-shader slice
+            is not part of it. Verify the SHA-256 below before you unpack anything.
+          </p>
+        </div>
+      </div>
+
+      <div class="dl">
+        <article class="dl-card">
+          <div class="dl-head">
+            <span class="v">Source · v0.1.4</span>
+            <span class="flag">Developers' preview</span>
+          </div>
+          <div class="dl-file">
+            <p class="fname">gozvi-0.1.4-standalone.zip</p>
+            <p class="fmeta"><span>source, tooling and licence</span><span>zip archive</span><span>no runtime binary</span></p>
+          </div>
+          <dl class="dl-grid">
+            <div><dt>Version</dt><dd>0.1.4</dd></div>
+            <div><dt>Released</dt><dd>2026-12-23</dd></div>
+            <div><dt>Archive size</dt><dd>1,872,193 B</dd></div>
+            <div><dt>SHA-256</dt><dd class="sha">ffac6bbcf8f2dcef6eeb918e2369130e2551ccc8324488e0ccf8c06ab012a0d0</dd></div>
+          </dl>
+          <div class="dl-actions">
+            <a class="btn btn-grad" href="https://github.com/GozVI/gozvi/releases/download/v0.1.4/gozvi-0.1.4-standalone.zip">Download the source archive
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+            </a>
+            <a class="btn btn-line" href="https://github.com/GozVI/gozvi/releases/tag/v0.1.4" target="_blank" rel="noopener">Release notes
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <p class="disclaimer">
+            GozVI runs the Xbox Series build of the title you own. No title data, Rockstar artwork or
+            SDK redistributables are included.<br />
+            GozVI is an independent compatibility-research project. Not affiliated with, endorsed by,
+            or sponsored by Rockstar Games or Take-Two Interactive.
+          </p>
+        </article>
+
+        <div class="dl-side">
+          <div class="mini">
+            <h4>Requirements · inherited</h4>
+            <ul>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>Windows 10 or 11, x64</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>NVIDIA RTX or Radeon RX 6000+, 8 GB VRAM or more</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>Any driver-version note belongs to the upstream layers; GozVI has not been run on a GPU yet</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>Your own Xbox Series copy of the title</span></li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h4>Mirror</h4>
+            <ul>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg><span>The <a href="https://github.com/GozVI/gozvi/releases" target="_blank" rel="noopener">GitHub repository and its releases</a> are the official source today. <b>gozvi.build</b> is reserved and not yet live; when it resolves it becomes this page's download host and GitHub stays the mirror.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="install">
+        <div>
+          <ol class="steps">
+            <li>
+              <span class="sn">01</span>
+              <div>
+                <h4>Bring your own copy of the title</h4>
+                <p>GozVI is a compatibility layer, not the title. You need the Xbox Series build on
+                disk, legally yours. Nothing in the archive substitutes for it.</p>
+              </div>
+            </li>
+            <li>
+              <span class="sn">02</span>
+              <div>
+                <h4>Download from GitHub, for now</h4>
+                <p>The official source is the repository's releases page. gozvi.build is reserved and
+                not yet live; when it resolves it becomes the primary download page, and GitHub the
+                mirror. Either way, the file and its checksum are the same.</p>
+              </div>
+            </li>
+            <li>
+              <span class="sn">03</span>
+              <div>
+                <h4>Verify the SHA-256 first</h4>
+                <p>Compare the hash of the file you saved against the one published with the release. If
+                it does not match, delete the archive and download again.</p>
+              </div>
+            </li>
+            <li>
+              <span class="sn">04</span>
+              <div>
+                <h4>Extract into a new folder</h4>
+                <p>Never unpack over an older install. Both parent builds warn that stale shader caches
+                and rewritten config keys survive a careless upgrade and misbehave.</p>
+              </div>
+            </li>
+            <li>
+              <span class="sn">05</span>
+              <div>
+                <h4>Read RUN.md before you run anything</h4>
+                <p>The archive's <code>RUN.md</code> lists exactly what works &mdash; the CLI, the config
+                tools, the verification rig against its fixtures &mdash; and what does not: there is no
+                runtime, so nothing renders a frame.</p>
+              </div>
+            </li>
+            <li>
+              <span class="sn">06</span>
+              <div>
+                <h4>Try the tooling</h4>
+                <p><code>cd core</code> then <code>python -m gozvi detect</code> reports what is installed
+                on your machine and writes nothing. <code>cd verify</code> then
+                <code>python -m gozvi_verify selftest</code> judges the bundled fixtures without
+                launching anything.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="verify">
+          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 3v6c0 4.2-3.2 6.6-8 7-4.8-.4-8-2.8-8-7V7z"/><path d="M9 12l2 2 4-4"/></svg>Verify before you run it</h4>
+          <ul>
+            <li>Official downloads come from the <b>GitHub repository's releases</b> today — gozvi.build is
+            reserved and not yet live.</li>
+            <li>No repack site, mirror or file host is official, now or later.</li>
+            <li>GozVI is free software. Any site charging money for it is not us.</li>
+            <li>Always check the SHA-256 before running anything you downloaded.</li>
+          </ul>
+          <pre><span class="c"># PowerShell</span>
+Get-FileHash .\gozvi-0.1.4-standalone.zip -Algorithm SHA256
+
+<span class="c"># or cmd</span>
+certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
+          <p class="off">Compare against the SHA-256 printed in the GitHub release notes. Any file claiming to
+          be GozVI that did not come from that release is not ours.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="benchmarks">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <div class="sect-kicker"><b>05</b><i aria-hidden="true"></i><span>Measurement</span></div>
+          <h2>What we measure, and how</h2>
+        </div>
+        <div>
+          <p class="intro">
+            Every number on this page will come from one machine under one protocol, so a row can be
+            compared to the row above it. Nothing here is filled in from a forum post.
+          </p>
+        </div>
+      </div>
+
+      <dl class="protocol">
+        <div>
+          <dt>Route</dt>
+          <dd>120 s open-world city drive, fixed start and end, <b>15 s</b> warmup discarded.</dd>
+        </div>
+        <div>
+          <dt>Runs</dt>
+          <dd><b>3</b> passes per build, warm caches, median reported, outliers kept.</dd>
+        </div>
+        <div>
+          <dt>Metrics</dt>
+          <dd>Median fps, 1% and 0.1% low, frame-time variance, peak VRAM, RAM working set, time to
+          world entry.</dd>
+        </div>
+        <div>
+          <dt>Hardware</dt>
+          <dd>RTX 4090 24 GB &middot; Core Ultra 9 285K &middot; 31 GB RAM &middot; Windows 11 &middot;
+          1080p, Series X preset.</dd>
+        </div>
+      </dl>
+
+      <p class="rule-note">
+        <b>Publication rule.</b> Every result is published, whether it flatters the merge or not. If the
+        merged build loses a row to one of its parents, the row stays on this page with the loss in it.
+        A table that only has good news in it is a brochure, not a measurement.
+      </p>
+
+      <div class="chartcard">
+        <div class="chart-head">
+          <div>
+            <h3>The shape a capture traces</h3>
+            <p class="sub">120 s city route · warm caches · one preset for all three builds</p>
+          </div>
+          <span class="badge">Illustrative — not measured</span>
+        </div>
+
+        <svg class="chart" viewBox="0 0 760 200" role="img" aria-labelledby="chart-t">
+          <title id="chart-t">Illustrative frame-rate curve for a 120 second capture, with a hitch dip. No value shown is a measurement of any build.</title>
+          <defs>
+            <linearGradient id="c-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FF3E8C" stop-opacity=".22"/>
+              <stop offset="100%" stop-color="#7638E8" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="c-line" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FFA83E"/>
+              <stop offset="55%" stop-color="#FF3E8C"/>
+              <stop offset="100%" stop-color="#9F6BFF"/>
+            </linearGradient>
+          </defs>
+          <rect x="44" y="14" width="702" height="160" fill="none"/>
+          <line class="g" x1="44" y1="14" x2="746" y2="14"/>
+          <line class="g" x1="44" y1="67.3" x2="746" y2="67.3"/>
+          <line class="g" x1="44" y1="120.7" x2="746" y2="120.7"/>
+          <line class="g base" x1="44" y1="174" x2="746" y2="174"/>
+          <line class="g" x1="219.5" y1="14" x2="219.5" y2="174" opacity=".45"/>
+          <line class="g" x1="395" y1="14" x2="395" y2="174" opacity=".45"/>
+          <line class="g" x1="570.5" y1="14" x2="570.5" y2="174" opacity=".45"/>
+          <text class="ax" x="36" y="17.5" text-anchor="end">120</text>
+          <text class="ax" x="36" y="70.8" text-anchor="end">90</text>
+          <text class="ax" x="36" y="124.2" text-anchor="end">60</text>
+          <text class="ax" x="36" y="177.5" text-anchor="end">30</text>
+          <text class="ax" x="44" y="192">0s</text>
+          <text class="ax" x="219.5" y="192" text-anchor="middle">30s</text>
+          <text class="ax" x="395" y="192" text-anchor="middle">60s</text>
+          <text class="ax" x="570.5" y="192" text-anchor="middle">90s</text>
+          <text class="ax" x="746" y="192" text-anchor="end">120s</text>
+          <path class="area" d="M44.0 120.6 L52.8 123.6 L61.5 106.6 L70.3 106.7 L79.1 101.3 L87.9 98.2 L96.7 85.5 L105.4 88.1 L114.2 56.0 L123.0 53.1 L131.8 55.1 L140.5 56.2 L149.3 60.3 L158.1 62.4 L166.8 63.6 L175.6 53.8 L184.4 56.1 L193.2 61.0 L202.0 59.3 L210.7 65.2 L219.5 64.2 L228.3 67.2 L237.1 68.1 L245.8 67.3 L254.6 74.1 L263.4 73.3 L272.1 71.8 L280.9 69.1 L289.7 74.0 L298.5 71.7 L307.3 75.6 L316.0 64.0 L324.8 64.1 L333.6 72.5 L342.3 74.0 L351.1 61.0 L359.9 65.9 L368.7 63.6 L377.4 58.5 L386.2 56.1 L395.0 54.6 L403.8 64.3 L412.6 60.4 L421.3 57.4 L430.1 51.3 L438.9 60.2 L447.6 61.0 L456.4 72.4 L465.2 85.0 L474.0 116.1 L482.8 127.2 L491.5 113.6 L500.3 113.6 L509.1 115.3 L517.9 106.5 L526.6 109.0 L535.4 104.3 L544.2 109.8 L553.0 115.2 L561.7 103.2 L570.5 107.9 L579.3 112.7 L588.1 116.4 L596.8 120.6 L605.6 112.4 L614.4 109.3 L623.1 112.4 L631.9 111.4 L640.7 99.7 L649.5 103.4 L658.3 99.5 L667.0 96.1 L675.8 96.8 L684.6 86.4 L693.4 90.0 L702.1 86.3 L710.9 79.6 L719.7 77.0 L728.4 79.8 L737.2 69.5 L746.0 66.1 L746.0 174.0 L44 174.0 Z"/>
+          <path class="line" d="M44.0 120.6 L52.8 123.6 L61.5 106.6 L70.3 106.7 L79.1 101.3 L87.9 98.2 L96.7 85.5 L105.4 88.1 L114.2 56.0 L123.0 53.1 L131.8 55.1 L140.5 56.2 L149.3 60.3 L158.1 62.4 L166.8 63.6 L175.6 53.8 L184.4 56.1 L193.2 61.0 L202.0 59.3 L210.7 65.2 L219.5 64.2 L228.3 67.2 L237.1 68.1 L245.8 67.3 L254.6 74.1 L263.4 73.3 L272.1 71.8 L280.9 69.1 L289.7 74.0 L298.5 71.7 L307.3 75.6 L316.0 64.0 L324.8 64.1 L333.6 72.5 L342.3 74.0 L351.1 61.0 L359.9 65.9 L368.7 63.6 L377.4 58.5 L386.2 56.1 L395.0 54.6 L403.8 64.3 L412.6 60.4 L421.3 57.4 L430.1 51.3 L438.9 60.2 L447.6 61.0 L456.4 72.4 L465.2 85.0 L474.0 116.1 L482.8 127.2 L491.5 113.6 L500.3 113.6 L509.1 115.3 L517.9 106.5 L526.6 109.0 L535.4 104.3 L544.2 109.8 L553.0 115.2 L561.7 103.2 L570.5 107.9 L579.3 112.7 L588.1 116.4 L596.8 120.6 L605.6 112.4 L614.4 109.3 L623.1 112.4 L631.9 111.4 L640.7 99.7 L649.5 103.4 L658.3 99.5 L667.0 96.1 L675.8 96.8 L684.6 86.4 L693.4 90.0 L702.1 86.3 L710.9 79.6 L719.7 77.0 L728.4 79.8 L737.2 69.5 L746.0 66.1"/>
+          <line class="hitch" x1="471" y1="14" x2="471" y2="174"/>
+          <text class="hitch-l" x="477" y="30">hitch · junction density</text>
+        </svg>
+
+        <div class="chart-metrics">
+          <div><b>—</b><span>Median fps</span></div>
+          <div><b>—</b><span>1% low</span></div>
+          <div><b>—</b><span>Peak VRAM</span></div>
+          <div><b>—</b><span>Frame-time variance</span></div>
+        </div>
+      </div>
+
+      <div class="tblwrap">
+        <table class="tbl">
+          <caption class="sr">Planned benchmark comparison between GozVI, upstream 0.9.1 and base 0.8.1. All values pending.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col" class="us">GozVI<span>merged</span></th>
+              <th scope="col">Upstream 0.9.1</th>
+              <th scope="col">Base 0.8.1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Median frame rate<small>120 s city route</small></th>
+              <td class="us" data-label="GozVI"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Upstream 0.9.1"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Base 0.8.1"><span class="pend"><i></i>pending</span></td>
+            </tr>
+            <tr>
+              <th scope="row">1% low<small>p99 frame time</small></th>
+              <td class="us" data-label="GozVI"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Upstream 0.9.1"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Base 0.8.1"><span class="pend"><i></i>pending</span></td>
+            </tr>
+            <tr>
+              <th scope="row">0.1% low<small>hitch floor</small></th>
+              <td class="us" data-label="GozVI"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Upstream 0.9.1"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Base 0.8.1"><span class="pend"><i></i>pending</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Frame-time variance<small>spacing consistency</small></th>
+              <td class="us" data-label="GozVI"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Upstream 0.9.1"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Base 0.8.1"><span class="pend"><i></i>pending</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Peak VRAM<small>MB after warmup</small></th>
+              <td class="us" data-label="GozVI"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Upstream 0.9.1"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Base 0.8.1"><span class="pend"><i></i>pending</span></td>
+            </tr>
+            <tr>
+              <th scope="row">RAM working set<small>MB, peak</small></th>
+              <td class="us" data-label="GozVI"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Upstream 0.9.1"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Base 0.8.1"><span class="pend"><i></i>pending</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Time to world entry<small>seconds from launch</small></th>
+              <td class="us" data-label="GozVI"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Upstream 0.9.1"><span class="pend"><i></i>pending</span></td>
+              <td data-label="Base 0.8.1"><span class="pend"><i></i>pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note">Measurements pending — the harness runs read-only against both installed
+      builds, so a completed row will be a same-machine comparison rather than a citation.</p>
+
+      <div class="claims">
+        <article class="claim">
+          <div class="tagrow"><span class="tag claimtag">Claim</span><span class="tag">upstream 0.9.1</span></div>
+          <blockquote>“The upstream layer is the one that looks right and still holds frame rate.”</blockquote>
+          <p class="meta">Community consensus carried into this project, not reproduced on the test bench
+          for this page.</p>
+        </article>
+        <article class="claim">
+          <div class="tagrow"><span class="tag claimtag">Claim</span><span class="tag">base 0.8.1</span></div>
+          <blockquote>“The base project performs better and uses less VRAM and RAM.”</blockquote>
+          <p class="meta">Community claim, unverified here — exactly the statement the A/B runs exist to
+          settle.</p>
+        </article>
+      </div>
+
+      <div class="upstream-note">
+        <h4>What upstream publishes</h4>
+        <p>The upstream layer's own README carries a comparison from v0.4.0: 30.4 fps city median against 25.4 fps for
+        a LarpCity release candidate, on an RTX 3070 and Ryzen 5 7600 at 1080p. That is a real published
+        figure from its author, on older builds and different hardware than the table above — not a
+        GozVI measurement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="roadmap">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <div class="sect-kicker"><b>06</b><i aria-hidden="true"></i><span>Plan</span></div>
+          <h2>How the merge gets there</h2>
+        </div>
+        <div>
+          <p class="intro">
+            Four stages, in order. Nothing downloads until the beta stage, because a merge that has not
+            been measured against both parents is not worth shipping.
+          </p>
+        </div>
+      </div>
+
+      <div class="road">
+        <div class="step now">
+          <div class="n"><i aria-hidden="true"></i>01</div>
+          <h3>Merge feasibility</h3>
+          <p>Divergence map across the upstream layer, the base project and upstream <code>larp</code>, with conflict
+          analysis per subsystem and a licence audit of every borrowed file.</p>
+          <p class="st">In progress</p>
+        </div>
+        <div class="step">
+          <div class="n"><i aria-hidden="true"></i>02</div>
+          <h3>Shader port</h3>
+          <p>Carry the 98 replacement shaders and their sidecars onto the unified render path, then
+          verify manifest coverage against a real draw list.</p>
+          <p class="st">Next</p>
+        </div>
+        <div class="step">
+          <div class="n"><i aria-hidden="true"></i>03</div>
+          <h3>Unified config</h3>
+          <p>One schema, one file, two migration paths out of <code>settings.ini</code> and
+          <code>lmb.toml</code>, plus a validator that fails the build on a stale key.</p>
+          <p class="st">Planned</p>
+        </div>
+        <div class="step">
+          <div class="n"><i aria-hidden="true"></i>04</div>
+          <h3>Beta</h3>
+          <p>Signed build with parity checks against both parents, published source tarball, and the
+          benchmark table filled in before the download goes live.</p>
+          <p class="st">Planned</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="changelog">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <div class="sect-kicker"><b>07</b><i aria-hidden="true"></i><span>Log</span></div>
+          <h2>What has actually happened</h2>
+        </div>
+        <div>
+          <p class="intro">
+            v0.1.4 is published as a prerelease, so this log sits beside a release history rather than instead of one. Every
+            entry happened, and each is dated when it happened — none of it is a version announcement.
+          </p>
+        </div>
+      </div>
+
+      <ol class="log">
+        <li>
+          <time datetime="2026-12-23">2026-12-23</time>
+          <div>
+            <h4>Reference builds staged side by side</h4>
+            <p>upstream 0.9.1 and the base project 0.8.1 installed and staged read-only for comparison. The
+            first count settled: 98 replacement <code>.dxil</code> shaders on the upstream layer side, and a
+            <code>shader-replace/MANIFEST.json</code> declaring an empty file map on the base project side.</p>
+            <span class="lchip">Done</span>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-12-23">2026-12-23</time>
+          <div>
+            <h4>Benchmark protocol fixed</h4>
+            <p>Route, preset, warmup, run count and metric list are pinned before anything is measured.
+            The table on this page stays empty until the A/B runs finish, and no row gets filled in from
+            a forum post.</p>
+            <span class="lchip">Done</span>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-12-23">2026-12-23</time>
+          <div>
+            <h4>Independence pass on the identity</h4>
+            <p>The wordmark now sets in monospace with the project's accent gradient used once, and the
+            pixel display face is retired from the site. Nothing on this page borrows a typeface,
+            letterform or UI chrome from anyone else's product.</p>
+            <span class="lchip">Done</span>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-12-23">2026-12-23</time>
+          <div>
+            <h4>Work split into lanes</h4>
+            <p>The merge plan runs as separate tracks: source divergence and feasibility, unified config
+            schema, mod compatibility, launcher UI, key art, and this site.</p>
+            <span class="lchip">Done</span>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-12-23">2026-12-23</time>
+          <div>
+            <h4>Domain registration pending</h4>
+            <p>gozvi.build is reserved in name only — the hostname does not resolve yet, so until it
+            does, the GitHub repository and its releases are the official source for every build and
+            checksum on this page.</p>
+            <span class="lchip">Pending</span>
+          </div>
+        </li>
+        <li class="next">
+          <time>Next</time>
+          <div>
+            <h4>First merged build</h4>
+            <p>When feasibility closes, the shader port starts. There is no date for it, and the download
+            stays dark until parity checks against both parents pass.</p>
+            <span class="lchip">Upcoming</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="foot-brand">
+          <span class="glyph" aria-hidden="true">GV</span>
+          <span class="wordmark">GozVI</span>
+          <span class="orgtag">Group</span>
+        </div>
+        <p>An independent research group studying Xbox Series compatibility on Windows x64. This is the
+        intended home of the project; until gozvi.build resolves, builds come from the repository's
+        releases.</p>
+        <span class="gpl">GPL-3.0-or-later</span>
+        <p class="foot-links">
+          <a href="https://github.com/GozVI/gozvi" target="_blank" rel="noopener">Repository</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/GozVI/gozvi/releases" target="_blank" rel="noopener">Releases</a>
+        </p>
+      </div>
+
+      <div>
+        <h4>Upstreams</h4>
+        <ul>
+          <li>Two GPL-3.0-or-later compatibility layers merged here. Their names, revisions and credit files
+            are in <code>README.md</code> with every release.</li>
+        </ul>
+      </div>
+
+      <div class="legal">
+        <h4>Attribution and legal</h4>
+        <p>GozVI is a derivative work of the upstream layer and the base project, both GPL-3.0-or-later.
+        The licence text and the attribution block ship with every release, and GozVI's own source is
+        published under the same terms.</p>
+        <p>No title data, artwork or SDK redistributables are included. GozVI runs the Xbox Series build
+        of the title you own.</p>
+        <p class="disclaimer-full">GozVI is an independent compatibility-research project. Not affiliated
+        with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive.</p>
+      </div>
+    </div>
+
+    <div class="foot-bar">
+      <span>© 2026 GozVI Group · GPL-3.0-or-later</span>
+      <span>AI Fun Project · built with Capy AI · non-profit · GPL-3.0-or-later</span>
+      <span>Nothing on this page is a measurement yet.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.getElementById('cmp');
+  var rng  = document.getElementById('cmp-range');
+  if (!root || !rng) return;
+  var zone  = document.getElementById('cmp-zone');
+  var title = document.getElementById('cmp-title');
+  var body  = document.getElementById('cmp-body');
+  var ends  = root.querySelectorAll('[data-end]');
+  var states = [
+    { key:'vodka', max:34, label:'Upstream layer side',
+      title:'Three render-path behaviours, kept whole',
+      body:'The shader set, the reflection path and the overlay plus mod loader come from the upstream layer. They are the behaviours you notice in the image, and neither project has a better answer for them.' },
+    { key:'merged', max:66, label:'Merged view',
+      title:'Three from each, nothing averaged',
+      body:'Nothing is split down the middle: the shader set, reflection path and overlay come from the upstream layer, while pacing, memory behaviour and config come from the base project.' },
+    { key:'lmb', max:100, label:'Base project side',
+      title:'Three budget behaviours, kept whole',
+      body:'Frame pacing, memory behaviour and the single config file come from the base project. They are the quiet half of the merge, and they decide whether hour three runs like hour one.' }
+  ];
+  function apply(){
+    var v = +rng.value, st = states[states.length - 1];
+    for (var i = 0; i < states.length; i++){ if (v <= states[i].max){ st = states[i]; break; } }
+    root.setAttribute('data-zone', st.key);
+    zone.textContent = st.label;
+    title.textContent = st.title;
+    body.textContent = st.body;
+    rng.setAttribute('aria-valuetext', st.label);
+    for (var j = 0; j < ends.length; j++){
+      var isV = ends[j].getAttribute('data-end') === 'v';
+      ends[j].classList.toggle('on', isV ? v <= 50 : v >= 50);
+    }
+  }
+  rng.addEventListener('input', apply);
+  apply();
+})();
+</script>
+</body>
+</html>

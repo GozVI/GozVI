@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later - Copyright (C) 2026 GozVI -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GozVI · why it glitches</title>
+<style>
+  :root{
+    --bg:#07060A; --panel:#0C0B11; --ink:#F3F1F7; --dim:#8D8798; --dim2:#615C6D;
+    --amber:#FFA83E; --pink:#FF3E8C; --violet:#7638E8;
+    --hair:rgba(255,255,255,.07); --hair2:rgba(255,255,255,.12);
+    --grad:linear-gradient(135deg,#FFA83E 0%,#FF3E8C 52%,#7638E8 100%);
+    --mono:"Cascadia Mono","Consolas",ui-monospace,monospace;
+    --sans:"Bahnschrift","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.66;
+    background-image:radial-gradient(100% 60% at 20% -10%,rgba(118,56,232,.18),transparent 60%);
+    background-repeat:no-repeat;
+  }
+  .page{max-width:820px;margin:0 auto;padding:64px 32px 80px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+  h1{font-size:clamp(30px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 14px;font-weight:600}
+  .lede{font-size:20px;line-height:1.55;color:var(--dim);margin:0 0 30px;max-width:640px}
+  .mark{max-width:520px;margin:0 0 34px}
+  .mark svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 30px rgba(255,62,140,.16))}
+  h2{font-size:14px;font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--amber);
+     margin:44px 0 12px;font-weight:400}
+  h2 + p{margin-top:0}
+  p{margin:0 0 18px}
+  strong{color:#fff;font-weight:600}
+  em{color:var(--dim);font-style:normal}
+  .pull{border-left:2px solid transparent;border-image:var(--grad) 1;padding:6px 0 6px 22px;margin:30px 0;
+        font-size:22px;line-height:1.45;color:#fff;letter-spacing:-.01em}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;margin:24px 0 8px}
+  .cols h3{font-size:13px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim2);
+           margin:0 0 8px;font-weight:400}
+  .cols p{font-size:15.5px;color:var(--dim);margin:0}
+  ul{margin:0 0 18px;padding-left:0;list-style:none}
+  li{position:relative;padding-left:22px;margin-bottom:9px;color:var(--dim)}
+  li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--pink)}
+  li.no::before{background:var(--dim2)}
+  li b{color:var(--ink);font-weight:600}
+  .rule{height:1px;background:var(--hair);margin:44px 0}
+  .strip{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap}
+  .strip figure{margin:0;flex:1 1 170px;border:1px solid var(--hair);border-radius:10px;overflow:hidden;
+               background:var(--panel);display:flex;flex-direction:column}
+  .strip .art{height:120px;display:grid;place-items:center;padding:16px}
+  .strip svg{width:100%;height:auto;max-height:100%;display:block}
+  .strip figcaption{font-family:var(--mono);font-size:10.5px;color:var(--dim2);padding:0 12px 12px;
+                    letter-spacing:.06em;margin-top:auto}
+  footer{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dim2);margin-top:48px}
+  @media (max-width:560px){.page{padding:40px 20px 60px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="kicker">GozVI Group · identity rationale · one page</div>
+  <h1>Why the name glitches, and where it stops.</h1>
+  <p class="lede">GozVI is a compatibility layer: it takes a game built for one machine and makes it behave on
+    another. The identity has to say that in a glance, without ever looking broken itself.</p>
+
+  <div class="mark"><svg class="lockup" viewBox="0 0 1032 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GozVI lockup"><title>GozVI wordmark</title><desc>Original pixel wordmark: GOZ in pixel type, VI in the amber to pink to violet gradient.</desc><defs><linearGradient id="vip" x1="606.00" y1="-6.00" x2="930.00" y2="318.00" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFA83E"/><stop offset="52%" stop-color="#FF3E8C"/><stop offset="100%" stop-color="#7638E8"/></linearGradient></defs><g transform="translate(0 240) skewX(-11.3) translate(0 -240)"><path d="M456 192v24h-24v24h96v24h-144v-48h24v-24h24v-24h24v-24h24v-24h-96v-24h144v48h-24v24h-24v24Z M192 216v24h-24v24h-96v-24h-24v-120h24v-24h96v24h24v24h-48v-24h-48v120h48v-24h-24v-24h24v-24h48Z M240 96h96v24h24v120h-24v24h-96v-24h-24v-120h24Z M288 240h24v-120h-48v120Z" fill="#F3F1F7" fill-rule="evenodd"/></g><path d="M816 48h48v48h-24v48h-24v48h-24v48h-24v24h-120v-24h-24v-48h-24v-48h-24v-48h-24v-48h72v48h24v48h24v48h72v-48h24v-48h24v-48Z M912 192v-120h24v-24h48v192h-24v24h-48Z" fill="url(#vip)" fill-rule="evenodd"/></svg></div>
+
+  <h2>The wordmark</h2>
+  <p>“GOZ” is heavy pixel lettering on a square cell grid, sheared 11.3° to the right. Three capitals carry
+    the weight the five mixed-case glyphs used to: the letterforms were re-cut on the same seven-row cap grid,
+    and the sidebearings were re-derived for three dense capitals rather than inherited. Pixel type is the honest
+    type for this project: everything GozVI does ends in pixels being written into a frame, and the grid is the
+    smallest true unit of that work. The weight keeps it legible at 32 px; the italic keeps it from looking like a
+    museum exhibit. A thin, upright pixel font would read as nostalgia. A heavy slanted one reads as a machine
+    running.</p>
+
+  <p>The <strong>VI</strong> is not two more letters. It is a drawn monogram: a V nine rows tall against the
+    word's seven with three-cell legs and a flat foot, and a stem cut at 45° with no serifs, so the mark sits inside
+    the name instead of after it. That is the whole
+    naming idea: you can ship the word, or ship the VI, and both are obviously the same thing.</p>
+
+  <h2>The glitch</h2>
+  <p>Three things happen to the lockup, and no more: a two-pixel chromatic split in amber and violet, two hairline
+    scan tears that shift a band of the word sideways, and a soft glow under the type. Each one is a real artefact
+    of a buffer being written while something else is reading it. Together they say <em>this is a patch in
+    motion</em>.</p>
+
+  <p>Restraint is the point. A glitch that shreds its own letterforms is a joke at the reader's expense; a glitch
+    that displaces two thin bands is a signature. At 32 px the word is still a word. That is the test every asset
+    in this kit had to pass.</p>
+
+  <div class="pull">The mark earns the right to glitch by behaving perfectly everywhere else.</div>
+
+  <div class="cols">
+    <div>
+      <h3>Amber</h3>
+      <p>Sodium light, late-night sessions, the first stop of the gradient. It appears where something is being
+        measured.</p>
+    </div>
+    <div>
+      <h3>Pink</h3>
+      <p>The core of the mark and the colour of live state. If it is pink, it is happening now.</p>
+    </div>
+    <div>
+      <h3>Violet</h3>
+      <p>Depth, distance, the last stop. It is the background of the project, not its voice.</p>
+    </div>
+  </div>
+
+  <h2>Where the glitch must not go</h2>
+  <p>The effect is a property of the <em>marketing</em> surface. It is not a texture to spray on the product. These
+    are hard rules, not preferences:</p>
+  <ul>
+    <li class="no"><b>Never on numbers.</b> Frame-time graphs, VRAM figures, benchmark results and their labels are
+      set in clean type. A tear through a measurement destroys the only thing the measurement had.</li>
+    <li class="no"><b>Never in single-ink output.</b> The white and black cuts are flat by definition. A glitch that
+      survives only in colour cannot be printed, embroidered or embossed.</li>
+    <li class="no"><b>Never below 64 px.</b> At icon sizes the lockup becomes the micro mark: solid, unglitched,
+      eight rows. The VI is still recognisable at 16 px because nothing is trying to be clever there.</li>
+    <li class="no"><b>Never on text that must be read.</b> Body copy, settings labels, licence text, credits and
+      error messages are set in Bahnschrift or Cascadia Mono. The glitch is not a font.</li>
+    <li class="no"><b>Never in motion twice.</b> One three-second loop at most, on a page that is introducing the
+      project. Not on hover, not on scroll, not in a tooltip, and never where a screenshot might catch it mid-tear.</li>
+    <li class="no"><b>Never as a substitute for the mark.</b> No glitched panel headers, no glitched progress bars,
+      no glitched legal footer.</li>
+    <li class="no"><b>Never over someone else's letterforms.</b> No GozVI asset borrows a mark, a typeface or a
+      piece of artwork from the game, from its publisher, or from the projects this one is built on.</li>
+  </ul>
+
+  <div class="rule"></div>
+
+  <h2>What that buys</h2>
+  <p>GozVI asks people to trust a build that rewrites another program's memory and shaders at runtime. Trust is
+    the entire product. An identity that flickers is fine on a banner and fatal in a log viewer — so the system
+    keeps a clean voice for everything the user has to believe, and saves the instability for the one surface where
+    instability is the promise: the cover.</p>
+
+  <div class="strip">
+    <figure><div class="art"><svg class="lockup" viewBox="0 0 1032 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GozVI lockup"><title>GozVI wordmark</title><desc>Original pixel wordmark: GOZ in pixel type, VI in the amber to pink to violet gradient.</desc><defs></defs><g transform="translate(0 240) skewX(-11.3) translate(0 -240)"><path d="M456 192v24h-24v24h96v24h-144v-48h24v-24h24v-24h24v-24h24v-24h-96v-24h144v48h-24v24h-24v24Z M192 216v24h-24v24h-96v-24h-24v-120h24v-24h96v24h24v24h-48v-24h-48v120h48v-24h-24v-24h24v-24h48Z M240 96h96v24h24v120h-24v24h-96v-24h-24v-120h24Z M288 240h24v-120h-48v120Z" fill="#FFFFFF" fill-rule="evenodd"/></g><path d="M816 48h48v48h-24v48h-24v48h-24v48h-24v24h-120v-24h-24v-48h-24v-48h-24v-48h-24v-48h72v48h24v48h24v48h72v-48h24v-48h24v-48Z M912 192v-120h24v-24h48v192h-24v24h-48Z" fill="#FFFFFF" fill-rule="evenodd"/></svg></div><figcaption>one ink · the clean voice</figcaption></figure>
+    <figure><div class="art"><svg class="mark micro" viewBox="0 0 136 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GozVI lockup"><title>GozVI micro mark</title><desc>Simplified mark for 24 px and below.</desc><defs><linearGradient id="vic" x1="26.00" y1="6.00" x2="110.00" y2="90.00" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFA83E"/><stop offset="52%" stop-color="#FF3E8C"/><stop offset="100%" stop-color="#7638E8"/></linearGradient></defs><path d="M96 24v-8h8v8h8v56h-8v-8h-8Z M48 80h-16v-24h-8v-16h-8v-24h16v24h8v16h8v-16h8v-24h16v24h-8v16h-8v24Z" fill="url(#vic)" fill-rule="evenodd"/></svg></div><figcaption>micro mark · 16–64 px</figcaption></figure>
+    <figure><div class="art"><svg class="mark" viewBox="0 0 528 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GozVI lockup"><title>GozVI mark</title><desc>The VI mark on its own, for app tiles and avatars.</desc><defs><linearGradient id="vim" x1="102.00" y1="-6.00" x2="426.00" y2="318.00" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFA83E"/><stop offset="52%" stop-color="#FF3E8C"/><stop offset="100%" stop-color="#7638E8"/></linearGradient></defs><path d="M336 144h-24v48h-24v48h-24v24h-120v-24h-24v-48h-24v-48h-24v-48h-24v-48h72v48h24v48h24v48h72v-48h24v-48h24v-48h72v48h-24Z M480 120v120h-24v24h-48v-192h24v-24h48Z" fill="url(#vim)" fill-rule="evenodd"/></svg></div><figcaption>mark · icon and avatar</figcaption></figure>
+  </div>
+
+  <h2>Where it comes from</h2>
+  <p>The V and the I are drawn, not typeset: three-cell legs stepping one cell every two rows, a flat two-cell
+    foot, a stem with 45-degree bevels and no serifs anywhere. The palette is ours, named
+    <strong>GozVI neon</strong>, and the gradient is three fixed stops at 135 degrees. The type is Bahnschrift and
+    Cascadia Mono, both already on the machine. Every file — the marks, the icons, the cards, the loop and this
+    page — comes out of one script, so there is a single date and a single construction to point at.</p>
+
+  <p>Nothing in this kit is traced from, sampled from, or modelled on another logo, and the game is never named in
+    the mark. That is a deliberate choice, not an accident of taste: an independent research group should be able to
+    show its working.</p>
+
+  <p style="margin-top:26px;color:var(--dim2);font-size:15px">The full construction, palette, type scale and file
+    list live in <span class="mono">brand-sheet.html</span>. The motion loop is in
+    <span class="mono">glitch-demo.html</span>.</p>
+
+  <footer>GozVI · the GozVI Group · GPL-3.0-or-later · upstream attribution retained (see README.md)<br>
+    GozVI is an independent compatibility-research project. Not affiliated with, endorsed by, or sponsored by
+    Rockstar Games or Take-Two Interactive.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+GozVI
+Copyright (C) 2026 the GozVI contributors
+
+GozVI is free software: you can redistribute it and/or modify it under the terms of the GNU General
+Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
+option) any later version.
+
+GozVI is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+for more details. You should have received a copy of the GNU General Public License along with GozVI;
+if not, see https://www.gnu.org/licenses/.
+
+GozVI is an independent compatibility-research project. It is not affiliated with, endorsed by, or
+sponsored by Rockstar Games or Take-Two Interactive. All trademarks are the property of their respective
+owners.
+
+
+1. WHAT THIS BUILD IS
+
+   GozVI is a compatibility layer for the Xbox Series build of a title you own. It merges two existing
+   free-software projects, VODKA and LarpMoreBetter, into one build. At this version the merged runtime is
+   still in progress: this archive carries the tooling, the specification and the launcher prototype, and
+   no runtime binary. The documents in this archive state exactly what does and does not work.
+
+   This document lists every project whose code GozVI contains, the exact revision taken, and the
+   licence it came under. It does not list the title: GozVI contains no game files, no game assets, no
+   artwork, no fonts, and no GDK or SDK redistributables.
+
+
+2. UPSTREAM PROJECTS AND ATTRIBUTION
+
+   GozVI is a derivative work of the following, each licensed GPL-3.0-or-later. Copyright in the
+   portions taken from them remains with their authors.
+
+   VODKA
+     Copyright (C) the VODKA contributors (project by skuza)
+     Source:   https://git.gtahub.st/skuza/vodka
+     Revision: v0.9.1 (b97d1a94dc5a3dd8f063efb51b03c734fbf9af59)
+     Licence:  GNU General Public License, version 3 or later
+     Licence text: the GNU GPL, version 3 or later — LICENSE in this archive
+     Taken:    shaders/replace/*.hlsl and *.hlsli (111 sources, 127 across the repository); the
+               replacement-contract documentation in shaders/replace/README.md; the runtime-fetch model
+               for vendor runtimes (pinned SHA-256, vendor licence saved beside each payload)
+
+   LarpMoreBetter
+     Copyright (C) the LarpMoreBetter contributors
+     Source:   https://git.gtahub.st/larp-more-better/larp-more-better
+     Revision: v0.8.1 (82a3657af3d76bd4daaa305663344a59ff32d8b5)
+     Licence:  GNU General Public License, version 3 or later
+     Licence text: the GNU GPL, version 3 or later — LICENSE in this archive
+     Taken:    the merge base - engine, crates/larp-gpu, crates/larp-shader, the launcher, and the
+               single LMB configuration model
+
+   larp-frontier
+     Copyright (C) CuddlyBlanket and the larp-frontier contributors
+     Source:   https://git.gtahub.st/cuddlyblanket/larp-frontier
+     Revision: v2026.12.16-exp1 (2d1a38811dfb9806b04db75a51a4eaf5ba389fcc)
+     Licence:  GNU General Public License, version 3 or later
+     Licence text: the GNU GPL, version 3 or later — LICENSE in this archive
+     Taken:    nothing directly; named because both projects above are branches of it
+
+   None of these projects endorses GozVI. GozVI is an independent fork; being built from their code
+   under the GPL is the whole of the relationship, and their names and marks remain theirs.
+
+   The licence each project was taken under is the GNU GPL version 3 or later, and the text this archive
+   carries for it is LICENSE. Each project's own copy of that licence travels beside this file.
+
+
+3. CHANGES
+
+   GozVI modifies the files it takes from the projects above. Modification notices and dates are
+   recorded in the commit history of the GozVI repository; every file GozVI authors carries
+   "SPDX-License-Identifier: GPL-3.0-or-later" and a copyright line.
+
+   Files from VODKA and LarpMoreBetter were modified by the GozVI group in 2026.
+
+
+4. CORRESPONDING SOURCE
+
+   The complete corresponding source for a GozVI release is published with that release: the same tag,
+   containing the build scripts, the shader compilation step, the launcher sources, and this NOTICE.
+
+   The GozVI repository (https://github.com/GozVI/gozvi) and its releases are not published yet; both are
+   pending, and the URL above is the intended home rather than a live link. Until they are, nothing from
+   this tree is conveyed as a build.
+   Once a release exists, this section will carry its exact tag and commit, and a written offer valid for
+   at least three years, as GPLv3 section 6 provides.
+
+
+5. THE SHADER PACK IS SEPARATE
+
+   This archive contains no shader pack, and none is conveyed by any GozVI archive. Replacement shaders
+   are VODKA's work and, if one is ever published, travel as a separately downloaded optional pack,
+   attributed to VODKA at the commit above, with the derivation note stated on the pack itself and a
+   pointer to VODKA's corresponding source. No such pack exists today.
+
+   The derivation note, stated here because the archive carries no separate document about it: a large
+   part of that pack starts from a translated decompilation of the title's own console shader programs.
+   Whether that makes the pack a derivative work of the title is a legal question GozVI does not answer by
+   assertion, and it is the reason no pack is conveyed.
+
+
+6. THIRD-PARTY COMPONENTS NOT INCLUDED
+
+   The following are not part of GozVI and are not redistributed by it. Where GozVI needs them, it
+   fetches the vendor's own distribution on the user's machine with a pinned SHA-256, and saves the
+   vendor's licence text beside it:
+
+     NVIDIA Streamline / DLSS / DLSS Frame Generation / Reflex / NIS - NVIDIA licence
+     AMD FidelityFX (FSR, frame generation) - AMD licence
+     Intel XeSS - Intel licence
+     Microsoft Direct3D 12 Agility SDK, Visual C++ runtime - Microsoft redistributable terms
+     SDL3 - zlib licence
+
+
+7. INTEROPERABILITY IDENTIFIERS
+
+   A GozVI shader pack is named by 16-hexadecimal-digit program identifiers, with binding-layout
+   sidecars (.views, .interface, .cbvs, .srvs, .tsrvs, .tuavs). These are hashes and interface
+   descriptions used to match the layer to the title's own programs - the interoperability key - and are
+   not copies of the title's code or assets.
+
+
+8. THE TITLE
+
+   GozVI contains no game files, no game assets, no third-party artwork, no fonts and no GDK or SDK
+   redistributables. You must supply your own copy of the title. GozVI does not bypass, disable or alter
+   any purchase, entitlement, licence or account check.
+
+   GozVI is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive.
+   All trademarks are the property of their respective owners.
+
+
+9. HOW TO REPORT AN ATTRIBUTION PROBLEM
+
+   If you believe your work is included without proper credit, or you object to how it is used, open an
+   issue on the GozVI repository (pending) or contact the maintainers through it. We will correct the
+   attribution or remove the material.
+
+
+10. AI ASSISTANCE, STATED PLAINLY
+
+   GozVI is a non-commercial, open-source fun project built with AI assistance: Capy AI (Krash) for
+   orchestration, research, tooling and documentation, with generated imagery where noted. All code is
+   GPL-3.0-or-later. There is no company behind the project, no revenue and no monetisation of any kind.
+
+   Human decisions that are not the AI's: what the project is for, the choice of LarpMoreBetter as the
+   merge base, every architectural ruling, the no-monetisation stance, the provenance rulings recorded
+   with the project, and every acceptance call on what ships.
+
+   Every claim in the documentation is meant to be checkable, and each one names the command or file that
+   backs it. If one does not survive your own run, that is a bug; report it on the repository and it will
+   be corrected. The longer account, including what remains unverified, is kept with the project and is
+   not carried in this archive.

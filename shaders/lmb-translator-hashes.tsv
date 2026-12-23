@@ -1,0 +1,101 @@
+# hash	kind	source - programs LMB's translator already has work for (lmb_translator_scan.py)
+# IMP-133 added four rows the generator-shaped scan could not see: the hashes are written
+# `0x...` with underscore separators in that tree, and two live in `emit/by_hash/` data
+# submodules (stripped_gone.rs, sound_legacy_muls.rs). Each verified by hand against
+# 82a3657: whole.rs:38 Rule::LocalWaves (1aa247ed), mod.rs:3754 ProbePlan::Gather(2) and
+# sound_legacy_muls.rs:61 (940c2635), by_hash.rs:705 uint_buffer arm (b8f3f797, eae3498e).
+002e93a6cc2aa355	program	crates/larp-shader/src/emit/sites/table/002e93a6cc2aa355.rs:26
+02737aba304c298a	program	crates/larp-shader/src/emit/sites/table/02737aba304c298a.rs:13
+07c93bfb77fecebb	program	crates/larp-shader/src/emit/sites/table/07c93bfb77fecebb.rs:31
+0873f80dd84a3c5c	program	crates/larp-shader/src/emit/sites/table/0873f80dd84a3c5c.rs:15
+08e50a381bf0a55d	program	crates/larp-shader/src/emit/sites/table/08e50a381bf0a55d.rs:13
+0e64f14fae060d04	program	crates/larp-shader/src/emit/sites/table/0e64f14fae060d04.rs:35
+0f9382de73901605	program	crates/larp-shader/src/emit/sites/table/0f9382de73901605.rs:5
+0fa0a1fcb90a8d21	program	crates/larp-shader/src/emit/sites/table/0fa0a1fcb90a8d21.rs:26
+1250dc0656b3c091	program	crates/larp-shader/src/emit/sites/table/1250dc0656b3c091.rs:24
+136986812880cead	tuning	crates/larp-shader/src/emit/bitcode/opt/sm120_picks.rs:97
+17829ac71aab4e8d	program	crates/larp-shader/src/emit/sites/table/17829ac71aab4e8d.rs:18
+191ecaed66eea3b1	rule	crates/larp-shader/src/emit/by_hash.rs:930
+1aa247ed3653b616	rule	crates/larp-shader/src/emit/by_hash/whole.rs:38
+1f1fbd86759b3da2	rule	crates/larp-shader/src/emit/by_hash.rs:266
+221925bf9ed4e06e	program	crates/larp-shader/src/emit/sites/table/221925bf9ed4e06e.rs:21
+22f3f0f74693bff9	program	crates/larp-shader/src/emit/sites/table/22f3f0f74693bff9.rs:21
+2561af9577c47289	rule	crates/larp-shader/src/emit/by_hash.rs:282
+2dc364df5d3278b8	tuning	crates/larp-shader/src/emit/bitcode/opt/hot4k.rs:564
+306e8053bb5c7b83	program	crates/larp-shader/src/emit/sites/table/306e8053bb5c7b83.rs:28
+32ed072b9f845048	program	crates/larp-shader/src/emit/sites/table/32ed072b9f845048.rs:9
+34fb51b8a0312e82	tuning	crates/larp-shader/src/emit/bitcode/opt/hot4k.rs:581
+3592426e3e9142d8	program	crates/larp-shader/src/emit/sites/table/3592426e3e9142d8.rs:21
+36f04a4ed0ad1d9b	program	crates/larp-shader/src/emit/sites/table/36f04a4ed0ad1d9b.rs:19
+381ef16494cc782d	program	crates/larp-shader/src/emit/sites/table/381ef16494cc782d.rs:25
+3adb6fc86da11a5b	program	crates/larp-shader/src/emit/sites/table/3adb6fc86da11a5b.rs:27
+3d121c93c7f9a057	program	crates/larp-shader/src/emit/sites/table/3d121c93c7f9a057.rs:12
+41d9434155880e8a	program	crates/larp-shader/src/emit/sites/table/41d9434155880e8a.rs:32
+43ce3255529b200a	program	crates/larp-shader/src/emit/sites/table/43ce3255529b200a.rs:26
+43fc2af1f70920f1	tuning	crates/larp-shader/src/emit/mod.rs:1156
+47c46db387f30d7e	program	crates/larp-shader/src/emit/sites/table/47c46db387f30d7e.rs:6
+4e816e1ef600ddcf	program	crates/larp-shader/src/emit/sites/table/4e816e1ef600ddcf.rs:14
+51ada146938b49a2	program	crates/larp-shader/src/emit/sites/table/51ada146938b49a2.rs:14
+534b3645dd344ab2	program	crates/larp-shader/src/emit/sites/table/534b3645dd344ab2.rs:20
+559d9f0184e15fe3	program	crates/larp-shader/src/emit/sites/table/559d9f0184e15fe3.rs:10
+5bd95fdec765c0d6	tuning	crates/larp-shader/src/emit/bitcode/opt/hot4k.rs:296
+5f13c9550dc4ab39	program	crates/larp-shader/src/emit/sites/table/5f13c9550dc4ab39.rs:9
+645f920002a6a43f	program	crates/larp-shader/src/emit/sites/table/645f920002a6a43f.rs:10
+64ea0f3428db6a24	tuning	crates/larp-shader/src/emit/bitcode/opt/blackwell_cliff_table.rs:41
+6539386abadf88c7	tuning	crates/larp-shader/src/emit/bitcode/opt/blackwell_cliff_table.rs:42
+6697dff15287e544	rule	crates/larp-shader/src/emit/by_hash/tune_table_entries.rs:6
+6871d6e4b3ac9a10	tuning	crates/larp-shader/src/emit/lower.rs:5542
+693d1d787d4a22eb	program	crates/larp-shader/src/emit/sites/table/693d1d787d4a22eb.rs:28
+6d7fe7745ab9c6d8	program	crates/larp-shader/src/emit/sites/table/6d7fe7745ab9c6d8.rs:43
+6f225b641c5b0708	rule	crates/larp-shader/src/emit/by_hash.rs:267
+7c1419b5888b6d38	tuning	crates/larp-shader/src/emit/bitcode/opt/use_recompute/measured.rs:108
+7c649c422f6208e4	site	crates/larp-shader/src/emit/hdr_join.rs:8
+7ec122fc9eedf367	program	crates/larp-shader/src/emit/sites/table/7ec122fc9eedf367.rs:36
+813783478ebb80e6	program	crates/larp-shader/src/emit/sites/table/813783478ebb80e6.rs:20
+881646f629ed5b13	program	crates/larp-shader/src/emit/sites/table/881646f629ed5b13.rs:19
+8e5d070d8d4793ea	program	crates/larp-shader/src/emit/sites/table/8e5d070d8d4793ea.rs:24
+926c46bab3b86bd6	rule	crates/larp-shader/src/emit/by_hash.rs:268
+940c2635dc1312f4	tuning	crates/larp-shader/src/emit/mod.rs:3754 (also emit/by_hash/sound_legacy_muls.rs:61)
+96ccb14ef981fd85	program	crates/larp-shader/src/emit/sites/table/96ccb14ef981fd85.rs:28
+9701445db7a7e2f9	program	crates/larp-shader/src/emit/sites/table/9701445db7a7e2f9.rs:19
+9ac4b1d124bf5473	program	crates/larp-shader/src/emit/sites/table/9ac4b1d124bf5473.rs:25
+9ad3577822ed8af2	program	crates/larp-shader/src/emit/sites/table/9ad3577822ed8af2.rs:27
+a10179ab7eda0dc3	tuning	crates/larp-shader/src/emit/bitcode/opt/hot4k.rs:815
+a1b20bc47e3c9597	program	crates/larp-shader/src/emit/sites/table/a1b20bc47e3c9597.rs:17
+a1bf269d5b19f025	tuning	crates/larp-shader/src/emit/bitcode/opt/hot4k.rs:819
+a41f0b553a07e79d	program	crates/larp-shader/src/emit/sites/table/a41f0b553a07e79d.rs:20
+a74a0746279f960d	program	crates/larp-shader/src/emit/sites/table/a74a0746279f960d.rs:9
+a96bb7e19625fc8d	program	crates/larp-shader/src/emit/sites/table/a96bb7e19625fc8d.rs:20
+aeb93e0888250bd3	program	crates/larp-shader/src/emit/sites/table/aeb93e0888250bd3.rs:17
+afeea48bbb9913ad	program	crates/larp-shader/src/emit/sites/table/afeea48bbb9913ad.rs:23
+b0f711280e298008	program	crates/larp-shader/src/emit/sites/table/b0f711280e298008.rs:18
+b1e1f8b58b12a8bb	program	crates/larp-shader/src/emit/sites/table/b1e1f8b58b12a8bb.rs:19
+b1eb5db361c10621	rule	crates/larp-shader/src/emit/by_hash/snapshot_lane_reads.rs:10
+b58eb3ca6ee46427	program	crates/larp-shader/src/emit/sites/table/b58eb3ca6ee46427.rs:13
+b8f3f7979d6bbc50	tuning	crates/larp-shader/src/emit/by_hash.rs:705 (also emit/by_hash/stripped_gone.rs:76)
+b96880482a17f632	rule	crates/larp-shader/src/emit/by_hash.rs:630
+be1e7049f0bd75d0	program	crates/larp-shader/src/emit/sites/table/be1e7049f0bd75d0.rs:5
+be59cd593738e557	program	crates/larp-shader/src/emit/sites/table/be59cd593738e557.rs:22
+c07823591d4c66c0	rule	crates/larp-shader/src/emit/by_hash/snapshot_lane_reads.rs:12
+c2d3fdeffa839418	program	crates/larp-shader/src/emit/sites/table/c2d3fdeffa839418.rs:27
+c3f65a5eb6b8cbb3	tuning	crates/larp-shader/src/emit/bitcode/opt/resolve_reads.rs:230
+c4183d3cbee28e8e	rule	crates/larp-shader/src/emit/by_hash.rs:294
+c44697c4f620d86e	program	crates/larp-shader/src/emit/sites/table/c44697c4f620d86e.rs:9
+ca91c1392fd098a4	program	crates/larp-shader/src/emit/sites/table/ca91c1392fd098a4.rs:6
+caf96a3229145fa6	program	crates/larp-shader/src/emit/sites/table/caf96a3229145fa6.rs:34
+d4f7cbbbf181e452	tuning	crates/larp-shader/src/emit/lower.rs:5736
+d50c03da6d935d87	program	crates/larp-shader/src/emit/sites/table/d50c03da6d935d87.rs:27
+d5f6125b52723fc9	program	crates/larp-shader/src/emit/sites/table/d5f6125b52723fc9.rs:31
+dbdbf36298727135	program	crates/larp-shader/src/emit/sites/table/dbdbf36298727135.rs:37
+e4a9f58e3acfcf7b	rule	crates/larp-shader/src/emit/by_hash.rs:297
+e8c962358d862e3f	program	crates/larp-shader/src/emit/sites/table/e8c962358d862e3f.rs:21
+e9c39e7efe3c508d	program	crates/larp-shader/src/emit/sites/table/e9c39e7efe3c508d.rs:26
+eae3498e6553afa8	tuning	crates/larp-shader/src/emit/by_hash.rs:705 (also emit/by_hash/stripped_gone.rs:25)
+f0c91b4d2578f5bf	rule	crates/larp-shader/src/emit/by_hash/rr_raw.rs:7
+f22a76fcb967ee59	program	crates/larp-shader/src/emit/sites/table/f22a76fcb967ee59.rs:19
+f607780aa8e502d0	program	crates/larp-shader/src/emit/sites/table/f607780aa8e502d0.rs:10
+f656e96a62bb116b	program	crates/larp-shader/src/emit/sites/table/f656e96a62bb116b.rs:19
+f76abe011ea678b3	program	crates/larp-shader/src/emit/sites/table/f76abe011ea678b3.rs:24
+f841ad74ec6e7367	tuning	crates/larp-shader/src/emit/bitcode/opt/hot4k.rs:203
+fb515ca95d694c18	program	crates/larp-shader/src/emit/sites/table/fb515ca95d694c18.rs:24
+ffd9788ba9fec033	program	crates/larp-shader/src/emit/sites/table/ffd9788ba9fec033.rs:27

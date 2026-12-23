@@ -1,0 +1,6954 @@
+{
+  "source": "<user>\\.capy\\drive\\project-all-sessions\\GTA GozVI\\Vodka\\Build-0.9.1\\shader-replace",
+  "generated_by": "translate.py (GozVI IMP-56)",
+  "counts": {
+    "programs": 97,
+    "dxil_files": 98,
+    "sidecar_files": 86
+  },
+  "loader_features_proved_in_lmb": {
+    "structure_views": "structure view  / .views:  <root_param> <dword> triples",
+    "heap_structures": ".views  'heap' line",
+    "interface": ".interface:  user N group-base / strides / sampler N <4 hex> [compare]",
+    "table_abi": "packed_shifts.txt, quad_fallback.txt, v1_table_abi.txt lists",
+    "nvidia_od": "nvidia-od/<hash>.<stage>.dxil variant folder"
+  },
+  "lmb_shader_hash": "1b3ed57b2809074f3ad7d4a28fca95720ed75ce97af8cacba46905224044d077",
+  "programs": [
+    {
+      "hash": "002e93a6cc2aa355",
+      "stage": "compute",
+      "tier": "needs_hand_work",
+      "reasons": [
+        "ships a .interface: the console program does not translate, so the bindings are authored against the console layout (1 user-data group base(s), strides pool, 2 literal sampler(s)) and must match what the base project's translator lays out for the same console hash",
+        "asks for the heap copy of a structure view: the view heap must be populated at the same slot"
+      ],
+      "bytes": 57460,
+      "sha256": "4acb8c74c1ef58f8ac8c932005b8ff78b2d35c4418c2f721c3e4a527318206ff",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 224
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 57088
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "interface": {
+          "user_data": [
+            {
+              "user_data_dword": 7,
+              "kind": "group-base",
+              "note": "Other(260) at user-data dword 7: the first group in x"
+            }
+          ],
+          "strides": true,
+          "samplers": [
+            {
+              "index": 0,
+              "words": [
+                "00000000",
+                "00c00000",
+                "18500000",
+                "00000000"
+              ],
+              "compare": false,
+              "note": "s0: the body's alpha-test samples"
+            },
+            {
+              "index": 1,
+              "words": [
+                "00000092",
+                "00c00000",
+                "14000000",
+                "00000000"
+              ],
+              "compare": false,
+              "note": "s1: the SampleLevel of the texture at slot 1 +0x100"
+            }
+          ]
+        },
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": true,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "interface",
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "02737aba304c298a",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 6476,
+      "sha256": "b837a6702c0d52707d77a9a70d89dcdfd0811dd35ed4ecb6b39dd53a16f1faa3",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 176
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 6152
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 0,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "07c93bfb77fecebb",
+      "stage": "compute",
+      "tier": "needs_hand_work",
+      "reasons": [
+        "ships a .interface: the console program does not translate, so the bindings are authored against the console layout (1 user-data group base(s), strides pool, 2 literal sampler(s)) and must match what the base project's translator lays out for the same console hash",
+        "asks for the heap copy of a structure view: the view heap must be populated at the same slot"
+      ],
+      "bytes": 51400,
+      "sha256": "892295ba195c17b764f8d2c6fbe281fdd094bd9204feaa1b4ead236ee704a9c8",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 224
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 51028
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "interface": {
+          "user_data": [
+            {
+              "user_data_dword": 7,
+              "kind": "group-base",
+              "note": "Other(260) at user-data dword 7: the first group in x"
+            }
+          ],
+          "strides": true,
+          "samplers": [
+            {
+              "index": 0,
+              "words": [
+                "00000000",
+                "00c00000",
+                "18500000",
+                "00000000"
+              ],
+              "compare": false,
+              "note": "s0: the body's alpha-test samples"
+            },
+            {
+              "index": 1,
+              "words": [
+                "00000092",
+                "00c00000",
+                "14000000",
+                "00000000"
+              ],
+              "compare": false,
+              "note": "s1: the SampleLevel of the texture at slot 1 +0x100"
+            }
+          ]
+        },
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": true,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "interface",
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "07fb4c723c4241ed",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 4952,
+      "sha256": "ce0cdabf5cfdb9036cdb796ea97632234d589e599a437350a10da375bc6807a4",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 4652
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "0873f80dd84a3c5c",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 10792,
+      "sha256": "fb86098da7fa0e57972fda1e54cace9a47b6b1cf8db236b479e9bd2e2bc75a05",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 200
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 10444
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "08e50a381bf0a55d",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 48392,
+      "sha256": "8f998b4220066541b686538048877f5cb968e414c1466b12f989b01950eab25f",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 47948
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": true,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 56,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "0908c3a85098c08c",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 5788,
+      "sha256": "8c2fe4dac7ff3d25ea021ff9180e9f3995ee96ece42853d78d69cee33deb16f6",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 176
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 5464
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "0aa7934094794dbf",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 4836,
+      "sha256": "2b648af97334ef7a3784544820bb995d4343f3eaa5eb07496dffe0271a6f025c",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 128
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 4560
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "0e64f14fae060d04",
+      "stage": "compute",
+      "tier": "needs_hand_work",
+      "reasons": [
+        "ships a .interface: the console program does not translate, so the bindings are authored against the console layout (1 user-data group base(s), strides pool, 2 literal sampler(s)) and must match what the base project's translator lays out for the same console hash",
+        "asks for the heap copy of a structure view: the view heap must be populated at the same slot"
+      ],
+      "bytes": 71192,
+      "sha256": "11a4b4eaf90f26e33d3834c4238827ab0f687c7b9e156a7c32878fdd6797abee",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 224
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 70820
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "interface": {
+          "user_data": [
+            {
+              "user_data_dword": 7,
+              "kind": "group-base",
+              "note": "Other(260) at user-data dword 7: the first group in x"
+            }
+          ],
+          "strides": true,
+          "samplers": [
+            {
+              "index": 0,
+              "words": [
+                "00000000",
+                "00c00000",
+                "18500000",
+                "00000000"
+              ],
+              "compare": false,
+              "note": "s0: the body's alpha-test samples"
+            },
+            {
+              "index": 1,
+              "words": [
+                "00000092",
+                "00c00000",
+                "14000000",
+                "00000000"
+              ],
+              "compare": false,
+              "note": "s1: the SampleLevel of the texture at slot 1 +0x100"
+            }
+          ]
+        },
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": true,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "interface",
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "0f9382de73901605",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 28920,
+      "sha256": "463a908c4d4b0e6a6eea9ba3d712b6b8d1ee53a08922b0a215e6f5b6a7b5d9dc",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 200
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 28572
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "0fa0a1fcb90a8d21",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 49096,
+      "sha256": "c77225f506c4b292e47f38247af3e15bbd54c1c45434a49c2207a41f891de676",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 48652
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": true,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 48,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "1250dc0656b3c091",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 300028,
+      "sha256": "8e145baf5cc9635a653dbf552ea0c7e30e201d180436dc971de12d057d0ac734",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 299584
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "136986812880cead",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 25684,
+      "sha256": "8f2e21a8c094e5fb2a80f25f538eded5e589eb4e798fa453226d5fcac74d69dd",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 248
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 25288
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "17829ac71aab4e8d",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 40464,
+      "sha256": "9ceceedd1b03675869a85b223629ec9ff1da03ad5171c0f49880fa855ce94280",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 248
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 40068
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "191ecaed66eea3b1",
+      "stage": "compute",
+      "tier": "needs_hand_work",
+      "reasons": [
+        "carries an nvidia-od variant: only used on NVIDIA Blackwell with driver 616-620"
+      ],
+      "bytes": 40636,
+      "sha256": "8f6c4ec0e1280e03cc01469f27c6a6f2ab064879b7ac2b721b1404ee61bcf783",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 40216
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {
+        "nvidia-od": {
+          "name": "nvidia-od/191ecaed66eea3b1.compute.dxil",
+          "bytes": 113792,
+          "sha256": "bf9e3fb3ce0fd55641827a7511dd027b68774deb2af7d50894310cbc66a2332b"
+        }
+      },
+      "problems": [],
+      "notes": [
+        "named inside bin/larp.exe: nvidia-od (Od) variant used on Blackwell 616-620 to dodge a compiler OOM"
+      ]
+    },
+    {
+      "hash": "1aa247ed3653b616",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 5300,
+      "sha256": "390ffec10220d516bfd2aa332ad335ef0f5f6582a26103cc7ea283abb41088c7",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 5000
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "1f1fbd86759b3da2",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 12224,
+      "sha256": "a2ac4f6301fcc7590c01706e127de36e83e2cbe91638c5fa0552542bca62bef4",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 11924
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": [
+        "named inside bin/larp.exe: HDR/vignette composite is left to the runtime join; fixes striped car paint and blocky tyre marks"
+      ]
+    },
+    {
+      "hash": "221925bf9ed4e06e",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 289848,
+      "sha256": "6a980e5ff4c2b6e67ce31fd77c2d88367b2a2ae88d45b5407237c24068bf5868",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 289428
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "22f3f0f74693bff9",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 206228,
+      "sha256": "9f5506b77d1dcee27433a42ccf0e611502146b6fa9afaf571932089617454bd5",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 205808
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "2561af9577c47289",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 135044,
+      "sha256": "e23b8ceb1be7337e717ebf50f3f2eb07f9244efb3b44743f1d5f82c56124b25d",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 134624
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "2dc364df5d3278b8",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 17252,
+      "sha256": "41ca24a4450a9e602bbeabce12f5b5dd28d81c319059088c034a645949d6b098",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 896
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 16208
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "cbvs": {
+          "root_cbvs": [
+            {
+              "b_register": 128,
+              "table_root_slot": 1,
+              "entry": 18,
+              "note": ""
+            },
+            {
+              "b_register": 129,
+              "table_root_slot": 0,
+              "entry": 123,
+              "note": ""
+            },
+            {
+              "b_register": 130,
+              "table_root_slot": 1,
+              "entry": 17,
+              "note": ""
+            }
+          ]
+        },
+        "srvs": {
+          "user_data_shift": 7,
+          "root_srvs": [
+            {
+              "t_register": 128,
+              "table_slot": 1,
+              "entry": 3,
+              "max_bytes": 96,
+              "note": ""
+            },
+            {
+              "t_register": 129,
+              "table_slot": 0,
+              "entry": 28,
+              "max_bytes": 2048,
+              "note": ""
+            },
+            {
+              "t_register": 130,
+              "table_slot": 0,
+              "entry": 31,
+              "max_bytes": 1792,
+              "note": ""
+            },
+            {
+              "t_register": 131,
+              "table_slot": 0,
+              "entry": 23,
+              "max_bytes": 16,
+              "note": ""
+            }
+          ]
+        },
+        "tsrvs": {
+          "table_srvs": [
+            {
+              "t_register": 0,
+              "table_root_slot": 0,
+              "entry": 35,
+              "kind": "raw",
+              "note": ""
+            },
+            {
+              "t_register": 1,
+              "table_root_slot": 0,
+              "entry": 33,
+              "kind": "raw",
+              "note": ""
+            },
+            {
+              "t_register": 2,
+              "table_root_slot": 1,
+              "entry": 1,
+              "kind": "buf",
+              "note": ""
+            },
+            {
+              "t_register": 3,
+              "table_root_slot": 0,
+              "entry": 86,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 4,
+              "table_root_slot": 0,
+              "entry": 56,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 5,
+              "table_root_slot": 0,
+              "entry": 94,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 6,
+              "table_root_slot": 1,
+              "entry": 5,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 7,
+              "table_root_slot": 0,
+              "entry": 58,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 8,
+              "table_root_slot": 0,
+              "entry": 48,
+              "kind": "buf",
+              "note": ""
+            },
+            {
+              "t_register": 9,
+              "table_root_slot": 0,
+              "entry": 52,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 10,
+              "table_root_slot": 0,
+              "entry": 107,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 11,
+              "table_root_slot": 0,
+              "entry": 100,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 12,
+              "table_root_slot": 0,
+              "entry": 92,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 13,
+              "table_root_slot": 0,
+              "entry": 46,
+              "kind": "buf",
+              "note": ""
+            },
+            {
+              "t_register": 14,
+              "table_root_slot": 1,
+              "entry": 8,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 15,
+              "table_root_slot": 0,
+              "entry": 79,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 16,
+              "table_root_slot": 1,
+              "entry": 10,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 17,
+              "table_root_slot": 1,
+              "entry": 0,
+              "kind": "buf",
+              "note": ""
+            }
+          ]
+        },
+        "tuavs": {
+          "table_uavs": [
+            {
+              "u_register": 0,
+              "table_root_slot": 1,
+              "entry": 11,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 1,
+              "table_root_slot": 1,
+              "entry": 12,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 2,
+              "table_root_slot": 1,
+              "entry": 13,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 3,
+              "table_root_slot": 1,
+              "entry": 14,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 4,
+              "table_root_slot": 1,
+              "entry": 15,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 5,
+              "table_root_slot": 1,
+              "entry": 16,
+              "kind": "tex2d",
+              "note": ""
+            }
+          ]
+        }
+      },
+      "sidecar_files": [
+        "cbvs",
+        "srvs",
+        "tsrvs",
+        "tuavs"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "306e8053bb5c7b83",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 30984,
+      "sha256": "3125e45a19b90502f630efa33582809a4f64a65450e6c3d3ac019ed95bbac56b",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 224
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 30612
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 2,
+              "root_parameter": 1,
+              "dword": 48,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "32ed072b9f845048",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 3900,
+      "sha256": "a0b703a22cffc14320370c9734d17ebc6bd09a63d04b7aab3e5c9a555c6b1da5",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 176
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 3576
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "34fb51b8a0312e82",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 14836,
+      "sha256": "8b5727a4db0e9b16fe21ac8071394ebedeb535be5e9c587fd88509c0c946bfd8",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 1064
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 13624
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "cbvs": {
+          "root_cbvs": [
+            {
+              "b_register": 128,
+              "table_root_slot": 1,
+              "entry": 28,
+              "note": ""
+            },
+            {
+              "b_register": 129,
+              "table_root_slot": 0,
+              "entry": 123,
+              "note": ""
+            },
+            {
+              "b_register": 130,
+              "table_root_slot": 1,
+              "entry": 27,
+              "note": ""
+            },
+            {
+              "b_register": 131,
+              "table_root_slot": 0,
+              "entry": 120,
+              "note": ""
+            }
+          ]
+        },
+        "srvs": {
+          "user_data_shift": 7,
+          "root_srvs": [
+            {
+              "t_register": 128,
+              "table_slot": 1,
+              "entry": 0,
+              "max_bytes": 96,
+              "note": ""
+            },
+            {
+              "t_register": 129,
+              "table_slot": 0,
+              "entry": 23,
+              "max_bytes": 16,
+              "note": ""
+            },
+            {
+              "t_register": 130,
+              "table_slot": 0,
+              "entry": 38,
+              "max_bytes": 16,
+              "note": ""
+            }
+          ]
+        },
+        "tsrvs": {
+          "table_srvs": [
+            {
+              "t_register": 0,
+              "table_root_slot": 0,
+              "entry": 86,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 1,
+              "table_root_slot": 0,
+              "entry": 56,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 2,
+              "table_root_slot": 1,
+              "entry": 2,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 3,
+              "table_root_slot": 1,
+              "entry": 6,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 4,
+              "table_root_slot": 1,
+              "entry": 15,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 5,
+              "table_root_slot": 0,
+              "entry": 58,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 6,
+              "table_root_slot": 0,
+              "entry": 65,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 7,
+              "table_root_slot": 1,
+              "entry": 1,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 8,
+              "table_root_slot": 1,
+              "entry": 14,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 9,
+              "table_root_slot": 1,
+              "entry": 4,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 10,
+              "table_root_slot": 1,
+              "entry": 9,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 11,
+              "table_root_slot": 1,
+              "entry": 7,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 12,
+              "table_root_slot": 1,
+              "entry": 8,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 13,
+              "table_root_slot": 0,
+              "entry": 80,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 14,
+              "table_root_slot": 1,
+              "entry": 11,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 15,
+              "table_root_slot": 1,
+              "entry": 5,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 16,
+              "table_root_slot": 1,
+              "entry": 3,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 17,
+              "table_root_slot": 1,
+              "entry": 13,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 18,
+              "table_root_slot": 1,
+              "entry": 12,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 19,
+              "table_root_slot": 1,
+              "entry": 10,
+              "kind": "tex2d",
+              "note": ""
+            }
+          ]
+        },
+        "tuavs": {
+          "table_uavs": [
+            {
+              "u_register": 0,
+              "table_root_slot": 1,
+              "entry": 16,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 1,
+              "table_root_slot": 1,
+              "entry": 17,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 2,
+              "table_root_slot": 1,
+              "entry": 18,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 3,
+              "table_root_slot": 1,
+              "entry": 19,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 4,
+              "table_root_slot": 1,
+              "entry": 20,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 5,
+              "table_root_slot": 1,
+              "entry": 21,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 6,
+              "table_root_slot": 1,
+              "entry": 22,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 7,
+              "table_root_slot": 1,
+              "entry": 23,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 8,
+              "table_root_slot": 1,
+              "entry": 24,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 9,
+              "table_root_slot": 1,
+              "entry": 25,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 10,
+              "table_root_slot": 1,
+              "entry": 26,
+              "kind": "tex2d",
+              "note": ""
+            }
+          ]
+        }
+      },
+      "sidecar_files": [
+        "cbvs",
+        "srvs",
+        "tsrvs",
+        "tuavs"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "3592426e3e9142d8",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 49772,
+      "sha256": "eeb2c97af4eb6932bffc6706dc9b1b1f6d0d58bcb11aa378ef1e5e247f90a543",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 49352
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 16,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 2,
+              "root_parameter": 1,
+              "dword": 48,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "36f04a4ed0ad1d9b",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 20248,
+      "sha256": "ec9ff09a80b6b2b5f0aa769b96a28f1b409c07287e9898eacde7cdfd0cffe3f1",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 224
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 19876
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "381ef16494cc782d",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 74324,
+      "sha256": "18c54b305de26cb61f5d0f6ad90b4f7b87e56a5069affeba2efa68d27997c4de",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 344
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 73832
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 16,
+              "positions": true,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": true,
+              "note": ""
+            },
+            {
+              "view": 2,
+              "root_parameter": 1,
+              "dword": 48,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "3adb6fc86da11a5b",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 26076,
+      "sha256": "1e0e07592c83be0a6021295415edd204e9b1a399cad4954651c6a257efddfb81",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 200
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 25728
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 48,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "3d121c93c7f9a057",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 18224,
+      "sha256": "71a6c86cd6615f57a5a977286f52a4bf6cbe6cdf22157b7231184b15c01cc72d",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 200
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 17876
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "41d9434155880e8a",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 46828,
+      "sha256": "f98d8561d3397c4bbfb7d9d00cad14a2a9e01cd9f98f45a61ab99e086d99899e",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 46384
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": true,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 56,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "43ce3255529b200a",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 139840,
+      "sha256": "7bef9f9abbad6c360ab2fc66542b2c207d7bf9c137a39464f79cb523e568eb92",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 139396
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 16,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "47c46db387f30d7e",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 19624,
+      "sha256": "434a458e49263db7e86b6ba61664b58ecaa36e5e7737f5e51d35f6326953e020",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 176
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 19300
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "4e816e1ef600ddcf",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 34176,
+      "sha256": "c232d4ad6225e4bcb44b192019a98d8cc4bd3d850b1badd0279170d49dfd0cbb",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 200
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 33828
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "51ada146938b49a2",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 10536,
+      "sha256": "f7c5dcd0c02c74228991b845990ebb91e0810d6f746957f48cb7292a2dc9da08",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 200
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 10188
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "534b3645dd344ab2",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 200452,
+      "sha256": "84d93fff9fe35fcb6d40c24a5a6d64d419409893558f756f67dad91d63bbab9d",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 200032
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "559d9f0184e15fe3",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 26448,
+      "sha256": "75031b21f5d03fb243218d467af4f40dd5c0825dd76ce45a764391e08fdaa180",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 200
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 26100
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "5f13c9550dc4ab39",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 5536,
+      "sha256": "cf45aa5ce4682cc6d060b6293a07d569138f4712c827fe27b2059049eb9ec6fa",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 176
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 5212
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "645f920002a6a43f",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 19188,
+      "sha256": "6fc0aaabcf05bd0b8e3e74ee529b12492f44dcab8792424dee293efee417f42d",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 176
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 18864
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "6871d6e4b3ac9a10",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 112620,
+      "sha256": "f8413fd5efafc3055aba1c6f06e315f3e8ec3d240523239729d18e6cb66129f8",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 112176
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "693d1d787d4a22eb",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 245944,
+      "sha256": "1ad4d602bea28312dcc6c1bd4ca275f8dd4f535aafff5714790bf28b1c22e557",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 245500
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "6d7fe7745ab9c6d8",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 61580,
+      "sha256": "d0305be8ead7c4813b31f897ba68a8594c5b0b6cc293130a592129c20d152b22",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 344
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 61088
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": true,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": true,
+              "note": ""
+            },
+            {
+              "view": 2,
+              "root_parameter": 1,
+              "dword": 56,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "6f225b641c5b0708",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 71844,
+      "sha256": "d13c5620d3c2fcf21b903e8f0fff7253c2f7dfd8bf0160bf2c9c369579517bc7",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 71400
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "7c1419b5888b6d38",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 64088,
+      "sha256": "91efa433d6c6d4f8dfdc64f6d43cd6a56503f08f5541b543999d259eb94216af",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 320
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 63620
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "7c649c422f6208e4",
+      "stage": "pixel",
+      "tier": "needs_hand_work",
+      "reasons": [
+        "pixel program: the signature guard (ISG1/PSG1) must match what the translation emits"
+      ],
+      "bytes": 16960,
+      "sha256": "c341207ffe65247deaa85313a78d1cf6e4488c2266a4f272d92c9baf75942cf5",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 128
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 52
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 364
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 16284
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "7ec122fc9eedf367",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 333204,
+      "sha256": "d16ee282fa9a59aaec557e72866797d3b330a39806843ea9d60effb25068f8b1",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 332760
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "813783478ebb80e6",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 219168,
+      "sha256": "bf8db596bad34e7d66a06dec3bb7ea8ceacf98b88941ed5f2bb59271acce08dc",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 218748
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "881646f629ed5b13",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 101384,
+      "sha256": "28b3a972307fcbd4504158fcc49348081aae9f6594797a7d996897f04ac16434",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 100964
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "8e5d070d8d4793ea",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 73584,
+      "sha256": "9ef1160a9353bcc4bd8361133ae15e136371944ea23b13082bc5b5077b540c1c",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 344
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 73092
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": true,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": true,
+              "note": ""
+            },
+            {
+              "view": 2,
+              "root_parameter": 1,
+              "dword": 56,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "926c46bab3b86bd6",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 62496,
+      "sha256": "368356df89d5449183fa812f507ec30c5ecdeb9ee305aa0830a459880db68cfb",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 62052
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "940c2635dc1312f4",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 19792,
+      "sha256": "6fa8c43a0c3368fd4189d8e6414b7e21e73775457285fb5d037b714acaa9cef1",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 1040
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 18604
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "cbvs": {
+          "root_cbvs": [
+            {
+              "b_register": 128,
+              "table_root_slot": 1,
+              "entry": 18,
+              "note": ""
+            },
+            {
+              "b_register": 129,
+              "table_root_slot": 0,
+              "entry": 123,
+              "note": ""
+            },
+            {
+              "b_register": 130,
+              "table_root_slot": 1,
+              "entry": 17,
+              "note": ""
+            }
+          ]
+        },
+        "srvs": {
+          "user_data_shift": 7,
+          "root_srvs": [
+            {
+              "t_register": 128,
+              "table_slot": 1,
+              "entry": 3,
+              "max_bytes": 96,
+              "note": ""
+            },
+            {
+              "t_register": 129,
+              "table_slot": 0,
+              "entry": 28,
+              "max_bytes": 2048,
+              "note": ""
+            },
+            {
+              "t_register": 130,
+              "table_slot": 0,
+              "entry": 31,
+              "max_bytes": 1792,
+              "note": ""
+            },
+            {
+              "t_register": 131,
+              "table_slot": 0,
+              "entry": 23,
+              "max_bytes": 16,
+              "note": ""
+            }
+          ]
+        },
+        "tsrvs": {
+          "table_srvs": [
+            {
+              "t_register": 0,
+              "table_root_slot": 0,
+              "entry": 35,
+              "kind": "raw",
+              "note": ""
+            },
+            {
+              "t_register": 1,
+              "table_root_slot": 0,
+              "entry": 33,
+              "kind": "raw",
+              "note": ""
+            },
+            {
+              "t_register": 2,
+              "table_root_slot": 0,
+              "entry": 51,
+              "kind": "raw",
+              "note": ""
+            },
+            {
+              "t_register": 3,
+              "table_root_slot": 1,
+              "entry": 1,
+              "kind": "buf",
+              "note": ""
+            },
+            {
+              "t_register": 4,
+              "table_root_slot": 0,
+              "entry": 86,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 5,
+              "table_root_slot": 0,
+              "entry": 56,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 6,
+              "table_root_slot": 0,
+              "entry": 94,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 7,
+              "table_root_slot": 0,
+              "entry": 58,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 8,
+              "table_root_slot": 0,
+              "entry": 70,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 9,
+              "table_root_slot": 0,
+              "entry": 78,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 10,
+              "table_root_slot": 0,
+              "entry": 113,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 11,
+              "table_root_slot": 0,
+              "entry": 95,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 12,
+              "table_root_slot": 1,
+              "entry": 5,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 13,
+              "table_root_slot": 0,
+              "entry": 52,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 14,
+              "table_root_slot": 0,
+              "entry": 107,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 15,
+              "table_root_slot": 0,
+              "entry": 48,
+              "kind": "buf",
+              "note": ""
+            },
+            {
+              "t_register": 16,
+              "table_root_slot": 0,
+              "entry": 100,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 17,
+              "table_root_slot": 1,
+              "entry": 4,
+              "kind": "buf",
+              "note": ""
+            },
+            {
+              "t_register": 18,
+              "table_root_slot": 0,
+              "entry": 92,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 19,
+              "table_root_slot": 0,
+              "entry": 46,
+              "kind": "buf",
+              "note": ""
+            },
+            {
+              "t_register": 20,
+              "table_root_slot": 1,
+              "entry": 8,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 21,
+              "table_root_slot": 0,
+              "entry": 79,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 22,
+              "table_root_slot": 1,
+              "entry": 10,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 23,
+              "table_root_slot": 1,
+              "entry": 0,
+              "kind": "buf",
+              "note": ""
+            }
+          ]
+        },
+        "tuavs": {
+          "table_uavs": [
+            {
+              "u_register": 0,
+              "table_root_slot": 1,
+              "entry": 11,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 1,
+              "table_root_slot": 1,
+              "entry": 12,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 2,
+              "table_root_slot": 1,
+              "entry": 13,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 3,
+              "table_root_slot": 1,
+              "entry": 14,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 4,
+              "table_root_slot": 1,
+              "entry": 15,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 5,
+              "table_root_slot": 1,
+              "entry": 16,
+              "kind": "tex2d",
+              "note": ""
+            }
+          ]
+        }
+      },
+      "sidecar_files": [
+        "cbvs",
+        "srvs",
+        "tsrvs",
+        "tuavs"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "96ccb14ef981fd85",
+      "stage": "compute",
+      "tier": "needs_hand_work",
+      "reasons": [
+        "ships a .interface: the console program does not translate, so the bindings are authored against the console layout (1 user-data group base(s), strides pool, 2 literal sampler(s)) and must match what the base project's translator lays out for the same console hash",
+        "asks for the heap copy of a structure view: the view heap must be populated at the same slot"
+      ],
+      "bytes": 92532,
+      "sha256": "05c6552e8122994dd100fdb4096ab1f2b83803082714a51203714f00a01ab2cf",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 224
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 92160
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "interface": {
+          "user_data": [
+            {
+              "user_data_dword": 7,
+              "kind": "group-base",
+              "note": "Other(260) at user-data dword 7: the first group in x"
+            }
+          ],
+          "strides": true,
+          "samplers": [
+            {
+              "index": 0,
+              "words": [
+                "00000000",
+                "00c00000",
+                "18500000",
+                "00000000"
+              ],
+              "compare": false,
+              "note": "s0: the body's alpha-test samples"
+            },
+            {
+              "index": 1,
+              "words": [
+                "00000092",
+                "00c00000",
+                "14000000",
+                "00000000"
+              ],
+              "compare": false,
+              "note": "s1: the SampleLevel of the texture at slot 1 +0x100"
+            }
+          ]
+        },
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": true,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "interface",
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "9701445db7a7e2f9",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 116592,
+      "sha256": "ccc82dd424d382343186a16d0d402db886e93ebe1f836740213e3f0205ef2eea",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 116172
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "9ac4b1d124bf5473",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 21720,
+      "sha256": "166cb21e80ab8c3f93b98cb38cd9a79f30abadb4066eafb0e6cfd97ae08f9ab7",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 200
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 21372
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 48,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "9ad3577822ed8af2",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 129480,
+      "sha256": "75fc0dcc67f7359b4157f0f79e91fc8b3a7e03ac52ee87949a9e9c577dbbd51a",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 129036
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 16,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "a10179ab7eda0dc3",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 112404,
+      "sha256": "b8f5f9bcf479824b1c1b5048e3c82e74fd054e95841475d6ecc51b676f0a406b",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 111960
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "a1b20bc47e3c9597",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 30484,
+      "sha256": "8647048d59fbbdf0c519fcb3353f4f972d3c0f666ed6fb7ae75fb5a809240204",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 248
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 30088
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "a1bf269d5b19f025",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 4408,
+      "sha256": "27a395fe3ddcc7129e8ae51d14346f27636036ddba2c831e1a11e196d44423d5",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 4108
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "a25ed0e3d4d521ba",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 3412,
+      "sha256": "eac80916daf5f2e219aba86bd6ffd70c66c7a930180b407d244274b8c6a05214",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 3112
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "a41f0b553a07e79d",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 243608,
+      "sha256": "eb68115b61ae2e8f63d232571adc5bf13b535989b425cb7b15c57673fb769dee",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 243188
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "a74a0746279f960d",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 36512,
+      "sha256": "889892c62b63cef3873727a6ddc78581ed1fdde7dcad37f84b4afea2a4d6d6af",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 248
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 36116
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 48,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "a96bb7e19625fc8d",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 132012,
+      "sha256": "6b3f6fa9dfc887f741f67ed20c82da71b95457631602878171e8424922f4fedd",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 131592
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "aeb93e0888250bd3",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 42852,
+      "sha256": "769bc03d75280783a3c8a5cde4a61a634ccdd69bf7ed2337ad6c5f8846f72923",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 248
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 42456
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 48,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "afeea48bbb9913ad",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 42276,
+      "sha256": "34078f891e71de6af9eb1f7728aa03e5c948b757ce87f5cdd16801e6ac79444f",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 41856
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 40,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 2,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "b0f711280e298008",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 30532,
+      "sha256": "c34804d3a396bd14490a36b88bad173a014b5f512a4c7ea437a6baa852815e0a",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 224
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 30160
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 16,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "b1317a69b11072be",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 3508,
+      "sha256": "0aa7f0d41606b890fbffff0aab3ec777b89dc6228468d9c2601b32fa1553a8e3",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 128
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 3232
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "b1e1f8b58b12a8bb",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 113972,
+      "sha256": "c037f432833e5b56213caa3a5fa0e89e3aeee68d1915068bac708c524b473137",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 113552
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "b1eb5db361c10621",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 25244,
+      "sha256": "d76830f637e11029bbcb6b7fcdf40456fac471ecdbf98b603c92f1b1ac26e9b1",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 24944
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "b58eb3ca6ee46427",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 45660,
+      "sha256": "7563c4f2a19f11f2a7cd3ff70619a2a865a43bc274cedb70fcf4378982d7f535",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 45240
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 16,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 2,
+              "root_parameter": 1,
+              "dword": 48,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "b8f3f7979d6bbc50",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 12564,
+      "sha256": "36ed2cab0336d5dae48541db7d90a32e702604edf9f05a8dd1f6fd2f5d836b6a",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 12264
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "b96880482a17f632",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 12072,
+      "sha256": "58850d35d2d38b9f68b32cb3b11980fe99ef53e8dc4c7febd587661ae5c2232d",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 11772
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "be1e7049f0bd75d0",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 19560,
+      "sha256": "cb9696c6a4683016dda166f310db8d77f9bd485ee01c882a39ebc3e8cd67eadd",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 176
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 19236
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "be59cd593738e557",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 18864,
+      "sha256": "6aaace7673dacdec4aa50cd86b1765f7e0261ea53177ffc7e10ed6dcc969c5c5",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 248
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 18468
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 0,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "c07823591d4c66c0",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 25240,
+      "sha256": "e4b0fedec247bec7e49f3d8e046aa030866af39be6429b517de36cd8510fb6f4",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 24940
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "c2d3fdeffa839418",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 157000,
+      "sha256": "5769812c79dfe6013b068bf9ce721003e9d3082a7cebb731a7c766b1d0f1ff35",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 156556
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 16,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "c3f65a5eb6b8cbb3",
+      "stage": "pixel",
+      "tier": "needs_hand_work",
+      "reasons": [
+        "pixel program: the signature guard (ISG1/PSG1) must match what the translation emits"
+      ],
+      "bytes": 27240,
+      "sha256": "1294af1fc5f21c6b7b3a36aa3f425ce86584d916d1f83138b42573c843471200",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 96
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 204
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 26800
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "c4183d3cbee28e8e",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 35072,
+      "sha256": "d6f6892321191e78974422f41c4eba557357043705aa8772b293c51b3a4ea3fb",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 176
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 34748
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "c44697c4f620d86e",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 19560,
+      "sha256": "cb9696c6a4683016dda166f310db8d77f9bd485ee01c882a39ebc3e8cd67eadd",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 176
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 19236
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "ca91c1392fd098a4",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 34012,
+      "sha256": "b7b10ce45f054ac86f7d5e4c524d55e67a01d48d0c2b350028c74867930dc70e",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 224
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 33640
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 0,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 2,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "caf96a3229145fa6",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 51764,
+      "sha256": "feed89dd705e4d041f46e688c748a56a0597a36de34e21262eaf180f7eecc93c",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 248
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 51368
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "d3c330847c597f3c",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 8180,
+      "sha256": "b196ea9da16d79f8669f2d38a8e82a7369ba243d256c89c695481e771c6cc09a",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 7880
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "d4f7cbbbf181e452",
+      "stage": "pixel",
+      "tier": "needs_hand_work",
+      "reasons": [
+        "pixel program: the signature guard (ISG1/PSG1) must match what the translation emits"
+      ],
+      "bytes": 102816,
+      "sha256": "2459df97bb09358d0453929d70fc875ea67427d55c1929b14a4f42307dbb01c9",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 660
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 180
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 1012
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 100832
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "d50c03da6d935d87",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 182880,
+      "sha256": "04b49cb90ad78491be59d04952abc188f7d3899f99829cb695341975ce7f9d73",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 182436
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 16,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "d5f6125b52723fc9",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 34012,
+      "sha256": "b7b10ce45f054ac86f7d5e4c524d55e67a01d48d0c2b350028c74867930dc70e",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 224
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 33640
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 0,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 2,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "d72397c79be4bd1a",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 4988,
+      "sha256": "52f924e575a9c07d64eca5cab66ee4a07c3cdfc62a974258465fa3fff1c154d0",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 4688
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "dbdbf36298727135",
+      "stage": "compute",
+      "tier": "needs_hand_work",
+      "reasons": [
+        "ships a .interface: the console program does not translate, so the bindings are authored against the console layout (1 user-data group base(s), strides pool, 2 literal sampler(s)) and must match what the base project's translator lays out for the same console hash",
+        "asks for the heap copy of a structure view: the view heap must be populated at the same slot"
+      ],
+      "bytes": 96224,
+      "sha256": "8d8bf3bafef3137e2828fbe93189c31f4daf16491ce48d1b25976f169ba18ee7",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 224
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 95852
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "interface": {
+          "user_data": [
+            {
+              "user_data_dword": 7,
+              "kind": "group-base",
+              "note": "Other(260) at user-data dword 7: the first group in x"
+            }
+          ],
+          "strides": true,
+          "samplers": [
+            {
+              "index": 0,
+              "words": [
+                "00000000",
+                "00c00000",
+                "18500000",
+                "00000000"
+              ],
+              "compare": false,
+              "note": "s0: the body's alpha-test samples"
+            },
+            {
+              "index": 1,
+              "words": [
+                "00000092",
+                "00c00000",
+                "14000000",
+                "00000000"
+              ],
+              "compare": false,
+              "note": "s1: the SampleGrad of the texture at slot 1 +0x100"
+            }
+          ]
+        },
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": true,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "interface",
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "e4a9f58e3acfcf7b",
+      "stage": "compute",
+      "tier": "needs_hand_work",
+      "reasons": [
+        "ships a .interface: the console program does not translate, so the bindings are authored against the console layout (1 user-data group base(s), strides pool, 1 literal sampler(s)) and must match what the base project's translator lays out for the same console hash"
+      ],
+      "bytes": 35236,
+      "sha256": "f5f1da0eba05718141facfaf45ea900fcc1a233f7d27169cb8c7ed8250454bc0",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 176
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 34912
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "interface": {
+          "user_data": [
+            {
+              "user_data_dword": 8,
+              "kind": "group-base",
+              "note": ""
+            }
+          ],
+          "strides": true,
+          "samplers": [
+            {
+              "index": 0,
+              "words": [
+                "00000092",
+                "00c00000",
+                "14500000",
+                "00000000"
+              ],
+              "compare": false,
+              "note": ""
+            }
+          ]
+        }
+      },
+      "sidecar_files": [
+        "interface"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "e8c962358d862e3f",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 31556,
+      "sha256": "f21bb37e3d7eda0e7c734a3f67a81ef08e78b9533b40a164d95fb02ba11eab97",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 31136
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 40,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 2,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "e9c39e7efe3c508d",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 128216,
+      "sha256": "5a201898bf3d7eb68e2be76c56797e6fab17ed4376b09de23faef0e2085fee8e",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 127772
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 16,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "eae3498e6553afa8",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 3716,
+      "sha256": "28e2d8de7f754012c678d2fb01d4f98197f3b2a2f2e17742bb7fdf10d6e709ca",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 3416
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "ecbdc68c0c21db6f",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 8220,
+      "sha256": "9a06085f1f4e6d55e6c842eb594b0e81b4fed132f7b750e991399568f7235f94",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 152
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 7920
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {},
+      "sidecar_files": [],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "f0c91b4d2578f5bf",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 23376,
+      "sha256": "5c226477f6810fd8f9b470f75a3c6c2bbe34f083a78fddce4ae9e4de95541adf",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 968
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 22260
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "cbvs": {
+          "root_cbvs": [
+            {
+              "b_register": 128,
+              "table_root_slot": 0,
+              "entry": 177,
+              "note": ""
+            },
+            {
+              "b_register": 129,
+              "table_root_slot": 0,
+              "entry": 178,
+              "note": ""
+            },
+            {
+              "b_register": 130,
+              "table_root_slot": 0,
+              "entry": 172,
+              "note": ""
+            },
+            {
+              "b_register": 131,
+              "table_root_slot": 0,
+              "entry": 174,
+              "note": ""
+            },
+            {
+              "b_register": 132,
+              "table_root_slot": 1,
+              "entry": 8,
+              "note": ""
+            }
+          ]
+        },
+        "srvs": {
+          "user_data_shift": 7,
+          "root_srvs": [
+            {
+              "t_register": 128,
+              "table_slot": 1,
+              "entry": 0,
+              "max_bytes": 96,
+              "note": ""
+            },
+            {
+              "t_register": 129,
+              "table_slot": 0,
+              "entry": 22,
+              "max_bytes": 512,
+              "note": ""
+            },
+            {
+              "t_register": 130,
+              "table_slot": 0,
+              "entry": 24,
+              "max_bytes": 1632,
+              "note": ""
+            }
+          ]
+        },
+        "tsrvs": {
+          "table_srvs": [
+            {
+              "t_register": 0,
+              "table_root_slot": 0,
+              "entry": 31,
+              "kind": "raw",
+              "note": ""
+            },
+            {
+              "t_register": 1,
+              "table_root_slot": 0,
+              "entry": 42,
+              "kind": "raw",
+              "note": ""
+            },
+            {
+              "t_register": 2,
+              "table_root_slot": 0,
+              "entry": 2,
+              "kind": "raw",
+              "note": ""
+            },
+            {
+              "t_register": 3,
+              "table_root_slot": 0,
+              "entry": 15,
+              "kind": "raw",
+              "note": ""
+            },
+            {
+              "t_register": 4,
+              "table_root_slot": 0,
+              "entry": 110,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 5,
+              "table_root_slot": 0,
+              "entry": 52,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 6,
+              "table_root_slot": 0,
+              "entry": 73,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 7,
+              "table_root_slot": 0,
+              "entry": 109,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 8,
+              "table_root_slot": 0,
+              "entry": 61,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 9,
+              "table_root_slot": 0,
+              "entry": 124,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 10,
+              "table_root_slot": 0,
+              "entry": 146,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 11,
+              "table_root_slot": 0,
+              "entry": 94,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 12,
+              "table_root_slot": 0,
+              "entry": 54,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 13,
+              "table_root_slot": 0,
+              "entry": 125,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 14,
+              "table_root_slot": 0,
+              "entry": 158,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 15,
+              "table_root_slot": 0,
+              "entry": 164,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 16,
+              "table_root_slot": 0,
+              "entry": 83,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 17,
+              "table_root_slot": 0,
+              "entry": 13,
+              "kind": "buf",
+              "note": ""
+            },
+            {
+              "t_register": 18,
+              "table_root_slot": 0,
+              "entry": 46,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "t_register": 19,
+              "table_root_slot": 0,
+              "entry": 127,
+              "kind": "tex2d",
+              "note": ""
+            }
+          ]
+        },
+        "tuavs": {
+          "table_uavs": [
+            {
+              "u_register": 0,
+              "table_root_slot": 1,
+              "entry": 1,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 1,
+              "table_root_slot": 1,
+              "entry": 2,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 2,
+              "table_root_slot": 1,
+              "entry": 3,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 3,
+              "table_root_slot": 1,
+              "entry": 4,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 4,
+              "table_root_slot": 1,
+              "entry": 5,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 5,
+              "table_root_slot": 1,
+              "entry": 6,
+              "kind": "tex2d",
+              "note": ""
+            },
+            {
+              "u_register": 6,
+              "table_root_slot": 1,
+              "entry": 7,
+              "kind": "tex2d",
+              "note": ""
+            }
+          ]
+        }
+      },
+      "sidecar_files": [
+        "cbvs",
+        "srvs",
+        "tsrvs",
+        "tuavs"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "f22a76fcb967ee59",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 26188,
+      "sha256": "46d0d996492f6c9c29402888641a500eca565bddb58d9a2b50ec536b685148f4",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 224
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 25816
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 2,
+              "root_parameter": 1,
+              "dword": 48,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "f607780aa8e502d0",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 6920,
+      "sha256": "c855f6afe093ed3f5d86126af72669027e672f0624c27cfcc92e3ba13f0b7f83",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 200
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 6572
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "f656e96a62bb116b",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 169436,
+      "sha256": "53a4d46ab8162aff49fe1757f93365a8859cccaf1d0c42d1a2aa3f9af6306757",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 272
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 169016
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "f76abe011ea678b3",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 28920,
+      "sha256": "463a908c4d4b0e6a6eea9ba3d712b6b8d1ee53a08922b0a215e6f5b6a7b5d9dc",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 200
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 28572
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 32,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "fb515ca95d694c18",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 279572,
+      "sha256": "b91c06568d38413fd99b1d9025ab2bd1739b12209dd3f0dbcf6790f069a1831c",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 279128
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    },
+    {
+      "hash": "ffd9788ba9fec033",
+      "stage": "compute",
+      "tier": "portable",
+      "reasons": [],
+      "bytes": 327652,
+      "sha256": "6607ca2d6fe7a3a68511d8937510fff7b8edcbf689046a33ab72275a9dc9ffd3",
+      "container": {
+        "container": "DXBC",
+        "chunks": [
+          {
+            "fourcc": "SFI0",
+            "size": 8
+          },
+          {
+            "fourcc": "ISG1",
+            "size": 8
+          },
+          {
+            "fourcc": "OSG1",
+            "size": 8
+          },
+          {
+            "fourcc": "PSV0",
+            "size": 296
+          },
+          {
+            "fourcc": "HASH",
+            "size": 20
+          },
+          {
+            "fourcc": "DXIL",
+            "size": 327208
+          }
+        ],
+        "dxil_version": "1.6",
+        "sm": "6.6"
+      },
+      "sidecars": {
+        "views": {
+          "structure_views": [
+            {
+              "view": 0,
+              "root_parameter": 1,
+              "dword": 24,
+              "positions": false,
+              "note": ""
+            },
+            {
+              "view": 1,
+              "root_parameter": 1,
+              "dword": 8,
+              "positions": false,
+              "note": ""
+            }
+          ],
+          "heap_structures": false,
+          "directives": []
+        }
+      },
+      "sidecar_files": [
+        "views"
+      ],
+      "variants": {},
+      "problems": [],
+      "notes": []
+    }
+  ]
+}

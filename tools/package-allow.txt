@@ -1,0 +1,22 @@
+# Strings a published file may contain even though they name a machine location.
+#
+# tools/package.py refuses an archive that carries an absolute Windows path, a `Users\<name>`
+# segment or a repack group's tag. Each line here is matched as a substring of the offending line,
+# so keep entries exact and narrow. Nothing that identifies the authoring machine belongs here:
+# resolve those at runtime or use a documented placeholder instead.
+
+# The Windows directory is the platform's own default, not an install layout.
+"WINDIR", "C:/Windows"
+
+# The launcher prototype's example folder, in its mock state and in its input placeholder. A
+# placeholder a reader recognises as one, not a path on anybody's disk; the launcher starts no run.
+D:\Titles\series-build
+D:\\Titles\\series-build
+
+# The verifier fixtures' synthetic replacement folder: the rig parses this exact string back out of
+# its own fake console log, so it has to look like a path.
+C:\GozVI\shaders\replace
+C:\\GozVI\\shaders\\replace
+
+# The guard's own pattern definition, which necessarily spells the tags it refuses.
+REPACK_TAG_RE

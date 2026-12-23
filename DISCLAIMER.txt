@@ -1,0 +1,46 @@
+GozVI — DISCLAIMER
+=====================
+
+GozVI is an independent compatibility-research project. It is not affiliated with, endorsed by, or
+sponsored by Rockstar Games or Take-Two Interactive. All trademarks are the property of their respective
+owners, and the title's name is used only to say what GozVI works with.
+
+GozVI contains no game files, no game assets, no Rockstar artwork, no fonts, and no GDK or SDK
+redistributables. It does not include, and will not include, anything needed to play the title without
+owning it. GozVI does not bypass, disable, or alter any purchase, entitlement, licence, or account check.
+
+You must supply your own copy of the title. GozVI contains no game files and cannot run without one.
+
+GozVI is an independent fork. It is not the VODKA project and not the LarpMoreBetter project, and it is
+not endorsed by their authors — their code is used under the GNU GPL, which is the only relationship
+between us.
+
+No shader pack is in this archive or in any GozVI archive, and no optional pack is published. The
+replacement shaders are VODKA's work, and a large part of that pack starts from a translated
+decompilation of the title's own console shader programs. Whether that makes the pack a derivative work
+of the title is a legal question this project does not answer by assertion, so no pack is conveyed. That
+reason is stated here, in this file, because the archive carries no separate document about it; if you
+want a pack, you build one yourself from VODKA's sources under the GPL.
+
+
+Attribution
+-----------
+
+GozVI is free software under the GNU General Public License, version 3 or later. The full terms are in
+LICENSE, beside this file. The attribution the licence requires is these four lines:
+
+  GozVI — GPL-3.0-or-later, Copyright (C) 2026 GozVI.
+  VODKA by skuza, revision b97d1a94 (GPL-3.0-or-later).
+  LarpMoreBetter, revision 82a3657 (GPL-3.0-or-later).
+  larp-frontier by CuddlyBlanket, revision 2d1a3881 (GPL-3.0-or-later).
+
+Every upstream project this archive's code derives from is named above, with the revision taken. The
+fuller record — each project's source address and the exact commits taken — is kept with the GozVI
+project record. None of these projects endorses GozVI; the GPL is the only relationship.
+
+
+Downloads
+---------
+
+Official downloads only. The build and its SHA-256 checksums are published in the GitHub release for the
+same tag. No third-party site is official. Verify the hash before you run this archive.

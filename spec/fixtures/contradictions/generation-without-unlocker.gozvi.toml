@@ -1,0 +1,6 @@
+# 4x generation with the unlocker switched off: impossible, must be refused.
+schema = 1
+[frame]
+generation = "4x"
+generator = "dlss"
+mfg_unlocker = "off"

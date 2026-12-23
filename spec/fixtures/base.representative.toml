@@ -1,0 +1,102 @@
+# Representative 0.8.1 lmb.toml for migrate.py.
+#
+# There is no lmb.toml on this machine: The base project has only ever run from the staged build folder,
+# and its launcher writes lmb.toml on first launch. This file was assembled from the key table
+# and validation regexes embedded in bin/larp-launcher.exe (the run-v1 manifest: 154 options,
+# 65 shipped defaults, 52 key -> LARP_* env mappings) and uses that manifest's shipped
+# defaults except where noted. Where the base project's own spelling for a value could not be verified, the
+# shared engine spelling is used and the value is marked below.
+[meta]
+config_schema = 1
+launcher_preset = "series-x"
+launcher_language = "auto"
+
+[display]
+frame_rate = "120"
+resolution = "auto"
+monitor = "primary"
+display_mode = "borderless"
+vsync = "off"
+no_tearing = "default"
+background_fps = "30"
+# The base project's own third pacing value; GozVI has no `cap`, see migration.md.
+frame_pacing = "cap"
+pacing_fps = "auto"
+sync_interval = "1"
+max_refresh = "auto"
+
+[graphics]
+upscaler = "dlss"
+upscaler_mode = "quality"
+rr_rt_blend = "auto"
+aniso_16 = "on"
+weather_fix = "on"
+rain_fix = "on"
+hair_tile_shadows = "on"
+vignette = "on"
+depth_of_field = "on"
+aim_vignette = "on"
+dark_edges = "on"
+dlss_preset = "k"
+dlss_nr = "off"
+dlss_nr_build = "standard"
+# Shared engine spelling; the base project keeps the multiplier next to frame_generation.
+frame_generation = "2x"
+frame_generator = "dlss"
+xess_fg = "off"
+card_budget = "default"
+stream_budget = "default"
+vram_limit = "menu"
+low_memory = "off"
+shader_replace = "auto"
+prewarm_tier = "full"
+ui_half = "default"
+view_distance = "1.00"
+tree_tessellation_enabled = "off"
+
+[graphics.game]
+texture_quality = "ultra"
+texture_streaming_quality = "high"
+reflection_quality = "high"
+shadow_soft_shadows = "high"
+rt_local_shadows = "ultra"
+water_reflection_res_x = "2048"
+water_reflection_res_y = "1024"
+vehicle_hd_count = "4"
+tree_quality = "ultra"
+max_tex_upgrades_per_frame = "40"
+
+[controls]
+sensitivity = "1.000"
+invert_y = "off"
+native_aim = "on"
+menu_mouse = "on"
+prompts = "auto"
+keyboard_driving = "on"
+mixed_input = "on"
+pad_hides_cursor = "on"
+first_person = "off"
+first_person_fov = "70"
+vehicle_camera = "menu"
+kbm_enabled = "on"
+ds_haptics = "auto"
+ds_haptics_gain = "8"
+
+[controls.bindings]
+MoveUp = "W"
+MoveDown = "S"
+RT = "Mouse1"
+A = "Space, Enter"
+X = "F"
+INPUT_RELOAD = "R"
+
+[ui]
+overlay_style = "off"
+
+[mods]
+loader = "on"
+clean_launch = "on"
+
+[overrides]
+LARP_STREAM_SPEED_RULE = "soft"
+LARP_RR_HOLD_FRAMES = "8"

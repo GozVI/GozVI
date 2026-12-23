@@ -1,0 +1,27 @@
+# All 21 newer larp-lineage names (runners-001), as a newer build would write them, plus one
+# genuinely unknown key. Expected: 21 x 'accepted via alias', 1 loud error, 0 silent defaults.
+schema = 1
+
+[graphics.title]
+object_detail_distance = 1.0
+texture_distance_all = 1.0
+texture_distance_high_mat = 1.0
+texture_distance_medium_mat = 1.0
+texture_distance_low_mat = 1.0
+texture_distance_far_1 = 1
+texture_distance_far_2 = 2
+texture_distance_far_3 = 4
+texture_distance_far_4 = 8
+texture_distance_distant = 1.0
+texture_distance_hd_models = 1.0
+texture_distance_lone_hd = 1.0
+texture_distance_buildings = 1.0
+texture_distance_objects = 1.0
+decoration_texture_shift = 0
+texture_level_bias = 0
+texture_upgrades_a_frame = 40
+people_texture_limit = "high"
+people_props_texture_limit = "high"
+vehicle_texture_limit = "ultra"
+weapon_texture_limit = "medium"
+texture_distance_mars = "1"

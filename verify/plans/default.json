@@ -1,0 +1,38 @@
+{
+  "name": "manual-check",
+  "description": "The five-line manual check, in order: load a save, console drops, W-hold captures, look again.",
+  "stages": [
+    {
+      "type": "wait_key",
+      "stage": "ready",
+      "key": "F7",
+      "timeout": 900.0,
+      "prompt": "Load a save and stand still in-game, then press F7 (no alt-tab needed)."
+    },
+    {
+      "type": "wait_ticks",
+      "stage": "stand-still",
+      "timeout": 180.0
+    },
+    {
+      "type": "hold",
+      "stage": "w-hold",
+      "key": "W",
+      "prompt": "Hold W for about 4.5 s now (walk forward, then stop).",
+      "min_hold_ms": 4500,
+      "max_seconds": 12.0,
+      "fps": 3.0
+    },
+    {
+      "type": "wait_ticks",
+      "stage": "after-move",
+      "timeout": 90.0
+    },
+    {
+      "type": "burst",
+      "stage": "after-move",
+      "shots": 3,
+      "interval_ms": 400
+    }
+  ]
+}
