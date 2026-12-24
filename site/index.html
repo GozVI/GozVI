@@ -5,7 +5,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>GozVI Group — independent compatibility research</title>
-<meta name="description" content="GozVI Group is an independent research group merging two open-source Xbox Series compatibility layers into one GPL-3.0 build: upstream shader work plus upstream memory and frame-pacing discipline. Downloads, checksums and published measurements." />
+<meta name="description" content="GozVI Group is an independent research group merging two open-source Xbox Series compatibility layers into one GPL-3.0 build: upstream shader work plus upstream memory and frame-pacing discipline. Downloads, checksums and an open benchmark protocol." />
 <meta property="og:site_name" content="GozVI" />
 <meta property="og:title" content="GozVI Group — independent compatibility research" />
 <meta property="og:description" content="An independent research group merging two open-source Xbox Series compatibility layers into one GPL-3.0 build. Every measurement is published, including the ones that go against the merge." />
@@ -18,7 +18,7 @@
     --panel-2:#11101a;
     --ink:#f3f1f7;
     --dim:#8d8798;
-    --dim-2:#615c6d;
+    --dim-2:#7e7a88;
     --amber:#ffa83e;
     --pink:#ff3e8c;
     --violet:#7638e8;
@@ -44,6 +44,11 @@
     border:1px solid var(--line);border-radius:3px;padding:.2em .4em;white-space:nowrap}
   .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
     clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  .skip{position:absolute;left:12px;top:-64px;z-index:120;background:var(--ink);color:var(--bg);
+    font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+    padding:11px 14px;border-radius:3px;transition:top .14s}
+  .skip:focus{top:12px}
   .wrap{width:var(--wrap);margin-inline:auto}
   .lbl{font:600 10.5px/1.2 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim-2)}
   .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -88,8 +93,8 @@
   .btn svg{width:13px;height:13px;flex:0 0 13px}
   .btn-grad{background:var(--grad);color:#150a10}
   .btn-grad:hover{transform:translateY(-1px)}
-  .btn-line{border-color:var(--line-2);color:var(--ink);background:rgba(255,255,255,.02)}
-  .btn-line:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22)}
+  .btn-line{border-color:rgba(255,255,255,.4);color:var(--ink);background:rgba(255,255,255,.02)}
+  .btn-line:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.55)}
   .btn-off{border:1px dashed var(--line-2);color:var(--dim-2);cursor:not-allowed;background:none}
 
   /* ---------- hero ---------- */
@@ -226,7 +231,7 @@
   .cmp-read{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
   .cmp-read .zh{font:600 9.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
     color:var(--pink)}
-  .cmp-read h4{margin-top:10px;font-size:14px;line-height:1.35}
+  .cmp-read h3{margin-top:10px;font-size:14px;line-height:1.35}
   .cmp-read p{margin-top:8px;font-size:12.6px;line-height:1.6;color:var(--dim);min-height:112px}
 
   /* ---------- tables ---------- */
@@ -298,12 +303,16 @@
     color:var(--dim-2)}
   .dl-grid dd{margin:6px 0 0;font:500 12px/1 var(--mono);color:#8b8599}
   .dl-grid dd.sha{font-size:9.5px;line-height:1.5;word-break:break-all;color:var(--dim)}
+  .dl-more{margin-top:12px;font:500 10.5px/1.65 var(--mono);letter-spacing:.02em;color:var(--dim);max-width:78ch}
+  .dl-more code{white-space:normal;word-break:break-all;font-size:.94em}
+  .dl-more a,.verify .off a{color:#d3cddd;border-bottom:1px solid var(--line-2)}
+  .dl-more a:hover,.verify .off a:hover{color:var(--ink)}
   .dl-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
   .disclaimer{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
     font-size:11.8px;line-height:1.62;color:var(--dim);max-width:62ch}
   .dl-side{display:flex;flex-direction:column;gap:16px}
   .mini{border:1px solid var(--line);border-radius:5px;padding:16px 18px;background:var(--panel)}
-  .mini h4{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  .mini h3{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
     color:var(--dim-2)}
   .mini ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
   .mini li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:9px;font-size:12.4px;
@@ -320,12 +329,12 @@
   .steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;padding:15px 0;
     border-bottom:1px solid var(--line)}
   .steps .sn{font:600 10px/1 var(--mono);letter-spacing:.08em;color:var(--dim-2);padding-top:4px}
-  .steps h4{font-size:13.5px;letter-spacing:-.005em}
+  .steps h3{font-size:13.5px;letter-spacing:-.005em}
   .steps p{margin-top:5px;font-size:13px;line-height:1.6;color:var(--dim)}
   .verify{border:1px solid rgba(255,168,62,.24);border-radius:5px;padding:20px;
     background:linear-gradient(180deg,rgba(255,168,62,.05),transparent);position:sticky;top:76px}
-  .verify h4{display:flex;align-items:center;gap:8px;font-size:13px;color:#eed7bd}
-  .verify h4 svg{width:14px;height:14px;stroke:var(--amber);fill:none;stroke-width:1.6;flex:0 0 14px}
+  .verify h3{display:flex;align-items:center;gap:8px;font-size:13px;color:#eed7bd}
+  .verify h3 svg{width:14px;height:14px;stroke:var(--amber);fill:none;stroke-width:1.6;flex:0 0 14px}
   .verify ul{margin:13px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
   .verify li{font-size:12.5px;line-height:1.55;color:#c8c1d3;padding-left:13px;position:relative}
   .verify li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;
@@ -406,7 +415,7 @@
   .log li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:28px;padding:16px 0;
     border-bottom:1px solid var(--line)}
   .log time{font:500 11px/1.4 var(--mono);letter-spacing:.03em;color:var(--dim-2);padding-top:3px}
-  .log h4{font-size:13.5px}
+  .log h3{font-size:13.5px}
   .log p{margin-top:6px;font-size:12.8px;line-height:1.62;color:var(--dim);max-width:74ch}
   .log .lchip{display:inline-block;margin-top:9px;font:600 8.5px/1 var(--mono);
     letter-spacing:.12em;text-transform:uppercase;color:var(--dim-2);border:1px solid var(--line);
@@ -521,10 +530,166 @@
     .chart-metrics div:nth-child(odd){padding-left:0}
     .chart-metrics div:nth-child(even){padding-left:12px;border-left:1px solid var(--line)}
   }
+
+/* GozVI polish: release-first information architecture, native progressive disclosure. */
+:root{--wrap:min(1220px,100% - 64px);--dim:#b4adbf;--dim-2:#9c94a8;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);--surface:rgba(20,17,30,.78);--radius:18px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-6:48px;--space-9:72px;--type-body:16px;--type-meta:14px}
+body{font-size:var(--type-body);line-height:1.65;background:radial-gradient(ellipse at 50% -5%,#20132b 0%,transparent 38%),var(--bg)}
+.hdr{background:rgba(9,8,14,.87);box-shadow:0 10px 40px rgba(0,0,0,.16)}
+.hdr-in{height:70px;gap:20px}
+.glyph{border-radius:9px;width:34px;height:34px;font-size:12px}
+.wordmark{font-size:15px;letter-spacing:.12em}
+.orgtag,.domain{display:none}
+.nav{gap:5px}.nav a{font:600 13px/1.2 var(--ui);text-transform:none;letter-spacing:0;border-radius:10px;padding:10px 14px}
+.nav a.cta{font:650 13px/1.2 var(--ui);border-radius:11px;padding:12px 15px;display:inline-flex;align-items:center;gap:10px}
+.btn{font:650 14px/1.25 var(--ui);letter-spacing:0;text-transform:none;padding:14px 22px;border-radius:12px;min-height:48px;justify-content:center}
+.btn-grad{background:#f3e8f4;color:#210c2a;box-shadow:0 6px 25px rgba(255,130,180,.12)}
+.btn-grad:hover{background:#fff;box-shadow:0 8px 28px rgba(255,140,190,.20)}
+.nav a.cta{background:#f3e8f4;color:#210c2a}
+.btn-line{border-color:var(--line-2);background:rgba(255,255,255,.045)}
+.hero{padding:94px 0 55px}
+.hero .wash{opacity:.7;filter:blur(90px)}
+.hero .grid-lines{opacity:.15}
+.hero-in{grid-template-columns:minmax(0,1fr) 340px;gap:var(--space-6) 64px;align-items:center;animation:none!important;transform:none!important;opacity:1!important}
+.hero-copy{min-width:0}
+.eyebrow{margin-bottom:24px}.eyebrow span{font:650 12px/1.4 var(--ui);letter-spacing:.06em}
+.mast{font:650 clamp(42px,5.8vw,76px)/1.04 var(--ui);letter-spacing:-.055em;text-transform:none;max-width:15ch}
+.mast span{display:inline-block;background:linear-gradient(110deg,#fff2db,#efafd0 45%,#c8b6ff);color:transparent;background-clip:text;-webkit-background-clip:text}
+.lede{font-size:clamp(17px,1.6vw,20px);line-height:1.63;color:#cfc6d5;margin-top:26px;max-width:58ch}
+.hero-promise{color:var(--dim);margin-top:15px;font-size:15px;line-height:1.65;max-width:62ch}
+.ctas{margin-top:33px;gap:12px}
+.release-caveat{margin-top:18px;font-size:13px;color:var(--dim);max-width:60ch}
+.status{position:static;max-width:none;border-radius:24px;padding:28px;background:linear-gradient(145deg,rgba(35,27,47,.78),rgba(13,12,22,.89));border:1px solid var(--line-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 60px rgba(0,0,0,.28);backdrop-filter:blur(22px)}
+.status .h span{font-size:11px;letter-spacing:.03em}
+.release-id{font:650 45px/1.1 var(--ui);letter-spacing:-.045em;margin-top:26px}
+.status .release-label{border:0;margin:9px 0 20px;padding:0;font:500 16px/1.5 var(--ui);color:#dfbed5}
+.release-availability{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:13px 0;color:#ded8e6;font-size:14px}
+.availability-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#b9ddc0;flex:0 0 8px;box-shadow:0 0 14px rgba(185,221,192,.5)}
+.release-availability.pending{color:var(--dim);font-size:13px}
+.text-link{display:inline-flex;gap:10px;color:#f9cce5;font-weight:650;font-size:14px;align-items:center;text-decoration:none}
+.text-link:hover{text-decoration:underline;text-underline-offset:4px}
+.release-link{margin:12px 0 18px}
+.status-more{border-top:1px solid var(--line);padding-top:10px}.status-more summary{font-size:13px;cursor:pointer;color:var(--dim)}
+.status li{font-size:13px}.status p{font:400 13px/1.55 var(--ui);color:var(--dim)}
+.quick-paths{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}
+.quick-paths a{position:relative;display:flex;flex-direction:column;min-width:0;gap:7px;border:1px solid var(--line);border-radius:var(--radius);padding:24px 44px 24px 24px;background:rgba(20,17,30,.62);transition:border-color .16s,background .16s}
+.quick-paths a:hover{background:rgba(39,29,54,.78);border-color:#9b779f}
+.quick-paths span{font:600 11px/1.3 var(--mono);color:var(--dim-2);letter-spacing:.02em}
+.quick-paths strong{font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.02em}
+.quick-paths small{font-size:14px;color:var(--dim)}
+.quick-paths b{position:absolute;right:20px;top:24px;color:#e6b6d4;font-size:18px;font-weight:500}
+section[id]{scroll-margin-top:88px}
+.sect{padding:var(--space-9) 0;border-top:1px solid var(--line)}
+.sect-head{grid-template-columns:minmax(0,1fr) minmax(0,50ch);gap:var(--space-6);align-items:end;margin-bottom:var(--space-4)}
+.sect-kicker{margin-bottom:14px}.sect-kicker span,.sect-kicker b{font-size:11px;letter-spacing:.1em}
+.sect h2{font-size:clamp(30px,3.3vw,44px);line-height:1.1;max-width:21ch;letter-spacing:-.045em}
+.sect .intro{font-size:16px;line-height:1.65;color:var(--dim)}
+.dl{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:stretch}
+.dl-card,.mini,.hypo,.verify,.chartcard,.upstream-note,.rule-note,.cmp-ctrl,.tblwrap,.claim,.step,.side,.card,.protocol>div{border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(140deg,rgba(25,21,37,.78),rgba(14,12,23,.85));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.dl-card{padding:30px;position:relative}
+.dl-card:not(.secondary-release){border-color:rgba(242,187,218,.26)}
+.dl-head .v,.flag{font-size:11px;letter-spacing:.035em}.flag{border-radius:20px;padding:7px 11px}
+.dl-file{border:none;padding:0;margin-top:24px}
+.dl-file .fname{font:650 30px/1.15 var(--ui);letter-spacing:-.03em;color:var(--ink);word-break:normal}
+.dl-file .fmeta{font:500 13px/1.5 var(--ui);letter-spacing:0}
+.archive-description{font-size:14px;line-height:1.6;color:var(--dim);margin-top:8px;overflow-wrap:anywhere}
+.dl-actions{margin-top:24px;gap:10px}
+.secondary-release .text-link{display:inline-flex;margin-top:20px}
+.release-meta{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.release-meta summary{cursor:pointer;font-size:14px;color:#e4d7e9}
+.dl-grid{margin-top:16px;gap:8px;border:0;background:none;border-radius:0}
+.dl-grid>div{border:1px solid var(--line);border-radius:10px;padding:14px;background:rgba(0,0,0,.21)}
+.dl-grid dt{font-size:11px;letter-spacing:.05em}.dl-grid dd{font:500 14px/1.4 var(--mono);color:var(--dim)}.dl-grid dd.sha{font-size:12px}
+.dl-more{font:400 14px/1.6 var(--ui);letter-spacing:0}
+.disclaimer{font-size:13px;line-height:1.6;color:var(--dim);max-width:none}
+.disclosure{border:1px solid var(--line);border-radius:var(--radius);margin-top:18px;background:rgba(20,17,30,.57);overflow:hidden}
+.disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:24px;cursor:pointer;padding:20px var(--space-3);list-style:none}
+.disclosure>summary::-webkit-details-marker{display:none}
+.disclosure>summary:hover{background:rgba(255,255,255,.03)}
+.disclosure>summary strong{display:block;font:650 17px/1.4 var(--ui);color:var(--ink)}
+.disclosure>summary small{display:block;font-size:14px;line-height:1.4;color:var(--dim);margin-top:4px}
+.disclosure-icon{flex:0 0 28px;width:28px;height:28px;background:rgba(255,255,255,.045);border-radius:10px;display:grid;place-items:center;font-weight:500}
+.disclosure-icon::after{content:"+";font-size:21px;line-height:1;color:#eec5df}
+.disclosure[open]>.disclosure-icon::after,.disclosure[open]>summary .disclosure-icon::after{content:"−"}
+.disclosure-content{border-top:1px solid var(--line);padding:var(--space-3)}
+.dl-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.mini{padding:22px}
+.mini h3{font:650 16px/1.35 var(--ui);text-transform:none;letter-spacing:0;color:var(--ink)}
+.mini li,.steps p,.verify li{font-size:15px;line-height:1.65}.steps h3,.verify h3{font-size:16px}
+.steps li{padding:18px 0}.install{margin:0;gap:26px}.verify{position:static;padding:24px}.verify pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.verify .off{font-size:13px;line-height:1.55}
+.why,.cards,.protocol,.road{border:none;background:none;gap:var(--space-2);overflow:visible}
+.side,.card,.step{padding:25px}
+.side h3,.card h3,.step h3{font-size:20px;line-height:1.3;color:var(--ink)}
+.side .lead,.side li,.card p,.step p,.hypo p{font-size:15px;line-height:1.65;color:var(--dim)}
+.card .code b,.card .state,.step .st{font-size:11px;line-height:1.35;letter-spacing:.04em}
+.card .code svg{width:19px;height:19px;stroke:#c3aecb}
+.card h3{margin-top:17px}
+.card .state{margin-top:20px;padding-top:14px}
+.hypo{margin-top:20px;padding:24px}.hypo h4{font-size:18px}
+.specs{border:none;margin:0;gap:16px}.specs>div,.specs>div+div{border:1px solid var(--line);padding:16px!important;border-radius:12px;background:rgba(0,0,0,.12)}
+.specs dt{font-size:11px;letter-spacing:.025em}.specs dd small{font-size:13px}
+.cmp{flex-direction:column;gap:20px}.cmp-ctrl{width:100%;flex:1;position:static;padding:24px}
+.cmp-ends{max-width:none}.cmp-read p{min-height:0;font-size:15px}.cmp-read h3{font-size:18px}.rng{height:30px}
+.cmp>.tblwrap{width:100%;min-width:0}.tbl thead th{font-size:11px;letter-spacing:.04em}
+.cmp-tbl tbody td,.cmp-tbl tbody th,.tbl tbody th,.tbl tbody td{font-size:14px;line-height:1.6}
+.cmp-tbl tbody td.lean em,.cmp-tbl .take span{font-size:11px;letter-spacing:.04em}
+.tbl tbody th small{font-size:13px}.tbl-note,.pend{font-size:13px;line-height:1.5}
+.evidence-note{padding:24px;border:1px solid var(--line);border-radius:var(--radius);display:flex;gap:15px;background:rgba(255,255,255,.025);align-items:flex-start}
+.evidence-note .availability-dot{background:#e2ba8a;box-shadow:none;margin-top:9px}
+.evidence-note strong{font-size:17px}.evidence-note p{color:var(--dim);font-size:15px;margin-top:6px}
+.protocol>div{padding:20px}.protocol dt{font-size:11px}.protocol dd{font-size:14px;line-height:1.6}
+.rule-note,.upstream-note p,.claim .meta,.log p{font-size:15px;line-height:1.65}
+.chartcard{padding:24px}.chart-head h3{font-size:18px}.chart-head .sub,.badge{font-size:12px}.chart-metrics span{font-size:11px}
+.step .n{font-size:12px}.road{grid-template-columns:repeat(2,minmax(0,1fr))}
+.log li{padding:20px 0;gap:24px}.log h3{font-size:18px}.log time,.log .lchip{font-size:12px}
+footer{padding:55px 0 0}.foot{gap:42px}.foot p,.foot li{font-size:14px;line-height:1.65;color:var(--dim)}
+.foot h4{font-size:12px;line-height:1.4}.foot-bar{font-size:12px}
+code{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:1080px){.hero-in{grid-template-columns:minmax(0,1fr) 300px;gap:32px}.hdr-in{gap:10px}.nav a{display:inline-flex!important;padding:9px 10px}.sect-head{grid-template-columns:1fr;gap:14px}.mast{font-size:clamp(42px,6.4vw,64px)}}
+@media(max-width:860px){:root{--wrap:min(1220px,100% - 40px)}.hdr-in{height:auto;display:grid;grid-template-columns:1fr;gap:0;padding-top:13px}.brand{min-height:38px}.nav{justify-content:flex-start;margin:0;padding:7px 0 10px;overflow-x:auto;scrollbar-width:thin;gap:4px;white-space:nowrap}.nav a{flex:0 0 auto;font-size:12px}.nav a.cta{padding:9px 12px;font-size:12px}.hero{padding:58px 0 40px}.hero-in{grid-template-columns:1fr;gap:26px}.status{max-width:none}.quick-paths{grid-template-columns:1fr;gap:10px}.quick-paths a{padding:17px 42px 17px 18px}.quick-paths b{top:17px}.dl{grid-template-columns:1fr}.sect{padding:58px 0}.dl-side{grid-template-columns:1fr}section[id]{scroll-margin-top:120px}.disclosure-content{padding:18px}.foot{gap:24px}.hero .btn{min-width:0}}
+@media(max-width:660px){:root{--wrap:min(1220px,100% - 32px)}.hero{padding-top:45px}.mast{font-size:43px}.hero .lede{font-size:17px}.hero-promise{font-size:15px}.status,.dl-card{padding:22px}.status .release-id{font-size:36px}.sect{padding:48px 0}.sect h2{font-size:32px}.sect-head{margin-bottom:24px}.cards,.road{grid-template-columns:1fr}.disclosure>summary{padding:17px 16px;gap:12px}.disclosure>summary strong{font-size:16px}.disclosure>summary small{font-size:13px}.disclosure-content{padding:14px}.why,.cards,.road{gap:12px}.card,.step,.side{padding:21px}.tblwrap{padding:12px}.cmp-tbl tbody td,.cmp-tbl tbody th,.tbl tbody th,.tbl tbody td{font-size:14px}.chartcard{padding:16px}.foot{grid-template-columns:1fr}.specs{grid-template-columns:1fr 1fr}.protocol{grid-template-columns:1fr}.dl-grid{grid-template-columns:1fr}.dl-actions>.btn{width:100%}.chart-metrics span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.quick-paths a,.btn{transition:none}}
+@media print{details:not([open])>:not(summary){display:block!important}.hdr{position:static}.disclosure-icon{display:none}.hero .wash,.hero .grid-lines{display:none}}
+
+
+/* Small viewport: pin the primary action and fit all discovery tabs. */
+@media(max-width:860px){
+  .hdr-in{position:relative;padding-top:11px}
+  .brand{min-height:40px;padding-right:122px}
+  .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;padding:6px 0 9px;gap:3px;width:100%}
+  .nav a:not(.cta){justify-content:center;min-height:34px;padding:8px 2px;white-space:nowrap}
+  .nav a.cta{position:absolute;right:0;top:12px;min-height:36px;padding:8px 10px;border-radius:10px}
+}
+@media(max-width:340px){.nav a:not(.cta){font-size:11px}.nav a.cta{font-size:11px}}
+
+
+/* Shared frosted material: visible ambient color through a translucent dark surface. */
+:root{--glass-fill:linear-gradient(145deg,rgba(45,33,65,.32),rgba(12,11,20,.44));--glass-stroke:rgba(240,217,255,.19);--glass-inner:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.035);--glass-depth:0 18px 54px rgba(0,0,0,.22)}
+body{background:radial-gradient(ellipse 900px 700px at 12% 0%,rgba(108,50,50,.24),transparent 75%),radial-gradient(ellipse 800px 720px at 91% 5%,rgba(96,65,163,.33),transparent 75%),var(--bg)}
+.hero .wash{background:radial-gradient(ellipse 43% 57% at 79% 37%,rgba(127,82,203,.43),transparent 70%),radial-gradient(ellipse 44% 42% at 48% 80%,rgba(168,65,139,.21),transparent 75%),radial-gradient(ellipse 36% 38% at 7% 8%,rgba(250,153,76,.20),transparent 74%);opacity:.9}
+.hdr{background:rgba(8,7,13,.65);backdrop-filter:blur(18px) saturate(120%)}
+.status,.quick-paths a,.dl-card,.mini,.hypo,.verify,.chartcard,.upstream-note,.rule-note,.cmp-ctrl,.tblwrap,.claim,.step,.side,.card,.protocol>div,.disclosure,.evidence-note{
+  background:var(--glass-fill);border-color:var(--glass-stroke);box-shadow:var(--glass-inner),var(--glass-depth);backdrop-filter:blur(18px) saturate(115%)
+}
+.status{background:linear-gradient(145deg,rgba(91,58,128,.28),rgba(16,13,26,.46));border-color:rgba(231,193,250,.28)}
+.quick-paths a:hover{background:linear-gradient(145deg,rgba(90,61,125,.44),rgba(18,15,30,.48));border-color:#a98aab}
+.sect{background:radial-gradient(ellipse 660px 420px at 95% 30%,rgba(101,62,146,.18),transparent 76%),radial-gradient(ellipse 760px 450px at 4% 70%,rgba(140,54,100,.12),transparent 76%)}
+#download{background:radial-gradient(ellipse 770px 520px at 14% 25%,rgba(122,80,139,.23),transparent 75%),radial-gradient(ellipse 660px 440px at 96% 53%,rgba(83,49,166,.18),transparent 76%)}
+.btn-line{background:rgba(255,255,255,.04);border-color:rgba(237,216,255,.43)}
+.tblwrap{background:rgba(10,9,17,.40)}.disclosure-content{background:rgba(10,9,17,.18)}
+@media(prefers-reduced-transparency:reduce){.hdr,.status,.quick-paths a,.dl-card,.mini,.hypo,.verify,.chartcard,.upstream-note,.rule-note,.cmp-ctrl,.tblwrap,.claim,.step,.side,.card,.protocol>div,.disclosure,.evidence-note{background:#171321;backdrop-filter:none}}
+
+
+/* Keep both comparison columns readable in every focus state. */
+.cmp[data-zone="vodka"] .cmp-tbl td.lc,.cmp[data-zone="lmb"] .cmp-tbl td.vc{opacity:1}
+.cmp[data-zone="vodka"] .cmp-tbl td.vc,.cmp[data-zone="lmb"] .cmp-tbl td.lc{background:rgba(192,147,210,.075)}
+.status li.cur em{color:#ffc2df}
+
 </style>
 <noscript><style>.js-only{display:none !important}</style></noscript>
 </head>
 <body>
+
+<a class="skip" href="#download">Skip to download</a>
 
 <header class="hdr">
   <span class="progress" aria-hidden="true"></span>
@@ -533,105 +698,273 @@
       <span class="glyph" aria-hidden="true">GV</span>
       <span class="wordmark">GozVI</span>
       <span class="orgtag">Group</span>
-      <span class="domain">gozvi.build</span>
+      <span class="domain" title="Planned domain; GitHub is the current official source">gozvi.build</span>
     </a>
     <nav class="nav" aria-label="Sections">
-      <a href="#why">Why</a>
-      <a href="#differ">Compare</a>
-      <a href="#features">Features</a>
-      <a href="#download">Download</a>
-      <a href="#benchmarks">Benchmarks</a>
-      <a href="#roadmap">Plan</a>
-      <a class="btn btn-grad cta" href="https://github.com/GozVI/gozvi" target="_blank" rel="noopener">Get GozVI
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-      </a>
+      <a href="#features">Overview</a>
+      <a href="#differ">Comparison</a>
+      <a href="#benchmarks">Evidence</a>
+      <a href="#roadmap">Roadmap</a>
+      <a class="btn btn-grad cta" href="#download">Get the preview <span aria-hidden="true">↓</span></a>
     </nav>
   </div>
 </header>
 
 <main>
 
-  <section class="hero">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="wash" aria-hidden="true"></div>
     <div class="grid-lines" aria-hidden="true"></div>
     <div class="wrap hero-in">
-      <div>
-        <div class="eyebrow">
-          <span class="dot" aria-hidden="true"></span>
-          <span>Independent compatibility research</span>
-          <span class="sep" aria-hidden="true">/</span>
-          <span>GPL-3.0-or-later</span>
-          <span class="sep" aria-hidden="true">/</span>
-          <span>Windows x64</span>
-        </div>
-
-        <h1 class="mast">GozVI<span class="sub">Group</span></h1>
-
-        <div class="rule" aria-hidden="true"></div>
-
-        <p class="lede">
-          We are a small independent research group with one question: can two open-source
-          implementations of Xbox Series compatibility be merged into a single build without
-          giving up what either one does well?
-        </p>
-        <p class="lede">
-          <strong>Upstream layer</strong> contributes the shader work and the reflection path.
-          <strong>Base project</strong> contributes the memory and frame-pacing discipline.
-          We publish what we measure either way — including the results that go against us.
-        </p>
-
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span><span>Independent compatibility research</span><span class="sep">/</span><span>Open source</span></div>
+        <h1 class="mast" id="hero-title">Two layers.<br><span>One project.</span></h1>
+        <p class="lede">GozVI brings two open-source Xbox Series compatibility layers into one research project: upstream shader and reflection work, paired with memory and frame-pacing discipline.</p>
+        <p class="hero-promise">Every comparative result will be published, even when it goes against the merge.</p>
         <div class="ctas">
-          <a class="btn btn-grad" href="https://github.com/GozVI/gozvi" target="_blank" rel="noopener">
-            Get GozVI
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-line" href="https://github.com/GozVI/gozvi/releases" target="_blank" rel="noopener">
-            Releases
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-          </a>
+          <a class="btn btn-grad" href="#download">Explore v0.1.7 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-line" href="#features">See the project <span aria-hidden="true">↓</span></a>
         </div>
-
-        <p class="cta-note">
-          <span class="flag">In development</span>
-          <span>The repository is live at <code>github.com/GozVI/gozvi</code> and carries the v0.1.4
-          developers' preview. The <code>gozvi.build</code> domain is reserved and does not resolve yet, so
-          GitHub is the official source for every archive and checksum until it does.</span>
-        </p>
-        <p class="ai-label">AI Fun Project · built with Capy AI · non-profit · GPL-3.0-or-later</p>
-
-        <dl class="specs">
-          <div>
-            <dt>Shaders inventoried</dt>
-            <dd class="num">98<small>upstream programs counted · none shipped here</small></dd>
-          </div>
-          <div>
-            <dt>Source trees</dt>
-            <dd class="num">2 &rarr; 1<small>upstreams collapsing into one</small></dd>
-          </div>
-          <div>
-            <dt>Title data shipped</dt>
-            <dd class="num">0<small>no game files in any build</small></dd>
-          </div>
-          <div>
-            <dt>Licence</dt>
-            <dd class="num">GPL-3<small>inherited from both parents</small></dd>
-          </div>
-        </dl>
+        <p class="release-caveat">Windows x64 research · GPL-3.0-or-later · source and tooling only, not a playable release.</p>
       </div>
-
       <aside class="status" aria-label="Research status">
-        <div class="h"><span>Status</span><span>2026-12-23</span></div>
-        <ul>
+        <div class="h"><span>Latest public release</span><span>2026-12-23</span></div>
+        <div class="release-id">v0.1.7</div><p class="release-label">Tooling preview</p><div class="release-availability"><span class="availability-dot"></span>Source &amp; tooling available</div><div class="release-availability pending">Runtime binary not distributed</div><a class="text-link release-link" href="#download">See release contents <span aria-hidden="true">→</span></a>
+        <details class="status-more"><summary>Full research status</summary><ul>
           <li class="cur"><span>Merge feasibility</span><em>running</em></li>
           <li><span>Shader port</span><em>next</em></li>
           <li><span>Unified config</span><em>planned</em></li>
           <li><span>Benchmark A/B</span><em>pending</em></li>
-          <li><span>First build</span><em>none</em></li>
-          <li class="cur"><span>Source preview</span><em>v0.1.4</em></li>
+          <li><span>Public runtime</span><em>not shipped</em></li>
+          <li class="cur"><span>Source preview</span><em>v0.1.7</em></li>
           <li><span>Domain</span><em>reserved</em></li>
-        </ul>
-        <p>v0.1.4 source preview is published. No runtime build exists and no measurement is recorded.</p>
+        </ul></details>
+        <p>No comparative measurements are published yet.</p>
       </aside>
+      <div class="quick-paths" aria-label="Explore the project">
+        <a href="#features"><span>01 / Overview</span><strong>What is GozVI?</strong><small>Explore the merge goals.</small><b aria-hidden="true">↗</b></a>
+        <a href="#differ"><span>02 / Comparison</span><strong>Explore both layers</strong><small>Six subsystem decisions.</small><b aria-hidden="true">↗</b></a>
+        <a href="#benchmarks"><span>03 / Evidence</span><strong>See the test protocol</strong><small>Measured results are pending.</small><b aria-hidden="true">↗</b></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="download">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <div class="sect-kicker"><b>01</b><i aria-hidden="true"></i><span>Download</span></div>
+          <h2>Get the tooling preview</h2>
+        </div>
+        <div>
+          <p class="intro">v0.1.7 is the published source and tooling preview. <strong>No runtime binary or 111-shader slice is included.</strong> Verify the archive before unpacking it.</p>
+        </div>
+      </div>
+
+      <div class="dl">
+        <article class="dl-card">
+          <div class="dl-head">
+            <span class="v">Source · v0.1.7</span>
+            <span class="flag">Tooling preview</span>
+          </div>
+          <div class="dl-file">
+            <p class="fname">Standalone</p><p class="archive-description">gozvi-0.1.7-standalone.zip · 1,853,833 B</p>
+            <p class="fmeta"><span>source, tooling and licence</span><span>zip archive</span><span>no runtime binary</span></p>
+          </div>
+          <div class="dl-actions">
+            <a class="btn btn-grad" href="https://github.com/GozVI/GozVI/releases/download/v0.1.7/gozvi-0.1.7-standalone.zip">Download standalone tooling
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+            </a>
+            <a class="btn btn-line" href="https://github.com/GozVI/GozVI/releases/tag/v0.1.7" target="_blank" rel="noopener">Release notes
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+          </div><details class="release-meta"><summary>Archive information &amp; SHA-256 checksums</summary><dl class="dl-grid">
+            <div><dt>Version</dt><dd>0.1.7</dd></div>
+            <div><dt>Released</dt><dd>2026-12-23</dd></div>
+            <div><dt>Archive size</dt><dd>1,853,833 B</dd></div>
+            <div><dt>SHA-256</dt><dd class="sha">f0fadf0a1a75ee5f65838011324dc9cc6e478ff5a0f33a319258766957716847</dd></div>
+          </dl>
+          <p class="dl-more">Also in the release: <a href="https://github.com/GozVI/GozVI/releases/download/v0.1.7/gozvi-0.1.7-build-only.zip">gozvi-0.1.7-build-only.zip</a> (62,176 B, SHA-256 <code>d5b84734af3726ee60daf848439b0e544e1a24bd152948ec69bb78060c0529e5</code>) and <a href="https://github.com/GozVI/GozVI/releases/download/v0.1.7/SHA256SUMS.txt">SHA256SUMS.txt</a> (186 B, SHA-256 <code>df4ada83df2a9d4fb847666ee9685933ca90e63a3e87c8cbd4a315ab9d120ca1</code>).</p>
+          </details>
+          <p class="disclaimer">
+            GozVI researches compatibility for the Xbox Series build of the title you own. No title data, Rockstar artwork or
+            SDK redistributables are included.<br />
+            GozVI is an independent compatibility-research project. Not affiliated with, endorsed by,
+            or sponsored by Rockstar Games or Take-Two Interactive.
+          </p>
+        </article>
+
+        <article class="dl-card secondary-release">
+          <div class="dl-head"><span class="v">Source · v0.1.7</span><span class="flag">Tooling preview</span></div>
+          <div class="dl-file"><p class="fname">Build-only</p><p class="fmeta"><span>Lean source / build tooling</span><span>62,176 B</span></p></div>
+          <p class="archive-description">For developers who only need the compact build tooling. This is not a playable runtime.</p>
+          <div class="dl-actions"><a class="btn btn-line" href="https://github.com/GozVI/GozVI/releases/download/v0.1.7/gozvi-0.1.7-build-only.zip">Get build-only <span aria-hidden="true">↓</span></a></div>
+          <a class="text-link" href="https://github.com/GozVI/GozVI/releases/download/v0.1.7/SHA256SUMS.txt">Download checksums <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <details class="disclosure"><summary><span><strong>Requirements and official download source</strong><small>Inherited hardware requirements and repository information.</small></span><span class="disclosure-icon" aria-hidden="true"></span></summary><div class="disclosure-content"><div class="dl-side">
+          <div class="mini">
+            <h3>Requirements · inherited</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>Windows 10 or 11, x64</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>NVIDIA RTX or Radeon RX 6000+, 8 GB VRAM or more</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>Any driver-version note belongs to the upstream layers; GozVI has no publicly validated GPU support matrix yet</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>Your own Xbox Series copy of the title</span></li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h3>Mirror</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg><span>The <a href="https://github.com/GozVI/GozVI/releases" target="_blank" rel="noopener">GitHub repository and its releases</a> are the official source today. <b>gozvi.build</b> is reserved and not yet live; when it resolves it becomes this page's download host and GitHub stays the mirror.</span></li>
+            </ul>
+          </div>
+        </div></div></details>
+
+      <details class="disclosure"><summary><span><strong>Setup & verification</strong><small>Six steps, the checksums, and command-line checks.</small></span><span class="disclosure-icon" aria-hidden="true"></span></summary><div class="disclosure-content"><div class="install">
+        <div>
+          <ol class="steps">
+            <li>
+              <span class="sn">01</span>
+              <div>
+                <h3>Bring your own copy of the title</h3>
+                <p>GozVI is a compatibility layer, not the title. You need the Xbox Series build on
+                disk, legally yours. Nothing in the archive substitutes for it.</p>
+              </div>
+            </li>
+            <li>
+              <span class="sn">02</span>
+              <div>
+                <h3>Download from GitHub, for now</h3>
+                <p>The official source is the repository's releases page. gozvi.build is reserved and
+                not yet live; when it resolves it becomes the primary download page, and GitHub the
+                mirror. Either way, the file and its checksum are the same.</p>
+              </div>
+            </li>
+            <li>
+              <span class="sn">03</span>
+              <div>
+                <h3>Verify the SHA-256 first</h3>
+                <p>Compare the hash of the file you saved against the one published with the release. If
+                it does not match, delete the archive and download again.</p>
+              </div>
+            </li>
+            <li>
+              <span class="sn">04</span>
+              <div>
+                <h3>Extract into a new folder</h3>
+                <p>Never unpack over an older install. Both parent builds warn that stale shader caches
+                and rewritten config keys survive a careless upgrade and misbehave.</p>
+              </div>
+            </li>
+            <li>
+              <span class="sn">05</span>
+              <div>
+                <h3>Read RUN.md before you run anything</h3>
+                <p>The archive's <code>RUN.md</code> lists exactly what works &mdash; the CLI, the config
+                tools, the verification rig against its fixtures &mdash; and what does not: there is no
+                runtime, so nothing renders a frame.</p>
+              </div>
+            </li>
+            <li>
+              <span class="sn">06</span>
+              <div>
+                <h3>Try the tooling</h3>
+                <p><code>cd core</code> then <code>python -m gozvi detect</code> reports what is installed
+                on your machine and writes nothing. <code>cd verify</code> then
+                <code>python -m gozvi_verify selftest</code> judges the bundled fixtures without
+                launching anything.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <aside class="verify">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 3v6c0 4.2-3.2 6.6-8 7-4.8-.4-8-2.8-8-7V7z"/><path d="M9 12l2 2 4-4"/></svg>Verify before you run it</h3>
+          <ul>
+            <li>Official downloads come from the <b>GitHub repository's releases</b> today — gozvi.build is
+            reserved and not yet live.</li>
+            <li>No repack site, mirror or file host is official, now or later.</li>
+            <li>GozVI is free software. Any site charging money for it is not us.</li>
+            <li>Always check the SHA-256 before running anything you downloaded.</li>
+          </ul>
+          <pre><span class="c"># PowerShell</span>
+Get-FileHash .\gozvi-0.1.7-standalone.zip -Algorithm SHA256
+
+<span class="c"># or cmd</span>
+certutil -hashfile gozvi-0.1.7-standalone.zip SHA256</pre>
+          <p class="off">Compare against the <a href="https://github.com/GozVI/GozVI/releases/download/v0.1.7/SHA256SUMS.txt">SHA256SUMS.txt</a> published with the release, or the SHA-256 printed above. Any file claiming to
+          be GozVI that did not come from that release is not ours.</p>
+        </aside>
+      </div>
+</div></details>
+    </div>
+  </section>
+
+  <section class="sect" id="features">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <div class="sect-kicker"><b>02</b><i aria-hidden="true"></i><span>Requirements</span></div>
+          <h2>What the project is working toward</h2>
+        </div>
+        <div>
+          <p class="intro">
+            Six behaviours the merge is judged against. Some already exist in a parent build; the ones
+            marked planned are still ahead of us, and this page will keep saying so until they land.
+          </p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><b>REQ-01 · shaders</b></div>
+          <h3>Replacement shader set</h3>
+          <p>The 98 upstream programs are inventoried with their sidecars: 94 compute, 3 pixel, one
+          NVIDIA variant, 64 carrying <code>.views</code>. None of them ships in this archive. Carrying
+          them onto the unified render path is the next stage, not something that has happened.</p>
+          <p class="state">Inventoried · the upstream layer</p>
+        </article>
+
+        <article class="card">
+          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h3l2-8 3 12 3-14 2 10h5"/></svg><b>REQ-02 · pacing</b></div>
+          <h3>Frame pacing and Reflex</h3>
+          <p>Frames held evenly spaced when the title sits under its cap, with Reflex through Streamline
+          so the pacing itself does not add input delay.</p>
+          <p class="state">Carried over · both</p>
+        </article>
+
+        <article class="card">
+          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z"/><path d="M8 20h8M12 16v4"/></svg><b>REQ-03 · memory</b></div>
+          <h3>Low-VRAM and low-RAM behaviour</h3>
+          <p>The lighter memory behaviour attributed to the base project survives the merge, so 8 GB cards
+          are the test case rather than an afterthought. The upstream layer's heaps stay too.</p>
+          <p class="state">Carried over · the base project</p>
+        </article>
+
+        <article class="card">
+          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg><b>REQ-04 · config</b></div>
+          <h3>One config file</h3>
+          <p>A single <code>gozvi.toml</code> replaces <code>settings.ini</code> and
+          <code>lmb.toml</code>, with migration from either so nobody rewrites a setup by hand.</p>
+          <p class="state planned">Planned · spec in progress</p>
+        </article>
+
+        <article class="card">
+          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M7 15l3-4 2.5 3L15 10l2 5"/></svg><b>REQ-05 · overlay</b></div>
+          <h3>In-game overlay</h3>
+          <p>Performance panel with a live frame-time plot and hitch markers, plus the settings menu,
+          without leaving the session to read a log.</p>
+          <p class="state">Carried over · both</p>
+        </article>
+
+        <article class="card">
+          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M4.2 7.5l3.5 2M16.3 14.5l3.5 2M4.2 16.5l3.5-2M16.3 9.5l3.5-2"/><circle cx="12" cy="12" r="3.2"/></svg><b>REQ-06 · mods</b></div>
+          <h3>Mod layer</h3>
+          <p>Trusted <code>.dll</code> and <code>.asi</code> files load from a watched folder, with
+          script loaders kept separate and every failure written to the log.</p>
+          <p class="state">Carried over · the upstream layer</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -639,7 +972,7 @@
     <div class="wrap">
       <div class="sect-head">
         <div>
-          <div class="sect-kicker"><b>01</b><i aria-hidden="true"></i><span>Why</span></div>
+          <div class="sect-kicker"><b>03</b><i aria-hidden="true"></i><span>Why</span></div>
           <h2>Two implementations, one question</h2>
         </div>
         <div>
@@ -654,7 +987,7 @@
         </div>
       </div>
 
-      <div class="why">
+      <details class="disclosure"><summary><span><strong>What each upstream contributes</strong><small>Graphics, reflection paths, pacing, memory, config and diagnostics.</small></span><span class="disclosure-icon" aria-hidden="true"></span></summary><div class="disclosure-content"><div class="why">
         <article class="side a">
           <div class="top"><h3>Upstream layer</h3><span class="who">0.9.1</span></div>
           <p class="lead">Graphics-first. Spends its effort on the render path and documents how the
@@ -689,6 +1022,7 @@
         </article>
       </div>
 
+      </div></details>
       <div class="hypo">
         <div>
           <h4>Working hypothesis</h4>
@@ -700,6 +1034,24 @@
         </div>
         <span class="tagx">Untested</span>
       </div>
+      <details class="disclosure inventory"><summary><span><strong>Research inventory</strong><small>Shaders, source trees, title data and licence.</small></span><span class="disclosure-icon" aria-hidden="true"></span></summary><div class="disclosure-content"><dl class="specs">
+          <div>
+            <dt>Shaders inventoried</dt>
+            <dd class="num">98<small>upstream programs counted · none shipped here</small></dd>
+          </div>
+          <div>
+            <dt>Source trees</dt>
+            <dd class="num">2 &rarr; 1<small>upstreams collapsing into one</small></dd>
+          </div>
+          <div>
+            <dt>Title data shipped</dt>
+            <dd class="num">0<small>no game files in any build</small></dd>
+          </div>
+          <div>
+            <dt>Licence</dt>
+            <dd class="num">GPL-3<small>inherited from both parents</small></dd>
+          </div>
+        </dl></div></details>
     </div>
   </section>
 
@@ -707,7 +1059,7 @@
     <div class="wrap">
       <div class="sect-head">
         <div>
-          <div class="sect-kicker"><b>02</b><i aria-hidden="true"></i><span>Comparison</span></div>
+          <div class="sect-kicker"><b>04</b><i aria-hidden="true"></i><span>Comparison</span></div>
           <h2>Six subsystems, six decisions</h2>
         </div>
         <div>
@@ -719,7 +1071,7 @@
         </div>
       </div>
 
-      <div class="cmp" id="cmp" data-zone="merged">
+      <details class="disclosure"><summary><span><strong>Open the subsystem comparison</strong><small>Interactive comparison of both upstreams and six merge decisions.</small></span><span class="disclosure-icon" aria-hidden="true"></span></summary><div class="disclosure-content"><div class="cmp" id="cmp" data-zone="merged">
         <div class="cmp-ctrl js-only">
           <div class="cmp-ends" aria-hidden="true">
             <span class="v on" data-end="v">Upstream layer</span>
@@ -731,7 +1083,7 @@
           <p class="cmp-hint">image quality &larr; &middot; &rarr; frame budget</p>
           <div class="cmp-read" id="cmp-read" aria-live="polite">
             <span class="zh" id="cmp-zone">Merged view</span>
-            <h4 id="cmp-title">Three from each, nothing averaged</h4>
+            <h3 id="cmp-title">Three from each, nothing averaged</h3>
             <p id="cmp-body">Nothing is split down the middle: the shader set, reflection path and
             overlay come from the upstream layer, while pacing, memory behaviour and config come from
             The base project.</p>
@@ -805,221 +1157,7 @@
           </table>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="sect" id="features">
-    <div class="wrap">
-      <div class="sect-head">
-        <div>
-          <div class="sect-kicker"><b>03</b><i aria-hidden="true"></i><span>Requirements</span></div>
-          <h2>What the merged build has to do</h2>
-        </div>
-        <div>
-          <p class="intro">
-            Six behaviours the merge is judged against. Some already exist in a parent build; the ones
-            marked planned are still ahead of us, and this page will keep saying so until they land.
-          </p>
-        </div>
-      </div>
-
-      <div class="cards">
-        <article class="card">
-          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><b>REQ-01 · shaders</b></div>
-          <h3>Replacement shader set</h3>
-          <p>The 98 upstream programs are inventoried with their sidecars: 94 compute, 3 pixel, one
-          NVIDIA variant, 64 carrying <code>.views</code>. None of them ships in this archive. Carrying
-          them onto the unified render path is the next stage, not something that has happened.</p>
-          <p class="state">Inventoried · the upstream layer</p>
-        </article>
-
-        <article class="card">
-          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h3l2-8 3 12 3-14 2 10h5"/></svg><b>REQ-02 · pacing</b></div>
-          <h3>Frame pacing and Reflex</h3>
-          <p>Frames held evenly spaced when the title sits under its cap, with Reflex through Streamline
-          so the pacing itself does not add input delay.</p>
-          <p class="state">Carried over · both</p>
-        </article>
-
-        <article class="card">
-          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z"/><path d="M8 20h8M12 16v4"/></svg><b>REQ-03 · memory</b></div>
-          <h3>Low-VRAM and low-RAM behaviour</h3>
-          <p>The lighter memory behaviour attributed to the base project survives the merge, so 8 GB cards
-          are the test case rather than an afterthought. The upstream layer's heaps stay too.</p>
-          <p class="state">Carried over · the base project</p>
-        </article>
-
-        <article class="card">
-          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg><b>REQ-04 · config</b></div>
-          <h3>One config file</h3>
-          <p>A single <code>gozvi.toml</code> replaces <code>settings.ini</code> and
-          <code>lmb.toml</code>, with migration from either so nobody rewrites a setup by hand.</p>
-          <p class="state planned">Planned · spec in progress</p>
-        </article>
-
-        <article class="card">
-          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M7 15l3-4 2.5 3L15 10l2 5"/></svg><b>REQ-05 · overlay</b></div>
-          <h3>In-game overlay</h3>
-          <p>Performance panel with a live frame-time plot and hitch markers, plus the settings menu,
-          without leaving the session to read a log.</p>
-          <p class="state">Carried over · both</p>
-        </article>
-
-        <article class="card">
-          <div class="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M4.2 7.5l3.5 2M16.3 14.5l3.5 2M4.2 16.5l3.5-2M16.3 9.5l3.5-2"/><circle cx="12" cy="12" r="3.2"/></svg><b>REQ-06 · mods</b></div>
-          <h3>Mod layer</h3>
-          <p>Trusted <code>.dll</code> and <code>.asi</code> files load from a watched folder, with
-          script loaders kept separate and every failure written to the log.</p>
-          <p class="state">Carried over · the upstream layer</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sect" id="download">
-    <div class="wrap">
-      <div class="sect-head">
-        <div>
-          <div class="sect-kicker"><b>04</b><i aria-hidden="true"></i><span>Download</span></div>
-          <h2>v0.1.4 &mdash; developers' preview</h2>
-        </div>
-        <div>
-          <p class="intro">
-            When a build clears the parity checks it lands here with its own checksum, not on a file
-            host. <strong>No runtime binary is in this release</strong>: it is source, scaffolding and
-            packaging, published so the work is checkable rather than to be played. The 111-shader slice
-            is not part of it. Verify the SHA-256 below before you unpack anything.
-          </p>
-        </div>
-      </div>
-
-      <div class="dl">
-        <article class="dl-card">
-          <div class="dl-head">
-            <span class="v">Source · v0.1.4</span>
-            <span class="flag">Developers' preview</span>
-          </div>
-          <div class="dl-file">
-            <p class="fname">gozvi-0.1.4-standalone.zip</p>
-            <p class="fmeta"><span>source, tooling and licence</span><span>zip archive</span><span>no runtime binary</span></p>
-          </div>
-          <dl class="dl-grid">
-            <div><dt>Version</dt><dd>0.1.4</dd></div>
-            <div><dt>Released</dt><dd>2026-12-23</dd></div>
-            <div><dt>Archive size</dt><dd>1,872,193 B</dd></div>
-            <div><dt>SHA-256</dt><dd class="sha">ffac6bbcf8f2dcef6eeb918e2369130e2551ccc8324488e0ccf8c06ab012a0d0</dd></div>
-          </dl>
-          <div class="dl-actions">
-            <a class="btn btn-grad" href="https://github.com/GozVI/gozvi/releases/download/v0.1.4/gozvi-0.1.4-standalone.zip">Download the source archive
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
-            </a>
-            <a class="btn btn-line" href="https://github.com/GozVI/gozvi/releases/tag/v0.1.4" target="_blank" rel="noopener">Release notes
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-          <p class="disclaimer">
-            GozVI runs the Xbox Series build of the title you own. No title data, Rockstar artwork or
-            SDK redistributables are included.<br />
-            GozVI is an independent compatibility-research project. Not affiliated with, endorsed by,
-            or sponsored by Rockstar Games or Take-Two Interactive.
-          </p>
-        </article>
-
-        <div class="dl-side">
-          <div class="mini">
-            <h4>Requirements · inherited</h4>
-            <ul>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>Windows 10 or 11, x64</span></li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>NVIDIA RTX or Radeon RX 6000+, 8 GB VRAM or more</span></li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>Any driver-version note belongs to the upstream layers; GozVI has not been run on a GPU yet</span></li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>Your own Xbox Series copy of the title</span></li>
-            </ul>
-          </div>
-          <div class="mini">
-            <h4>Mirror</h4>
-            <ul>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg><span>The <a href="https://github.com/GozVI/gozvi/releases" target="_blank" rel="noopener">GitHub repository and its releases</a> are the official source today. <b>gozvi.build</b> is reserved and not yet live; when it resolves it becomes this page's download host and GitHub stays the mirror.</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="install">
-        <div>
-          <ol class="steps">
-            <li>
-              <span class="sn">01</span>
-              <div>
-                <h4>Bring your own copy of the title</h4>
-                <p>GozVI is a compatibility layer, not the title. You need the Xbox Series build on
-                disk, legally yours. Nothing in the archive substitutes for it.</p>
-              </div>
-            </li>
-            <li>
-              <span class="sn">02</span>
-              <div>
-                <h4>Download from GitHub, for now</h4>
-                <p>The official source is the repository's releases page. gozvi.build is reserved and
-                not yet live; when it resolves it becomes the primary download page, and GitHub the
-                mirror. Either way, the file and its checksum are the same.</p>
-              </div>
-            </li>
-            <li>
-              <span class="sn">03</span>
-              <div>
-                <h4>Verify the SHA-256 first</h4>
-                <p>Compare the hash of the file you saved against the one published with the release. If
-                it does not match, delete the archive and download again.</p>
-              </div>
-            </li>
-            <li>
-              <span class="sn">04</span>
-              <div>
-                <h4>Extract into a new folder</h4>
-                <p>Never unpack over an older install. Both parent builds warn that stale shader caches
-                and rewritten config keys survive a careless upgrade and misbehave.</p>
-              </div>
-            </li>
-            <li>
-              <span class="sn">05</span>
-              <div>
-                <h4>Read RUN.md before you run anything</h4>
-                <p>The archive's <code>RUN.md</code> lists exactly what works &mdash; the CLI, the config
-                tools, the verification rig against its fixtures &mdash; and what does not: there is no
-                runtime, so nothing renders a frame.</p>
-              </div>
-            </li>
-            <li>
-              <span class="sn">06</span>
-              <div>
-                <h4>Try the tooling</h4>
-                <p><code>cd core</code> then <code>python -m gozvi detect</code> reports what is installed
-                on your machine and writes nothing. <code>cd verify</code> then
-                <code>python -m gozvi_verify selftest</code> judges the bundled fixtures without
-                launching anything.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <aside class="verify">
-          <h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 3v6c0 4.2-3.2 6.6-8 7-4.8-.4-8-2.8-8-7V7z"/><path d="M9 12l2 2 4-4"/></svg>Verify before you run it</h4>
-          <ul>
-            <li>Official downloads come from the <b>GitHub repository's releases</b> today — gozvi.build is
-            reserved and not yet live.</li>
-            <li>No repack site, mirror or file host is official, now or later.</li>
-            <li>GozVI is free software. Any site charging money for it is not us.</li>
-            <li>Always check the SHA-256 before running anything you downloaded.</li>
-          </ul>
-          <pre><span class="c"># PowerShell</span>
-Get-FileHash .\gozvi-0.1.4-standalone.zip -Algorithm SHA256
-
-<span class="c"># or cmd</span>
-certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
-          <p class="off">Compare against the SHA-256 printed in the GitHub release notes. Any file claiming to
-          be GozVI that did not come from that release is not ours.</p>
-        </aside>
-      </div>
+</div></details>
     </div>
   </section>
 
@@ -1038,7 +1176,8 @@ certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
         </div>
       </div>
 
-      <dl class="protocol">
+      <div class="evidence-note"><span class="availability-dot"></span><div><strong>No comparative measurements published yet</strong><p>The test protocol is pinned. Placeholder results are clearly marked pending; the illustrative chart is not a measurement.</p></div></div>
+      <details class="disclosure"><summary><span><strong>Read the benchmark plan</strong><small>Route, hardware, metrics, illustrative chart and results table.</small></span><span class="disclosure-icon" aria-hidden="true"></span></summary><div class="disclosure-content"><dl class="protocol">
         <div>
           <dt>Route</dt>
           <dd>120 s open-world city drive, fixed start and end, <b>15 s</b> warmup discarded.</dd>
@@ -1200,6 +1339,7 @@ certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
         figure from its author, on older builds and different hardware than the table above — not a
         GozVI measurement.</p>
       </div>
+</div></details>
     </div>
   </section>
 
@@ -1212,7 +1352,7 @@ certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
         </div>
         <div>
           <p class="intro">
-            Four stages, in order. Nothing downloads until the beta stage, because a merge that has not
+            Four stages, in order. No runtime build downloads until the beta stage, because a merge that has not
             been measured against both parents is not worth shipping.
           </p>
         </div>
@@ -1260,17 +1400,17 @@ certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
         </div>
         <div>
           <p class="intro">
-            v0.1.4 is published as a prerelease, so this log sits beside a release history rather than instead of one. Every
+            v0.1.7 is published as a prerelease, so this log sits beside a release history rather than instead of one. Every
             entry happened, and each is dated when it happened — none of it is a version announcement.
           </p>
         </div>
       </div>
 
-      <ol class="log">
+      <details class="disclosure"><summary><span><strong>Expand the development log</strong><small>Dated research milestones and upcoming work.</small></span><span class="disclosure-icon" aria-hidden="true"></span></summary><div class="disclosure-content"><ol class="log">
         <li>
           <time datetime="2026-12-23">2026-12-23</time>
           <div>
-            <h4>Reference builds staged side by side</h4>
+            <h3>Reference builds staged side by side</h3>
             <p>upstream 0.9.1 and the base project 0.8.1 installed and staged read-only for comparison. The
             first count settled: 98 replacement <code>.dxil</code> shaders on the upstream layer side, and a
             <code>shader-replace/MANIFEST.json</code> declaring an empty file map on the base project side.</p>
@@ -1280,7 +1420,7 @@ certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
         <li>
           <time datetime="2026-12-23">2026-12-23</time>
           <div>
-            <h4>Benchmark protocol fixed</h4>
+            <h3>Benchmark protocol fixed</h3>
             <p>Route, preset, warmup, run count and metric list are pinned before anything is measured.
             The table on this page stays empty until the A/B runs finish, and no row gets filled in from
             a forum post.</p>
@@ -1290,8 +1430,8 @@ certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
         <li>
           <time datetime="2026-12-23">2026-12-23</time>
           <div>
-            <h4>Independence pass on the identity</h4>
-            <p>The wordmark now sets in monospace with the project's accent gradient used once, and the
+            <h3>Independence pass on the identity</h3>
+            <p>The wordmark now sets in monospace, the project's accent gradient appears in four CSS rules, and the
             pixel display face is retired from the site. Nothing on this page borrows a typeface,
             letterform or UI chrome from anyone else's product.</p>
             <span class="lchip">Done</span>
@@ -1300,7 +1440,7 @@ certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
         <li>
           <time datetime="2026-12-23">2026-12-23</time>
           <div>
-            <h4>Work split into lanes</h4>
+            <h3>Work split into lanes</h3>
             <p>The merge plan runs as separate tracks: source divergence and feasibility, unified config
             schema, mod compatibility, launcher UI, key art, and this site.</p>
             <span class="lchip">Done</span>
@@ -1309,7 +1449,7 @@ certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
         <li>
           <time datetime="2026-12-23">2026-12-23</time>
           <div>
-            <h4>Domain registration pending</h4>
+            <h3>Domain registration pending</h3>
             <p>gozvi.build is reserved in name only — the hostname does not resolve yet, so until it
             does, the GitHub repository and its releases are the official source for every build and
             checksum on this page.</p>
@@ -1319,13 +1459,14 @@ certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
         <li class="next">
           <time>Next</time>
           <div>
-            <h4>First merged build</h4>
+            <h3>First merged build</h3>
             <p>When feasibility closes, the shader port starts. There is no date for it, and the download
             stays dark until parity checks against both parents pass.</p>
             <span class="lchip">Upcoming</span>
           </div>
         </li>
       </ol>
+</div></details>
     </div>
   </section>
 
@@ -1345,9 +1486,9 @@ certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
         releases.</p>
         <span class="gpl">GPL-3.0-or-later</span>
         <p class="foot-links">
-          <a href="https://github.com/GozVI/gozvi" target="_blank" rel="noopener">Repository</a>
+          <a href="https://github.com/GozVI/GozVI" target="_blank" rel="noopener">Repository</a>
           <span aria-hidden="true">·</span>
-          <a href="https://github.com/GozVI/gozvi/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/GozVI/GozVI/releases" target="_blank" rel="noopener">Releases</a>
         </p>
       </div>
 
@@ -1364,7 +1505,7 @@ certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
         <p>GozVI is a derivative work of the upstream layer and the base project, both GPL-3.0-or-later.
         The licence text and the attribution block ship with every release, and GozVI's own source is
         published under the same terms.</p>
-        <p>No title data, artwork or SDK redistributables are included. GozVI runs the Xbox Series build
+        <p>No title data, artwork or SDK redistributables are included. GozVI is intended to run the Xbox Series build
         of the title you own.</p>
         <p class="disclaimer-full">GozVI is an independent compatibility-research project. Not affiliated
         with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive.</p>
@@ -1414,6 +1555,21 @@ certutil -hashfile gozvi-0.1.4-standalone.zip SHA256</pre>
   }
   rng.addEventListener('input', apply);
   apply();
+})();
+</script>
+<script>
+(function(){
+  function revealHash(){
+    var id;
+    try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}
+    if(!id)return;
+    var item=document.getElementById(id);
+    if(!item)return;
+    var parent=item.parentElement;
+    while(parent){if(parent.tagName==="DETAILS")parent.open=true;parent=parent.parentElement;}
+  }
+  addEventListener("hashchange",revealHash);
+  revealHash();
 })();
 </script>
 </body>

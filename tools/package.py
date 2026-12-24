@@ -21,7 +21,7 @@ Exit codes
        No archive was written.
 
 What "honest" means here
-    No GozVI runtime binary is conveyed in the current public release. This script therefore builds a developers' preview,
+    No GozVI runtime binary is conveyed in the current public release. This script therefore builds a tooling preview,
     writes a RUN.md whose first paragraph says exactly that, and prints a warning line naming what is
     absent. It does not stub a runtime, and it does not write an archive that looks complete. The day
     runtime/manifest.json exists, `--require-runtime` makes its absence a hard error, so v0.2.0 cannot
@@ -42,7 +42,7 @@ import zipfile
 from pathlib import Path
 
 # Pinned so two builds of one tree produce byte-identical archives and therefore one hash.
-RELEASE_DATE = (2026, 12, 23, 0, 0, 0)
+RELEASE_DATE = (2026, 12, 24, 0, 0, 0)
 FILE_MODE = 0o644
 
 SHADER_SUFFIXES = (".dxil", ".hlsl", ".hlsli", ".cbvs", ".srvs", ".tuavs", ".tsrvs", ".views",
@@ -197,7 +197,7 @@ def assert_attribution(root: Path) -> None:
 # ------------------------------------------------------------------ the runtime contract
 
 def load_runtime(root: Path, require: bool) -> dict | None:
-    """Read runtime/ and its manifest. Returns None for the developers' preview."""
+    """Read runtime/ and its manifest. Returns None for the tooling preview."""
     folder = root / "runtime"
     manifest_path = folder / "manifest.json"
     problems: list[str] = []
@@ -249,7 +249,7 @@ def load_runtime(root: Path, require: bool) -> dict | None:
                   "--require-runtime.", file=sys.stderr)
             raise SystemExit(2)
         print(f"WARNING no runtime artefact: {'; '.join(problems)}", flush=True)
-        print("WARNING this build is a developers' preview and contains no GozVI runtime.")
+        print("WARNING this build is a tooling preview and contains no GozVI runtime.")
         return None
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -297,7 +297,7 @@ profile and launch it; the verification rig can assert a run. Nothing here is pu
 verified on the authoring machine."""
     else:
         state = f"""This archive **contains no GozVI runtime binary**, because no reviewed runtime is conveyed. Version {version} is a
-developers' preview: the tooling, the specification, the identity and the launcher UI prototype. The
+tooling preview: the tooling, the specification, the identity and the launcher UI prototype. The
 launcher's Launch button has nothing behind it: it is a UI prototype, and its run sequence is simulated."""
         honest = """The merge is at the shader-slice stage. What you can do with this archive today is
 everything except render a frame: inspect an installed runner, build and inspect a profile, validate and
@@ -565,7 +565,7 @@ The table below is what it also contains."""
 replacement slot, so an external launcher's integration can be laid out and reviewed. Nothing here
 starts a session."""
     else:
-        state = f"""**Developers' preview: no runtime binary and no shader pack.** Version {version} is the
+        state = f"""**Tooling preview: no runtime binary and no shader pack.** Version {version} is the
 source and the tooling. Nothing here renders a frame."""
 
     commands = ""
@@ -1047,7 +1047,7 @@ def assert_no_machine_layout(staging: Path, label: str, allow: set[str]) -> None
 
     Three checks, all of them things a stranger's `grep` finds first:
 
-    - a scratch directory under `~/.capy/work` that does not exist here. A rename sweep that
+    - a private scratch directory that does not exist here. A rename sweep that
       matches the wrong escaping turns `cybervi-slice1-run` into `gozvi-slice1-run`: a path that
       looks right and resolves nowhere.
     - any absolute Windows path: a drive letter followed by a colon and a separator. A published

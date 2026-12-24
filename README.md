@@ -9,7 +9,7 @@ A free-software compatibility layer for the Xbox Series build of a title you own
 compatibility projects — VODKA (skuza) and LarpMoreBetter — into one source tree with a single configuration
 model, a launcher prototype and a verification workflow.
 
-**Developer preview · no runtime binary · no shader pack**
+**Tooling preview · no runtime binary · no shader pack**
 
 **AI Fun Project · built with Capy AI · non-profit · GPL-3.0-or-later**
 
@@ -20,11 +20,12 @@ model, a launcher prototype and a verification workflow.
 **GozVI is an independent compatibility-research project. It is not affiliated with, endorsed by, or sponsored
 by Rockstar Games or Take-Two Interactive.**
 
-## Version 0.1.6 status
+## Version 0.1.7 status
 
-- The public release remains tooling-only, not a playable runtime. Existing launcher tooling and fixtures remain available.
-- A separate local candidate integrates a unified settings and diagnostics UI. It is withheld from the public release pending corresponding-source/provenance review and live verification.
+- The public release remains tooling-only, not a playable runtime. The redesigned website and responsive launcher prototype improve information hierarchy, readability and navigation; the verification tooling and fixtures remain available.
+- A separate local 0.1.7 candidate integrates a unified settings and diagnostics UI. Typography and menu navigation are more consistent, and the advanced settings remain accessible during native pause. It is withheld from public distribution pending corresponding-source/provenance review and live verification.
 - The candidate exposes Series S, Series X and PS5 Pro-inspired emulation (using the Series X backend, not native PS5 execution). Its experimental neural enhancement Delta is a postfilter, not additional neural inference. Model A/B/C are style choices; the implemented hook is after upscaling. Before Upscaling and Present are unavailable.
+- The local candidate addresses a 4K depth-of-field dispatch truncation using an output-resolution-aware split; automated regression checks pass, but the affected gameplay scene has not been retested.
 - Neither the public tools nor these candidate controls establish that a signed, supported neural runtime is available on any particular GPU. No verified gameplay, neural rendering, performance or compatibility claim is made.
 
 ## What is in this archive
@@ -54,7 +55,7 @@ contents in its own README.
 
 ## What this archive does not carry
 
-- **No runtime binary.** A local 0.1.6 UI/runtime candidate exists, but its source-provenance and distribution review is not complete. Neither public archive contains the candidate or runs it.
+- **No runtime binary.** A local 0.1.7 UI/runtime candidate exists, but its source-provenance and distribution review is not complete. Neither public archive contains the candidate or runs it.
 - **No shader pack**, and none in any GozVI archive. The replacement shaders are VODKA's work, compiled by
   VODKA's own build; a large part of that pack starts from a translated decompilation of the title's own
   console programs, and whether that makes it a derivative work of the title is a question this project does
@@ -74,7 +75,7 @@ contents in its own README.
 
 Hardware requirements are inherited, not measured here: the upstream layers ask for Windows 10/11 x64, an
 NVIDIA RTX or AMD Radeon RX 6000+ GPU with 8 GB or more VRAM, and — in LarpMoreBetter's own words — an NVIDIA
-driver 621.01 or newer. The 0.1.6 candidate has not completed live GPU verification, so this project states no GPU, VRAM or
+driver 621.01 or newer. The 0.1.7 candidate has not completed live GPU verification, so this project states no GPU, VRAM or
 driver result of its own.
 
 ## Run it

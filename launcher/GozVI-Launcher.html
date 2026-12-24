@@ -1650,6 +1650,97 @@
     .window{ width:min(1600px,100%); height:min(1120px,calc(100vh - 40px)); }
     .content > .view{ padding:24px 32px 0; }
   }
+  /* GozVI semantic type and spacing roles.
+     Existing catalog, maturity labels, pending data, and all controls are untouched. */
+  :root{
+    --gz-ty-page:24px; --gz-ty-section:18px; --gz-ty-label:14px;
+    --gz-ty-body:13px; --gz-ty-meta:11px; --gz-ty-metric:20px;
+    --gz-space-1:4px; --gz-space-2:8px; --gz-space-3:12px;
+    --gz-space-4:16px; --gz-space-5:24px; --gz-space-6:32px;
+  }
+  .pagehead h1,.home-head h1{font-family:var(--sans);font-size:var(--gz-ty-page);line-height:1.2;font-weight:650;letter-spacing:-.35px}
+  .cat-sec-head h2,.card-head h3,.det-key,.hero-mid h2,.pv-ph h3,.ovl-head h3{font-family:var(--sans);font-size:var(--gz-ty-section);line-height:1.35;font-weight:600}
+  .s-label b,.sr-l b,.arow-l b,.as-title,.opt-l b,.pbody .pname,.qrow strong,.nav,.sectbtn,.btn,.valbtn,.seg button{font-family:var(--sans);font-size:var(--gz-ty-label);font-weight:600;line-height:1.4;letter-spacing:0}
+  .sectbtn{text-transform:none;min-height:48px;height:auto;padding:var(--gz-space-2) var(--gz-space-4);flex:0 0 auto}
+  .sectbtn[aria-selected="true"]{background:rgba(255,255,255,.035)}
+  .nav{color:var(--dim)}
+  .btn:not(.btn-xl),.seg button,.valbtn{min-height:36px}
+  .btn-xl{font-family:var(--sans);font-size:var(--gz-ty-label);height:50px;letter-spacing:.07em}
+  .pagehead p,.card .hint,.s-label span,.sr-l span:not(.keyline),.as-desc,.arange,.opt-l span:not(.micro),.pbody .pdesc,.home-head #playSub,.home-note,.home-note b,.cat-note,.cap-note,.tier-sub,.det-desc,.det-legend,.prev-intro,.prev-note,.pv-info,.pv-note p,.prev-docs,.ovl-cond,.ovl-req,.qrow .qsub,.cmp-list li,.mq-line{
+    font-family:var(--sans);font-size:var(--gz-ty-body);line-height:1.55;letter-spacing:0
+  }
+  .eyebrow,.rail-label,.card-head .micro,.tierhead .micro,.tier-count,.as-count,.mat,.tag,.keyline .tag,.cap-label,.opt-l .micro,.stat .k,.det-meta dt,.sampletag,.tel-label,.cmp-count,.pendingval,.appfoot,.home-note .micro{
+    font-family:var(--sans);font-size:var(--gz-ty-meta);font-weight:600;line-height:1.35;letter-spacing:.055em
+  }
+  .keyline code,.cat-note code,.det-key code,.det-meta dd,.cmptable td,.cmptable th,.qrow .qkey,.pv,.aval,.val,.fpsarith,.numinput,.cat-counts,.pk,.ov,.ok,.cmp-list b{
+    font-size:var(--gz-ty-meta);line-height:1.45;letter-spacing:0;overflow-wrap:anywhere
+  }
+  .val,.aval,.qrow .qval,.sr-v select,.arow-v select,.arow-v .numinput,.desired .numinput,.s-control select,.txtinput,.tel-src select,.prev-bar select,.fpsarith{font-size:var(--gz-ty-body);font-weight:600}
+  .arow-v select,.arow-v .numinput,.desired .numinput,.txtinput,.sr-v select,.s-control select,.cat-bar select,.tel-src select,.prev-bar select{min-height:36px;height:auto}
+  .stat .v,.ovl .stat .v{font-size:var(--gz-ty-metric);line-height:1.2}
+  .stat .v small{font-size:var(--gz-ty-meta)}
+  .count,.sectbtn .count,.pill{font-size:var(--gz-ty-meta)}
+  .content > .view{padding-top:var(--gz-space-5)}
+  .pagehead,.home-head,.cat-sec{margin-bottom:var(--gz-space-4)}
+  .pagehead,.card-head,.cat-sec-head,.cat-bar,.opt-acts,.sr-v,.arow-v{gap:var(--gz-space-3)}
+  .card,.pbody,.det-body,.cmp-card{padding:var(--gz-space-4)}
+  .card .hint{margin-bottom:var(--gz-space-3)}
+  .setting,.setrow,.arow{padding:var(--gz-space-3) var(--gz-space-4);gap:var(--gz-space-2) var(--gz-space-5)}
+  .setting{padding-inline:0}
+  .advsec{margin-top:var(--gz-space-2)}
+  .advsec summary{padding:var(--gz-space-3) var(--gz-space-4);gap:var(--gz-space-1) var(--gz-space-3)}
+  .tierhead{margin:var(--gz-space-5) 2px var(--gz-space-3)}
+  .cat-note,.cap-panel{padding:var(--gz-space-3) var(--gz-space-4)}
+  .cat-bar{position:sticky;top:0;z-index:6;background:var(--gz-panel);padding:var(--gz-space-2);border:1px solid var(--line);border-radius:var(--gz-radius-sm)}
+  #catTierSeg{order:-1;flex-shrink:0}
+  #catTierSeg button{min-width:88px}
+  #catTierSeg [data-tier="advanced"]{border:1px solid var(--line2)}
+  #catTierSeg [data-tier="advanced"][aria-pressed="true"]{border-color:var(--gz-pink)}
+  .arow-l,.sr-l,.arow-v,.sr-v,.det-body,.keyline,.cat-note{min-width:0;overflow-wrap:anywhere}
+  .adv-reset{width:30px;height:30px}
+  .appfoot{line-height:1.4}
+  @media(max-width:860px){
+    .sections{justify-content:flex-start}
+    .sectbtn{padding-inline:var(--gz-space-3)}
+    .content > .view{padding-top:var(--gz-space-4)}
+    .cat-bar{position:static}
+    .cat-search{flex-basis:100%;order:1}
+    .arow-v input[type=range]{min-width:80px}
+  }
+  @media(max-width:560px){
+    .sectbtn{padding-inline:var(--gz-space-2);font-size:var(--gz-ty-body)}
+    .pagehead h1,.home-head h1{font-size:var(--gz-ty-section)}
+    .cat-bar{gap:var(--gz-space-2)}
+    #catTierSeg button{min-width:80px}
+    .ovl .stat .v,.stat .v{font-size:var(--gz-ty-section)}
+    .mq-line{font-size:var(--gz-ty-meta)}
+    .appfoot,.keyline code{font-size:var(--gz-ty-meta)}
+  }
+
+  /* Shared glass material: optical highlight and translucent tint, not a flat
+     heavy opaque fill. Blur only large structural surfaces; rows stay cheap. */
+  :root{--gz-glass-fill:rgba(22,17,31,.66);--gz-glass-edge:rgba(255,255,255,.13);--gz-glass-soft:rgba(255,255,255,.025)}
+  .card,.basic,.advsec,.det-body,.cmp-card,.session-target,.lcard,.pcard,.home-rows,.hitlist{
+    background:linear-gradient(160deg,rgba(255,255,255,.045),transparent 46%),var(--gz-glass-fill);
+    border-color:var(--gz-glass-edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)
+  }
+  .cat-bar,.sections{background:rgba(20,15,29,.68);backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);border-color:var(--gz-glass-edge)}
+  .cap-panel,.as-body,.arow,.setrow{background:transparent}
+  .arow.is-blocked{background:rgba(255,207,122,.055)}
+  .advsec summary:hover,.setrow:hover,.arow:hover{background:var(--gz-glass-soft)}
+  .pv-quick,.ovl,.pv-note{background:rgba(18,14,28,.72);border-radius:var(--gz-radius-sm);backdrop-filter:blur(9px)}
+  /* Product screens are tools, not marketing. Keep the large lockup only on
+     Runtime. All secondary menus retain the title-bar identity and controls. */
+  :root{--gz-font-text:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+  #app:has(.sectbtn:not([data-view="play"])[aria-selected="true"]) .marque{flex-basis:58px}
+  #app:has(.sectbtn:not([data-view="play"])[aria-selected="true"]) .mq-centre{display:none}
+  #app:has(.sectbtn:not([data-view="play"])[aria-selected="true"]) .mq-top{padding-top:13px}
+  .hb-name{font-family:var(--sans);font-size:var(--gz-ty-label);font-weight:650;letter-spacing:.02em;text-transform:none}
+  .hb-ver{font-size:var(--gz-ty-meta)}
+  @media(min-width:901px){
+    #app:has(.sectbtn:not([data-view="play"])[aria-selected="true"]) .mq-links{right:auto;left:50%;top:50%;transform:translate(-50%,-50%);flex-direction:row;padding:0}
+    #app:has(.sectbtn:not([data-view="play"])[aria-selected="true"]) .mq-links button{border-radius:6px;border:1px solid transparent;font-family:var(--sans);font-size:var(--gz-ty-body);letter-spacing:0;text-transform:none}
+  }
 </style>
 </head>
 
@@ -3465,8 +3556,7 @@
     if (k.k === 'frame.generation') return 'off / 2x / 3x / 4x / 5x / 6x (schema)';
     if (k.en && k.en.length) return k.en.join(' / ');
     if (k.mn != null || k.mx != null) {
-      return (k.mn != null ? k.mn : '−∞') + ' … ' + (controlMax(k) != null ? controlMax(k) : '∞') +
-        (k.k === 'frame.rate' || k.k === 'frame.desired_frame_rate' ? ' (stated capability)' : '');
+      return (k.mn != null ? k.mn : '−∞') + ' … ' + (controlMax(k) != null ? controlMax(k) : '∞');
     }
     if (k.pt) return 'matches ' + k.pt;
     if (k.ty === 'bool') return 'true / false';
